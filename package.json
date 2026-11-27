@@ -1,0 +1,12 @@
+{
+  "name": "marea",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Event",
+  "type": "object",
+  "required": ["id", "tick", "type", "actors", "loc", "causes", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[TW][0-9]+$" },
+    "tick": { "type": "integer", "minimum": 0 },
+    "type": { "type": "string", "minLength": 1 },
+    "actors": { "type": "array", "items": { "type": "string" } },
+    "loc": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } }
+      ]
+    },
+    "causes": { "type": "array", "items": { "type": "string", "pattern": "^[TW][0-9]+$" } },
+    "data": { "type": "object" }
+  }
+}

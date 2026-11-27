@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Roster",
+  "type": "object",
+  "required": ["meta", "species"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["seed", "ticks", "simVersion"],
+      "properties": {
+        "seed": { "type": "integer" },
+        "ticks": { "type": "integer", "minimum": 1 },
+        "simVersion": { "type": "string" }
+      }
+    },
+    "species": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "parent", "appeared", "extinct", "traits", "behaviors", "range", "peakPop", "fossilCount", "fossils"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "parent": { "type": ["string", "null"] },
+          "appeared": { "type": "integer", "minimum": 0 },
+          "extinct": { "type": ["integer", "null"] },
+          "traits": {
+            "type": "object",
+            "required": ["symmetry", "segments", "size", "armor", "appendages", "diet", "hue", "brain"],
+            "additionalProperties": false,
+            "properties": {
+              "symmetry": { "enum": ["radial", "bilateral"] },
+              "segments": { "type": "integer", "minimum": 1, "maximum": 8 },
+              "size": { "$ref": "#/definitions/unit" },
+              "armor": { "$ref": "#/definitions/unit" },
+              "appendages": { "type": "integer", "minimum": 0, "maximum": 8 },
+              "diet": { "$ref": "#/definitions/unit" },
+              "hue": { "$ref": "#/definitions/unit" },
+              "brain": { "$ref": "#/definitions/unit" }
+            }
+          },
+          "behaviors": {
+            "type": "object",
+            "required": ["fleeing", "schooling", "ambushing", "grazing", "hunting", "anchored", "kinHunting"],
+            "additionalProperties": { "$ref": "#/definitions/unit" }
+          },
+          "range": { "type": "array", "items": { "enum": ["deep", "slope", "intertidal", "highpool"] } },
+          "peakPop": { "type": "integer", "minimum": 1 },
+          "fossilCount": { "type": "integer", "minimum": 0 },
+          "fossils": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "required": ["id", "tick", "x", "layer"],
+              "properties": {
+                "id": { "type": "string" },
+                "tick": { "type": "integer" },
+                "x": { "type": "number" },
+                "layer": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": { "unit": { "type": "number", "minimum": 0, "maximum": 1 } }
+}

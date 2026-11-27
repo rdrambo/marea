@@ -4,7 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Pre-code. The only source of truth is `History engine plan v1.md` - read it before any work. No repo, build, test or lint commands exist yet. When phase 0 adds them, record them here.
+`History engine plan v1.md` is the plan; `SPEC.md` is the frozen rule set; `DECISIONS.md` logs every change and open call. Read SPEC.md before touching sim code.
+
+## Commands
+
+- `npm test` - all tests (`node --test`, files in `test/*.test.js`). One file: `node --test test/prng.test.js`.
+- `node tools/serve.mjs 8080` - local static server for the browser app.
+- Browser tests use Playwright via `tools/browser.mjs`, which falls back to the cached Chromium by path.
 
 ## What this is
 
