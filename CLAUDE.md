@@ -45,5 +45,6 @@ Vanilla JS and Canvas, no framework, browser-first. Headless Node for long runs 
 - SPEC.md is frozen after phase 0. Changes go in DECISIONS.md with a reason, never silently.
 - Tuning adjusts rule parameters, never outcomes. Score the median across all rosters and world seeds, not the best one. Every tuning loop has a time box and iteration cap.
 - If output is boring, tune the rules and rerun - don't hand-author.
+- Git: commit and push to `main` after each phase passes its "done when" (Dustin approved, 2026-11-27). Repo is `rdrambo/marea`, Pages serves `main` from the root.
 - Tests run before every commit. Never skip or weaken a test to get green.
 - No safety net: the sim never rescues the people. Extinction after 1,000 years is a valid ending.
