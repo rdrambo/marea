@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea - tank</title>
+<link rel="stylesheet" href="../lib/app.css">
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="home" aria-label="Home">Marea</a>
+  <span class="crumb">Tank</span>
+  <span id="clock" class="clock">t 0</span>
+</header>
+<main>
+  <div id="stage" class="stage"><canvas id="cv"></canvas><div id="busy" class="busy" hidden></div></div>
+  <div class="row">
+    <button id="play" class="primary">Play</button>
+    <button id="speed">1x</button>
+    <button id="zoom">Zoom 1x</button>
+    <a id="guide" class="btn" href="guide.html">Field guide</a>
+  </div>
+  <label class="scrub"><span>Scrub</span><input id="scrub" type="range" min="0" max="0" value="0"></label>
+  <p id="hint" class="hint">Tap a creature to inspect it.</p>
+  <section id="inspect" class="card" hidden></section>
+  <section class="card">
+    <h2>Nudge</h2>
+    <div class="row wrap" id="nudges">
+      <button data-k="food" data-tap="1">Add food</button>
+      <button data-k="tide">Shift tide</button>
+      <button data-k="rock" data-tap="1">Drop rock</button>
+      <button data-k="warm">Warm</button>
+      <button data-k="cool">Cool</button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="godmode"> God mode</label>
+    <div class="row wrap" id="gods" hidden>
+      <button data-k="storm" class="danger">Storm</button>
+      <button data-k="plague" class="danger" data-sp="1">Plague on selected species</button>
+      <button data-k="cull" class="danger" data-tap="1">Cull a zone</button>
+      <button data-k="meteor" class="danger" data-tap="1">Meteor</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Living species <span id="spcount" class="muted"></span></h2>
+    <ul id="species" class="splist"></ul>
+  </section>
+</main>
+<script type="module" src="view.js"></script>
+</body>
+</html>

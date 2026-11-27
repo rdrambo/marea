@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea</title>
+<link rel="stylesheet" href="lib/app.css">
+<style>
+  .runs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .runs li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .runs b { min-width: 86px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Marea</h1>
+  <p>An alien tide pool evolves on its own. What survives becomes the wildlife of a continent, and one lineage
+  becomes a people. Later, a museum tries to piece it all back together from what the dig turns up.</p>
+  <section class="card">
+    <h2>Runs</h2>
+    <p class="hint">Each run is one seed. The same seed always replays the same world.</p>
+    <ul class="runs" id="runs"><li class="muted">Loading…</li></ul>
+  </section>
+  <section class="card">
+    <h2>The three parts</h2>
+    <dl class="kv">
+      <dt>Tank</dt><dd>The tide pool. Watch, scrub, nudge, or play god.</dd>
+      <dt>World</dt><dd>Coming in phase 3: 5,000 years of history grown from the tank's survivors.</dd>
+      <dt>Museum</dt><dd>Coming in phase 5: the archaeologist's version, with a reveal switch.</dd>
+    </dl>
+  </section>
+</main>
+<script type="module">
+  const el = document.getElementById('runs');
+  try {
+    const { runs } = await (await fetch('runs/index.json')).json();
+    el.innerHTML = runs.map((r) => `<li><b>Seed ${r.seed}</b>
+      <a class="btn" href="tank/?seed=${r.seed}">Tank</a>
+      <a class="btn" href="tank/guide.html?seed=${r.seed}">Field guide</a>
+      <span class="muted">${r.species} species, ${r.alive} alive at the end</span></li>`).join('');
+  } catch { el.innerHTML = '<li class="muted">No runs exported yet.</li>'; }
+</script>
+</body>
+</html>

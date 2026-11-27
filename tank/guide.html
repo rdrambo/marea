@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea - field guide</title>
+<link rel="stylesheet" href="../lib/app.css">
+<style>
+  .tree { width: 100%; display: block; }
+  .tree text { font: 11px system-ui, sans-serif; fill: var(--muted); }
+  .sp { scroll-margin-top: 110px; }
+  .sp header { display: flex; gap: 12px; align-items: center; }
+  .sp header canvas { width: 96px; height: 64px; flex: none; background: #0a1826; border-radius: 8px; }
+  .sp h2 { margin: 0; font-size: 18px; }
+  .bars { display: grid; grid-template-columns: 90px 1fr 40px; gap: 4px 8px; align-items: center; font-size: 14px; margin: 10px 0; }
+  .bars i { display: block; height: 8px; border-radius: 4px; background: var(--accent); }
+  .bars span:nth-child(3n) { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .gone { color: var(--danger); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="home">Marea</a>
+  <a id="tanklink" class="crumb" href="./">Tank</a>
+  <span class="crumb">Field guide</span>
+</header>
+<main>
+  <h1>Field guide</h1>
+  <p class="muted" id="meta">Loading…</p>
+  <section class="card"><h2>Tree of life</h2><p class="hint">Each line is a species, left to right through time. Tap one to jump to it.</p><svg id="tree" class="tree"></svg></section>
+  <section class="card"><h2>Extinctions</h2><table id="ext"></table></section>
+  <div id="list"></div>
+</main>
+<script type="module" src="guide.js"></script>
+</body>
+</html>
