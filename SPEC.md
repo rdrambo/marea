@@ -105,7 +105,8 @@ renormalize). Speed = `thrust · P.speed / (1 + armor · P.armorDrag) · (0.6 + 
 - **Eat:** takes plankton in its cell and algae on adjacent ground: `min(food, P.biteSize·(0.5+size))`,
   gained at `(1 - diet) · P.grazeEff`. Anchored creatures eat plankton only.
 - **Attack:** costs `P.attackCost · (0.5+size)` whether it lands or not. Target = nearest other-species
-  creature within reach (`r + 0.3·appendages`). Lands with probability
+  creature within reach (`r + 0.3·appendages`); creatures anchored on a rock column can't be targeted
+  (refuge, DECISIONS.md "Phase 1 - tuning"). Lands with probability
   `sigmoid(P.atkK · (power − defense))`, power = `size·(1 + 0.15·appendages)·diet·(1 + kinHelp)`,
   defense = `size·(1 + P.armorDef·armor)`; `kinHelp = P.kinBonus` if a kin attacked the same target
   within the last `P.kinWindow` ticks. A landed attack kills; attacker gains

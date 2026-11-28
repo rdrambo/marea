@@ -9,10 +9,11 @@ import { makeRng } from '../lib/prng.js';
 
 const minutes = Number(process.argv[2] ?? 40), maxIters = Number(process.argv[3] ?? 200);
 const SEEDS = [11, 22, 33, 44, 55];
-const KNOBS = ['planktonGrowth', 'algaeGrowth', 'splitDist', 'minSpecies', 'mateDist', 'mutSigma', 'weightSigma',
+// Rules only. Yardsticks (minSpecies, splitDist, clusterEvery) are frozen: DECISIONS.md "Phase 1 - tuning".
+const KNOBS = ['planktonGrowth', 'algaeGrowth', 'mateDist', 'mutSigma', 'weightSigma',
   'attackCost', 'atkK', 'armorDef', 'huntEff', 'bodyFood', 'metaSize', 'metaArmor', 'budAt', 'tideAmp', 'tidePeriod',
   'lifeBase', 'currentStrength', 'kinBonus', 'lightDepth', 'speed'];
-const INT = new Set(['minSpecies', 'tideAmp', 'tidePeriod', 'lifeBase']);
+const INT = new Set(['tideAmp', 'tidePeriod', 'lifeBase']);
 const job = new URL('./tank-job.mjs', import.meta.url).href;
 const rng = makeRng(Date.now() >>> 0); // the search itself needn't replay; the sims it scores do
 mkdirSync('runs/tuning', { recursive: true });
@@ -23,13 +24,17 @@ async function evaluate(params) {
   const sc = res.map((r) => r.score).sort((a, b) => a - b);
   return { median: sc[2], mean: sc.reduce((a, b) => a + b, 0) / sc.length, passing: sc.filter((s) => s >= 0.7).length, res };
 }
+// Per-seed summary for the log: total, each part, species alive at the end.
+const seeds = (res) => res.map((r) => ({ seed: r.seed, score: +r.score.toFixed(3), alive: r.alive, parts: Object.fromEntries(Object.entries(r.parts).map(([k, v]) => [k, +v.toFixed(2)])) }));
+const seedLine = (res) => seeds(res).map((r) => `  ${r.seed} ${r.score.toFixed(3)} alive ${r.alive} | ${Object.entries(r.parts).map(([k, v]) => `${k} ${v}`).join(' ')}`).join('\n');
 const better = (a, b) => a.median > b.median + 1e-9 || (Math.abs(a.median - b.median) < 1e-9 && a.mean > b.mean);
 
 const end = Date.now() + minutes * 60e3;
 let best = { ...TANK_PARAMS };
 let bestEval = await evaluate(best);
 console.log('start', bestEval.median.toFixed(3), bestEval.mean.toFixed(3), 'passing', bestEval.passing);
-appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: 0, ...bestEval, params: best }) + '\n');
+console.log(seedLine(bestEval.res));
+appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: 0, median: bestEval.median, mean: bestEval.mean, passing: bestEval.passing, seeds: seeds(bestEval.res), params: best }) + '\n');
 let it = 0;
 while (Date.now() < end && it < maxIters && bestEval.passing < 5) {
   it++;
@@ -45,7 +50,8 @@ while (Date.now() < end && it < maxIters && bestEval.passing < 5) {
   const ev = await evaluate(cand);
   const won = better(ev, bestEval);
   console.log(`#${it} ${won ? 'KEEP' : '    '} med ${ev.median.toFixed(3)} mean ${ev.mean.toFixed(3)} pass ${ev.passing} | ${changed.join(' ')}`);
-  appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: it, won, changed, median: ev.median, mean: ev.mean, passing: ev.passing }) + '\n');
+  console.log(seedLine(ev.res));
+  appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: it, won, changed, median: ev.median, mean: ev.mean, passing: ev.passing, seeds: seeds(ev.res) }) + '\n');
   if (won) { best = cand; bestEval = ev; }
 }
 // write back
@@ -53,4 +59,4 @@ let src = readFileSync('tank/params.js', 'utf8');
 for (const name of KNOBS) src = src.replace(new RegExp(`(\\b${name}: )[-0-9.e]+`), `$1${best[name]}`);
 writeFileSync('tank/params.js', src);
 console.log('best', bestEval.median.toFixed(3), bestEval.mean.toFixed(3), 'passing', bestEval.passing, 'iters', it);
-console.log(JSON.stringify(bestEval.res.map((r) => ({ seed: r.seed, score: +r.score.toFixed(3), parts: Object.fromEntries(Object.entries(r.parts).map(([k, v]) => [k, +v.toFixed(2)])) }))));
+console.log(seedLine(bestEval.res));

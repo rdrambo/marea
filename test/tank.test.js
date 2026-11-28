@@ -29,3 +29,19 @@ test('tank replays identically in the browser', async () => {
     assert.equal(inBrowser, fp(t));
   } finally { await browser.close(); server.close(); }
 });
+
+test('rock refuge: nothing anchored on rock is ever eaten', () => {
+  const t = createTank(55);
+  let eaten = 0, clinging = 0;
+  for (let i = 0; i < 4000; i++) {
+    t.step();
+    for (const c of t.creatures) if (c.anchored && t.rock[c.x | 0]) clinging++;
+  }
+  // killed creatures leave the list at the end of their tick, so watch them per step
+  for (let i = 0; i < 4000; i++) {
+    const before = t.creatures.slice();
+    t.step();
+    for (const c of before) if (c.killed) { eaten++; assert.ok(!(c.anchored && t.rock[c.x | 0]), `creature ${c.id} eaten in refuge`); }
+  }
+  assert.ok(eaten > 0 && clinging > 0, `test needs both kills (${eaten}) and clinging (${clinging})`);
+});

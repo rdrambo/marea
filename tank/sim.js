@@ -5,7 +5,7 @@ import { dsin, dtanh, clamp, sigmoid, TAU } from '../lib/dmath.js';
 import { makeLog } from '../lib/events.js';
 import { TANK_PARAMS } from './params.js';
 
-export const SIM_VERSION = 'tank-1';
+export const SIM_VERSION = 'tank-2';
 
 // Genome layout
 export const G = { SYM: 0, SEG: 1, SIZE: 2, ARMOR: 3, APP: 4, DIET: 5, HUE: 6, BRAIN: 7, W: 8 };
@@ -341,6 +341,7 @@ export function createTank(seed, overrides = {}) {
         const reach = c.r + 0.3 * c.app;
         let tgt = null, bd = Infinity;
         near(c, reach + P.rMax, (t) => {
+          if (t.anchored && rock[t.x | 0]) return; // refuge: anything clinging to rock can't be reached
           if (t.sp === c.sp && genomeDist(c.g, t.g, P) < P.mateDist) return; // never eats a possible mate
           const dx = t.x - c.x, dy = t.y - c.y, d = dx * dx + dy * dy, rr = reach + t.r;
           if (d < rr * rr && d < bd) { bd = d; tgt = t; }
