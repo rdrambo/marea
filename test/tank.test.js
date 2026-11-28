@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createTank } from '../tank/sim.js';
+import { scoreTank } from '../tank/score.js';
 import { serve } from '../tools/serve.mjs';
 import { launch } from '../tools/browser.mjs';
 
@@ -44,4 +45,34 @@ test('rock refuge: nothing anchored on rock is ever eaten', () => {
     for (const c of before) if (c.killed) { eaten++; assert.ok(!(c.anchored && t.rock[c.x | 0]), `creature ${c.id} eaten in refuge`); }
   }
   assert.ok(eaten > 0 && clinging > 0, `test needs both kills (${eaten}) and clinging (${clinging})`);
+});
+
+test('a pool that dies out leaves no species marked alive', () => {
+  const t = createTank(3, { metaBase: 2 }); // upkeep no creature can pay
+  let i = 0;
+  while (t.creatures.length && i++ < 2000) t.step();
+  assert.equal(t.creatures.length, 0, 'pool should have died');
+  assert.ok(t.tick % t.P.clusterEvery !== 0, 'death must fall between regular censuses to test the fix');
+  const alive = [...t.species.values()].filter((s) => s.extinct === null).map((s) => s.id);
+  assert.deepEqual(alive, []);
+  const s = scoreTank(t);
+  assert.equal(s.alive, 0);
+  assert.ok(s.score <= 0.5, `survivor gate should cap a dead pool, got ${s.score}`);
+});
+
+test('filter feeding: a feeder in an empty cell eats from cells its body covers', () => {
+  const t = createTank(11, { thinkEvery: 1e9, planktonGrowth: 0 }); // brains never run, so outputs stay as set; no regrowth to mask grazing
+  t.step();
+  const W = t.P.W, x = 10, y = Math.ceil(t.surfY[x]) + 5;
+  const c = t.creatures[1];
+  t.creatures.length = 0; t.creatures.push(c);
+  Object.assign(c, { x: x + 0.5, y: y + 0.5, r: 2, diet: 0 });
+  c.out.fill(0); c.out[2] = 1; // eat only
+  const ring = [];
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && dx * dx + dy * dy <= 4) ring.push((y + dy) * W + x + dx);
+  t.plankton[y * W + x] = 0;
+  for (const j of ring) t.plankton[j] = 1;
+  t.step();
+  const left = ring.reduce((s, j) => s + t.plankton[j], 0);
+  assert.ok(left < ring.length - 0.1, `ring should be grazed, has ${left.toFixed(3)} of ${ring.length}`);
 });

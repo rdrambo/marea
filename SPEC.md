@@ -102,7 +102,8 @@ renormalize). Speed = `thrust · P.speed / (1 + armor · P.armorDrag) · (0.6 + 
 `P.metaBase + P.metaSize·size² + P.metaArmor·armor·size + P.metaApp·appendages + P.metaBrain·hidden
 + P.metaSeg·segments + P.thrustCost·thrust·size`. Anchored creatures pay ×`P.anchorDiscount` metabolism.
 
-- **Eat:** takes plankton in its cell and algae on adjacent ground: `min(food, P.biteSize·(0.5+size))`,
+- **Eat:** takes plankton in its cell, then from the other water cells within its rounded radius (filter
+  feeding, DECISIONS.md "Phase 1 - tuning"), and algae on adjacent ground: `min(food, P.biteSize·(0.5+size))`,
   gained at `(1 - diet) · P.grazeEff`. Anchored creatures eat plankton only.
 - **Attack:** costs `P.attackCost · (0.5+size)` whether it lands or not. Target = nearest other-species
   creature within reach (`r + 0.3·appendages`); creatures anchored on a rock column can't be targeted
@@ -165,7 +166,11 @@ Six parts, 0-1 each, averaged:
 6. **No monopoly:** 1 if no species held > 70% of creatures for > 20% of census samples, else
    `1 - excess share`.
 
-Target: score ≥ 0.7 on 3 of 5 tuning seeds.
+**Survivor gate:** a run ending with 2 or fewer species alive has its score halved, so it can't
+pass (DECISIONS.md "Phase 1 - tuning", 2026-11-28).
+
+Target: score ≥ 0.7 on 3 of 5 tuning seeds; from tuning run 3, held-out median ≥ 0.7 with 5 of 8
+held-out seeds ending with 3+ species.
 
 ## 3. World (phase 3)
 

@@ -18,3 +18,16 @@ test('schemas compile and events validate', () => {
   const byId = new Map(log.events.map((e) => [e.id, e]));
   assert.equal(causalDepth(byId, c), 3);
 });
+
+test('every committed roster is valid', async () => {
+  const { readdirSync, existsSync } = await import('node:fs');
+  const { validateRoster } = await import('../tools/roster-check.mjs');
+  const { SIM_VERSION } = await import('../tank/sim.js');
+  const dirs = readdirSync(new URL('../runs/', import.meta.url)).filter((d) => existsSync(new URL(`../runs/${d}/roster.json`, import.meta.url)));
+  assert.ok(dirs.length >= 10, `expected 10 rosters, found ${dirs.length}`);
+  for (const d of dirs) {
+    const r = JSON.parse(readFileSync(new URL(`../runs/${d}/roster.json`, import.meta.url)));
+    assert.deepEqual(validateRoster(r), [], `runs/${d}/roster.json`);
+    assert.equal(r.meta.simVersion, SIM_VERSION, `runs/${d}/roster.json is from an older sim`);
+  }
+});

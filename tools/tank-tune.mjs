@@ -1,6 +1,6 @@
 // Tank tuning loop (plan phase 1): perturb rule parameters, never outcomes.
-// node tools/tank-tune.mjs [minutes=40] [maxIters=200]
-// Objective: median score over 5 seeds (the "3 of 5 above target" bar), tiebreak mean.
+// node tools/tank-tune.mjs [minutes=40] [maxIters=200] [seeds=11,22,...]   (0 0 <seeds> just scores the current params)
+// Objective: median score over the seeds, tiebreak mean.
 // Writes the best parameters back into tank/params.js and a log to runs/tuning/tank.jsonl.
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { runPool } from './pool.mjs';
@@ -8,7 +8,7 @@ import { TANK_PARAMS } from '../tank/params.js';
 import { makeRng } from '../lib/prng.js';
 
 const minutes = Number(process.argv[2] ?? 40), maxIters = Number(process.argv[3] ?? 200);
-const SEEDS = [11, 22, 33, 44, 55];
+const SEEDS = (process.argv[4] ?? '11,22,33,44,55,1,2,3,4,5').split(',').map(Number);
 // Rules only. Yardsticks (minSpecies, splitDist, clusterEvery) are frozen: DECISIONS.md "Phase 1 - tuning".
 const KNOBS = ['planktonGrowth', 'algaeGrowth', 'mateDist', 'mutSigma', 'weightSigma',
   'attackCost', 'atkK', 'armorDef', 'huntEff', 'bodyFood', 'metaSize', 'metaArmor', 'budAt', 'tideAmp', 'tidePeriod',
@@ -22,7 +22,8 @@ const logf = 'runs/tuning/tank.jsonl';
 async function evaluate(params) {
   const res = await runPool(job, SEEDS.map((seed) => ({ seed, params })));
   const sc = res.map((r) => r.score).sort((a, b) => a - b);
-  return { median: sc[2], mean: sc.reduce((a, b) => a + b, 0) / sc.length, passing: sc.filter((s) => s >= 0.7).length, res };
+  const m = sc.length >> 1;
+  return { median: sc.length % 2 ? sc[m] : (sc[m - 1] + sc[m]) / 2, mean: sc.reduce((a, b) => a + b, 0) / sc.length, passing: sc.filter((s) => s >= 0.7).length, res };
 }
 // Per-seed summary for the log: total, each part, species alive at the end.
 const seeds = (res) => res.map((r) => ({ seed: r.seed, score: +r.score.toFixed(3), alive: r.alive, parts: Object.fromEntries(Object.entries(r.parts).map(([k, v]) => [k, +v.toFixed(2)])) }));
@@ -34,9 +35,9 @@ let best = { ...TANK_PARAMS };
 let bestEval = await evaluate(best);
 console.log('start', bestEval.median.toFixed(3), bestEval.mean.toFixed(3), 'passing', bestEval.passing);
 console.log(seedLine(bestEval.res));
-appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: 0, median: bestEval.median, mean: bestEval.mean, passing: bestEval.passing, seeds: seeds(bestEval.res), params: best }) + '\n');
+appendFileSync(logf, JSON.stringify({ at: new Date().toISOString(), iter: 0, seedList: SEEDS, median: bestEval.median, mean: bestEval.mean, passing: bestEval.passing, seeds: seeds(bestEval.res), params: best }) + '\n');
 let it = 0;
-while (Date.now() < end && it < maxIters && bestEval.passing < 5) {
+while (Date.now() < end && it < maxIters && bestEval.passing < SEEDS.length) {
   it++;
   const cand = { ...best };
   const k = 1 + rng.int(3), changed = [];

@@ -1,0 +1,5240 @@
+{
+ "meta": {
+  "seed": 9,
+  "ticks": 40000,
+  "simVersion": "tank-3"
+ },
+ "species": [
+  {
+   "id": "S0",
+   "name": "Nion",
+   "parent": null,
+   "appeared": 0,
+   "extinct": 1500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.32,
+    "armor": 0.19,
+    "appendages": 1,
+    "diet": 0.28,
+    "hue": 0.06,
+    "brain": 0.15
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.86,
+    "ambushing": 0,
+    "grazing": 0.77,
+    "hunting": 0.79,
+    "anchored": 0.04,
+    "kinHunting": 0.87
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 220,
+   "fossilCount": 21,
+   "fossils": [
+    {
+     "id": "T2",
+     "tick": 15,
+     "x": 130,
+     "layer": 0
+    },
+    {
+     "id": "T3",
+     "tick": 16,
+     "x": 76,
+     "layer": 0
+    },
+    {
+     "id": "T4",
+     "tick": 18,
+     "x": 63,
+     "layer": 0
+    },
+    {
+     "id": "T5",
+     "tick": 40,
+     "x": 59,
+     "layer": 0
+    },
+    {
+     "id": "T17",
+     "tick": 197,
+     "x": 141,
+     "layer": 0
+    },
+    {
+     "id": "T31",
+     "tick": 1058,
+     "x": 68,
+     "layer": 1
+    },
+    {
+     "id": "T8",
+     "tick": 53,
+     "x": 56,
+     "layer": 0
+    },
+    {
+     "id": "T13",
+     "tick": 102,
+     "x": 74,
+     "layer": 0
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "name": "Quoops",
+   "parent": "S0",
+   "appeared": 250,
+   "extinct": 6250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.74,
+    "armor": 0.21,
+    "appendages": 2,
+    "diet": 0.46,
+    "hue": 0.2,
+    "brain": 0.36
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.84,
+    "ambushing": 0.02,
+    "grazing": 0.85,
+    "hunting": 0.85,
+    "anchored": 0,
+    "kinHunting": 0.85
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 19,
+   "fossilCount": 4,
+   "fossils": [
+    {
+     "id": "T36",
+     "tick": 1241,
+     "x": 87,
+     "layer": 1
+    },
+    {
+     "id": "T39",
+     "tick": 1466,
+     "x": 86,
+     "layer": 1
+    },
+    {
+     "id": "T60",
+     "tick": 2253,
+     "x": 101,
+     "layer": 2
+    },
+    {
+     "id": "T109",
+     "tick": 4881,
+     "x": 109,
+     "layer": 4
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Thaeella",
+   "parent": "S0",
+   "appeared": 500,
+   "extinct": 4750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 3,
+    "size": 0.33,
+    "armor": 0.18,
+    "appendages": 1,
+    "diet": 0.15,
+    "hue": 0.29,
+    "brain": 0.18
+   },
+   "behaviors": {
+    "fleeing": 0.03,
+    "schooling": 0.92,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.52,
+    "anchored": 0.16,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 62,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T50",
+     "tick": 1762,
+     "x": 137,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Nichouula",
+   "parent": "S0",
+   "appeared": 750,
+   "extinct": 1500,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.33,
+    "armor": 0.18,
+    "appendages": 1,
+    "diet": 0.28,
+    "hue": 0.98,
+    "brain": 0.39
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.67,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.99,
+    "anchored": 0.03,
+    "kinHunting": 0.78
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 20,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S4",
+   "name": "Druzyella",
+   "parent": "S2",
+   "appeared": 750,
+   "extinct": 7000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.96,
+    "armor": 0.16,
+    "appendages": 1,
+    "diet": 0.28,
+    "hue": 0.9,
+    "brain": 0.05
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.62,
+    "ambushing": 0,
+    "grazing": 0.88,
+    "hunting": 0.9,
+    "anchored": 0.03,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 100,
+   "fossilCount": 26,
+   "fossils": [
+    {
+     "id": "T27",
+     "tick": 956,
+     "x": 47,
+     "layer": 0
+    },
+    {
+     "id": "T32",
+     "tick": 1100,
+     "x": 42,
+     "layer": 1
+    },
+    {
+     "id": "T33",
+     "tick": 1143,
+     "x": 46,
+     "layer": 1
+    },
+    {
+     "id": "T34",
+     "tick": 1207,
+     "x": 39,
+     "layer": 1
+    },
+    {
+     "id": "T73",
+     "tick": 3067,
+     "x": 3,
+     "layer": 3
+    },
+    {
+     "id": "T89",
+     "tick": 4156,
+     "x": 25,
+     "layer": 4
+    },
+    {
+     "id": "T105",
+     "tick": 4741,
+     "x": 19,
+     "layer": 4
+    },
+    {
+     "id": "T61",
+     "tick": 2274,
+     "x": 44,
+     "layer": 2
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "Quupod",
+   "parent": "S2",
+   "appeared": 1000,
+   "extinct": 2000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.53,
+    "armor": 0.42,
+    "appendages": 1,
+    "diet": 0.23,
+    "hue": 0.03,
+    "brain": 0.19
+   },
+   "behaviors": {
+    "fleeing": 0.18,
+    "schooling": 0.95,
+    "ambushing": 0,
+    "grazing": 0.62,
+    "hunting": 0.5,
+    "anchored": 0.08,
+    "kinHunting": 0.95
+   },
+   "range": [
+    "intertidal"
+   ],
+   "peakPop": 31,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T47",
+     "tick": 1735,
+     "x": 111,
+     "layer": 1
+    },
+    {
+     "id": "T51",
+     "tick": 1782,
+     "x": 111,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "name": "Mepypod",
+   "parent": "S4",
+   "appeared": 1750,
+   "extinct": 6250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 6,
+    "size": 0.86,
+    "armor": 0.37,
+    "appendages": 0,
+    "diet": 0.08,
+    "hue": 0.96,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.81,
+    "ambushing": 0,
+    "grazing": 0.76,
+    "hunting": 0.94,
+    "anchored": 0,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 23,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T76",
+     "tick": 3338,
+     "x": 94,
+     "layer": 3
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "name": "Glipuella",
+   "parent": "S2",
+   "appeared": 2000,
+   "extinct": 27250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.58,
+    "armor": 0.39,
+    "appendages": 2,
+    "diet": 0.34,
+    "hue": 0.28,
+    "brain": 0.01
+   },
+   "behaviors": {
+    "fleeing": 0.03,
+    "schooling": 0.98,
+    "ambushing": 0,
+    "grazing": 0.61,
+    "hunting": 0.11,
+    "anchored": 0.06,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 60,
+   "fossilCount": 19,
+   "fossils": [
+    {
+     "id": "T57",
+     "tick": 2215,
+     "x": 123,
+     "layer": 2
+    },
+    {
+     "id": "T84",
+     "tick": 3905,
+     "x": 137,
+     "layer": 3
+    },
+    {
+     "id": "T155",
+     "tick": 7690,
+     "x": 137,
+     "layer": 7
+    },
+    {
+     "id": "T171",
+     "tick": 8986,
+     "x": 125,
+     "layer": 8
+    },
+    {
+     "id": "T290",
+     "tick": 18356,
+     "x": 137,
+     "layer": 18
+    },
+    {
+     "id": "T242",
+     "tick": 14307,
+     "x": 131,
+     "layer": 14
+    },
+    {
+     "id": "T247",
+     "tick": 14790,
+     "x": 132,
+     "layer": 14
+    },
+    {
+     "id": "T277",
+     "tick": 17083,
+     "x": 126,
+     "layer": 17
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "Noella",
+   "parent": "S6",
+   "appeared": 2000,
+   "extinct": 8000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 0.95,
+    "armor": 0.05,
+    "appendages": 2,
+    "diet": 0.47,
+    "hue": 0.74,
+    "brain": 0.33
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.37,
+    "ambushing": 0,
+    "grazing": 0.92,
+    "hunting": 0.92,
+    "anchored": 0.02,
+    "kinHunting": 0.9
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 20,
+   "fossilCount": 13,
+   "fossils": [
+    {
+     "id": "T67",
+     "tick": 2503,
+     "x": 30,
+     "layer": 2
+    },
+    {
+     "id": "T75",
+     "tick": 3311,
+     "x": 16,
+     "layer": 3
+    },
+    {
+     "id": "T77",
+     "tick": 3340,
+     "x": 45,
+     "layer": 3
+    },
+    {
+     "id": "T90",
+     "tick": 4229,
+     "x": 11,
+     "layer": 4
+    },
+    {
+     "id": "T94",
+     "tick": 4309,
+     "x": 7,
+     "layer": 4
+    },
+    {
+     "id": "T96",
+     "tick": 4385,
+     "x": 15,
+     "layer": 4
+    },
+    {
+     "id": "T100",
+     "tick": 4563,
+     "x": 4,
+     "layer": 4
+    },
+    {
+     "id": "T147",
+     "tick": 6777,
+     "x": 64,
+     "layer": 6
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "name": "Chouthrix",
+   "parent": "S1",
+   "appeared": 2500,
+   "extinct": 3750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.73,
+    "armor": 0.26,
+    "appendages": 5,
+    "diet": 0.63,
+    "hue": 0.2,
+    "brain": 0.45
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.68,
+    "ambushing": 0.09,
+    "grazing": 0.82,
+    "hunting": 0.89,
+    "anchored": 0.02,
+    "kinHunting": 0.65
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 11,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S10",
+   "name": "Souyne",
+   "parent": "S6",
+   "appeared": 2500,
+   "extinct": 2750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.71,
+    "armor": 0.18,
+    "appendages": 0,
+    "diet": 0.03,
+    "hue": 0.02,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0.32,
+    "schooling": 0.89,
+    "ambushing": 0,
+    "grazing": 0.56,
+    "hunting": 0.74,
+    "anchored": 0,
+    "kinHunting": 0.99
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 13,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T68",
+     "tick": 2565,
+     "x": 106,
+     "layer": 2
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "name": "Ziidae",
+   "parent": "S4",
+   "appeared": 4000,
+   "extinct": 7000,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 1,
+    "armor": 0.26,
+    "appendages": 3,
+    "diet": 0.36,
+    "hue": 0.9,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.52,
+    "ambushing": 0,
+    "grazing": 0.89,
+    "hunting": 0.88,
+    "anchored": 0.06,
+    "kinHunting": 0.89
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 37,
+   "fossilCount": 10,
+   "fossils": [
+    {
+     "id": "T88",
+     "tick": 4002,
+     "x": 103,
+     "layer": 4
+    },
+    {
+     "id": "T104",
+     "tick": 4664,
+     "x": 21,
+     "layer": 4
+    },
+    {
+     "id": "T111",
+     "tick": 4993,
+     "x": 23,
+     "layer": 4
+    },
+    {
+     "id": "T116",
+     "tick": 5049,
+     "x": 11,
+     "layer": 5
+    },
+    {
+     "id": "T119",
+     "tick": 5188,
+     "x": 22,
+     "layer": 5
+    },
+    {
+     "id": "T124",
+     "tick": 5385,
+     "x": 79,
+     "layer": 5
+    },
+    {
+     "id": "T133",
+     "tick": 5860,
+     "x": 100,
+     "layer": 5
+    },
+    {
+     "id": "T142",
+     "tick": 6385,
+     "x": 113,
+     "layer": 6
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "name": "Reops",
+   "parent": "S6",
+   "appeared": 4000,
+   "extinct": 5000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 7,
+    "size": 0.97,
+    "armor": 0.2,
+    "appendages": 2,
+    "diet": 0.13,
+    "hue": 0.08,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.85,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.8,
+    "anchored": 0,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 11,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S13",
+   "name": "Lumoella",
+   "parent": "S8",
+   "appeared": 4250,
+   "extinct": 5000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.94,
+    "armor": 0.02,
+    "appendages": 1,
+    "diet": 0.26,
+    "hue": 0.78,
+    "brain": 0.38
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.12,
+    "ambushing": 0,
+    "grazing": 0.95,
+    "hunting": 0.96,
+    "anchored": 0.06,
+    "kinHunting": 0.79
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 9,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S14",
+   "name": "Quuidae",
+   "parent": "S11",
+   "appeared": 4250,
+   "extinct": 5250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 0.8,
+    "armor": 0.23,
+    "appendages": 2,
+    "diet": 0.15,
+    "hue": 0.91,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.39,
+    "ambushing": 0,
+    "grazing": 0.93,
+    "hunting": 0.93,
+    "anchored": 0,
+    "kinHunting": 0.77
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 14,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S15",
+   "name": "Kedryax",
+   "parent": "S4",
+   "appeared": 4500,
+   "extinct": 5500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.94,
+    "armor": 0.19,
+    "appendages": 3,
+    "diet": 0.33,
+    "hue": 0.71,
+    "brain": 0.35
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.43,
+    "ambushing": 0,
+    "grazing": 0.8,
+    "hunting": 0.68,
+    "anchored": 0.1,
+    "kinHunting": 0.81
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 10,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T99",
+     "tick": 4522,
+     "x": 69,
+     "layer": 4
+    },
+    {
+     "id": "T103",
+     "tick": 4632,
+     "x": 85,
+     "layer": 4
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "name": "Suula",
+   "parent": "S11",
+   "appeared": 5000,
+   "extinct": 6000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.99,
+    "armor": 0.14,
+    "appendages": 3,
+    "diet": 0.27,
+    "hue": 0.74,
+    "brain": 0.1
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.56,
+    "ambushing": 0,
+    "grazing": 0.89,
+    "hunting": 0.91,
+    "anchored": 0.11,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 22,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T120",
+     "tick": 5235,
+     "x": 41,
+     "layer": 5
+    },
+    {
+     "id": "T130",
+     "tick": 5734,
+     "x": 97,
+     "layer": 5
+    },
+    {
+     "id": "T134",
+     "tick": 5931,
+     "x": 100,
+     "layer": 5
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "name": "Xeraeon",
+   "parent": "S8",
+   "appeared": 5500,
+   "extinct": 14000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.98,
+    "armor": 0.02,
+    "appendages": 8,
+    "diet": 0.46,
+    "hue": 0.61,
+    "brain": 0.04
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.46,
+    "ambushing": 0,
+    "grazing": 0.92,
+    "hunting": 0.98,
+    "anchored": 0.04,
+    "kinHunting": 0.49
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 65,
+   "fossilCount": 19,
+   "fossils": [
+    {
+     "id": "T137",
+     "tick": 6056,
+     "x": 0,
+     "layer": 6
+    },
+    {
+     "id": "T138",
+     "tick": 6140,
+     "x": 24,
+     "layer": 6
+    },
+    {
+     "id": "T153",
+     "tick": 7333,
+     "x": 7,
+     "layer": 7
+    },
+    {
+     "id": "T157",
+     "tick": 7999,
+     "x": 72,
+     "layer": 7
+    },
+    {
+     "id": "T193",
+     "tick": 10932,
+     "x": 107,
+     "layer": 10
+    },
+    {
+     "id": "T165",
+     "tick": 8527,
+     "x": 43,
+     "layer": 8
+    },
+    {
+     "id": "T167",
+     "tick": 8717,
+     "x": 27,
+     "layer": 8
+    },
+    {
+     "id": "T180",
+     "tick": 9619,
+     "x": 34,
+     "layer": 9
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "name": "Loura",
+   "parent": "S11",
+   "appeared": 5500,
+   "extinct": 5750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 1,
+    "armor": 0.17,
+    "appendages": 1,
+    "diet": 0.48,
+    "hue": 0.76,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0,
+    "ambushing": 0,
+    "grazing": 0.94,
+    "hunting": 1,
+    "anchored": 0,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 8,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S19",
+   "name": "Kukouidae",
+   "parent": "S17",
+   "appeared": 8000,
+   "extinct": 9000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.97,
+    "armor": 0.02,
+    "appendages": 5,
+    "diet": 0.36,
+    "hue": 0.67,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.42,
+    "ambushing": 0,
+    "grazing": 0.78,
+    "hunting": 0.43,
+    "anchored": 0.07,
+    "kinHunting": 0.67
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 14,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T166",
+     "tick": 8638,
+     "x": 0,
+     "layer": 8
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "name": "Roula",
+   "parent": "S17",
+   "appeared": 8500,
+   "extinct": 10250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 1,
+    "armor": 0,
+    "appendages": 6,
+    "diet": 0.47,
+    "hue": 0.74,
+    "brain": 0.06
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.14,
+    "ambushing": 0,
+    "grazing": 0.95,
+    "hunting": 1,
+    "anchored": 0,
+    "kinHunting": 0.41
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 9,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T179",
+     "tick": 9533,
+     "x": 47,
+     "layer": 9
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "name": "Puon",
+   "parent": "S17",
+   "appeared": 10000,
+   "extinct": 16500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.82,
+    "armor": 0.08,
+    "appendages": 5,
+    "diet": 0.26,
+    "hue": 0.68,
+    "brain": 0.13
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.62,
+    "ambushing": 0,
+    "grazing": 0.85,
+    "hunting": 0.82,
+    "anchored": 0.17,
+    "kinHunting": 0.87
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 86,
+   "fossilCount": 17,
+   "fossils": [
+    {
+     "id": "T192",
+     "tick": 10928,
+     "x": 1,
+     "layer": 10
+    },
+    {
+     "id": "T194",
+     "tick": 10937,
+     "x": 20,
+     "layer": 10
+    },
+    {
+     "id": "T198",
+     "tick": 11244,
+     "x": 86,
+     "layer": 11
+    },
+    {
+     "id": "T200",
+     "tick": 11441,
+     "x": 35,
+     "layer": 11
+    },
+    {
+     "id": "T259",
+     "tick": 15744,
+     "x": 100,
+     "layer": 15
+    },
+    {
+     "id": "T202",
+     "tick": 11451,
+     "x": 47,
+     "layer": 11
+    },
+    {
+     "id": "T205",
+     "tick": 11608,
+     "x": 85,
+     "layer": 11
+    },
+    {
+     "id": "T225",
+     "tick": 13248,
+     "x": 92,
+     "layer": 13
+    }
+   ]
+  },
+  {
+   "id": "S22",
+   "name": "Draeon",
+   "parent": "S7",
+   "appeared": 10750,
+   "extinct": 11000,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.67,
+    "armor": 0.33,
+    "appendages": 1,
+    "diet": 0.52,
+    "hue": 0.11,
+    "brain": 0.18
+   },
+   "behaviors": {
+    "fleeing": 0.63,
+    "schooling": 0.63,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.01,
+    "anchored": 0.18,
+    "kinHunting": 0.7
+   },
+   "range": [
+    "highpool"
+   ],
+   "peakPop": 8,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S23",
+   "name": "Sapod",
+   "parent": "S7",
+   "appeared": 11000,
+   "extinct": 12250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.68,
+    "armor": 0.55,
+    "appendages": 1,
+    "diet": 0.57,
+    "hue": 0.09,
+    "brain": 0.04
+   },
+   "behaviors": {
+    "fleeing": 0.58,
+    "schooling": 0.86,
+    "ambushing": 0,
+    "grazing": 0.7,
+    "hunting": 0.08,
+    "anchored": 0.06,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 8,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S24",
+   "name": "Pechethrix",
+   "parent": "S21",
+   "appeared": 12000,
+   "extinct": 15000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.95,
+    "armor": 0.3,
+    "appendages": 7,
+    "diet": 0.39,
+    "hue": 0.87,
+    "brain": 0.14
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.24,
+    "ambushing": 0,
+    "grazing": 0.95,
+    "hunting": 0.99,
+    "anchored": 0,
+    "kinHunting": 0.89
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 41,
+   "fossilCount": 12,
+   "fossils": [
+    {
+     "id": "T213",
+     "tick": 12146,
+     "x": 37,
+     "layer": 12
+    },
+    {
+     "id": "T220",
+     "tick": 12802,
+     "x": 14,
+     "layer": 12
+    },
+    {
+     "id": "T221",
+     "tick": 12940,
+     "x": 9,
+     "layer": 12
+    },
+    {
+     "id": "T222",
+     "tick": 12955,
+     "x": 31,
+     "layer": 12
+    },
+    {
+     "id": "T223",
+     "tick": 12962,
+     "x": 59,
+     "layer": 12
+    },
+    {
+     "id": "T227",
+     "tick": 13419,
+     "x": 0,
+     "layer": 13
+    },
+    {
+     "id": "T228",
+     "tick": 13487,
+     "x": 42,
+     "layer": 13
+    },
+    {
+     "id": "T241",
+     "tick": 14276,
+     "x": 40,
+     "layer": 14
+    }
+   ]
+  },
+  {
+   "id": "S25",
+   "name": "Ramyidae",
+   "parent": "S24",
+   "appeared": 14000,
+   "extinct": 20000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.99,
+    "armor": 0.5,
+    "appendages": 8,
+    "diet": 0.49,
+    "hue": 0.69,
+    "brain": 0.33
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.29,
+    "ambushing": 0,
+    "grazing": 0.93,
+    "hunting": 0.99,
+    "anchored": 0.02,
+    "kinHunting": 0.93
+   },
+   "range": [
+    "deep",
+    "intertidal"
+   ],
+   "peakPop": 53,
+   "fossilCount": 10,
+   "fossils": [
+    {
+     "id": "T237",
+     "tick": 14113,
+     "x": 32,
+     "layer": 14
+    },
+    {
+     "id": "T238",
+     "tick": 14224,
+     "x": 38,
+     "layer": 14
+    },
+    {
+     "id": "T243",
+     "tick": 14377,
+     "x": 3,
+     "layer": 14
+    },
+    {
+     "id": "T252",
+     "tick": 15223,
+     "x": 35,
+     "layer": 15
+    },
+    {
+     "id": "T253",
+     "tick": 15249,
+     "x": 13,
+     "layer": 15
+    },
+    {
+     "id": "T264",
+     "tick": 16138,
+     "x": 27,
+     "layer": 16
+    },
+    {
+     "id": "T267",
+     "tick": 16251,
+     "x": 21,
+     "layer": 16
+    },
+    {
+     "id": "T269",
+     "tick": 16329,
+     "x": 18,
+     "layer": 16
+    }
+   ]
+  },
+  {
+   "id": "S26",
+   "name": "Raviix",
+   "parent": "S25",
+   "appeared": 15000,
+   "extinct": 17250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 0.93,
+    "armor": 0.68,
+    "appendages": 8,
+    "diet": 0.5,
+    "hue": 0.7,
+    "brain": 0.24
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.35,
+    "ambushing": 0,
+    "grazing": 0.93,
+    "hunting": 1,
+    "anchored": 0.15,
+    "kinHunting": 0.75
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 16,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T261",
+     "tick": 15767,
+     "x": 97,
+     "layer": 15
+    },
+    {
+     "id": "T271",
+     "tick": 16390,
+     "x": 74,
+     "layer": 16
+    }
+   ]
+  },
+  {
+   "id": "S27",
+   "name": "Chuella",
+   "parent": "S25",
+   "appeared": 17000,
+   "extinct": 18500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.92,
+    "armor": 0.41,
+    "appendages": 8,
+    "diet": 0.37,
+    "hue": 0.75,
+    "brain": 0.33
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.19,
+    "ambushing": 0,
+    "grazing": 0.96,
+    "hunting": 0.99,
+    "anchored": 0.02,
+    "kinHunting": 0.95
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 39,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T282",
+     "tick": 17307,
+     "x": 29,
+     "layer": 17
+    },
+    {
+     "id": "T285",
+     "tick": 17940,
+     "x": 30,
+     "layer": 17
+    }
+   ]
+  },
+  {
+   "id": "S28",
+   "name": "Lozuax",
+   "parent": "S27",
+   "appeared": 18000,
+   "extinct": 21750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.97,
+    "armor": 0.43,
+    "appendages": 8,
+    "diet": 0.42,
+    "hue": 0.69,
+    "brain": 0.23
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.06,
+    "ambushing": 0,
+    "grazing": 0.98,
+    "hunting": 0.99,
+    "anchored": 0.02,
+    "kinHunting": 0.65
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 20,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T295",
+     "tick": 18622,
+     "x": 52,
+     "layer": 18
+    }
+   ]
+  },
+  {
+   "id": "S29",
+   "name": "Nykoon",
+   "parent": "S7",
+   "appeared": 18500,
+   "extinct": 31250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.47,
+    "armor": 0.49,
+    "appendages": 1,
+    "diet": 0.24,
+    "hue": 0.23,
+    "brain": 0.01
+   },
+   "behaviors": {
+    "fleeing": 0.24,
+    "schooling": 0.98,
+    "ambushing": 0,
+    "grazing": 0.47,
+    "hunting": 0.04,
+    "anchored": 0,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 48,
+   "fossilCount": 17,
+   "fossils": [
+    {
+     "id": "T297",
+     "tick": 18788,
+     "x": 126,
+     "layer": 18
+    },
+    {
+     "id": "T300",
+     "tick": 19132,
+     "x": 122,
+     "layer": 19
+    },
+    {
+     "id": "T302",
+     "tick": 19349,
+     "x": 126,
+     "layer": 19
+    },
+    {
+     "id": "T306",
+     "tick": 19670,
+     "x": 132,
+     "layer": 19
+    },
+    {
+     "id": "T568",
+     "tick": 30007,
+     "x": 129,
+     "layer": 30
+    },
+    {
+     "id": "T317",
+     "tick": 21374,
+     "x": 124,
+     "layer": 21
+    },
+    {
+     "id": "T320",
+     "tick": 21668,
+     "x": 127,
+     "layer": 21
+    },
+    {
+     "id": "T343",
+     "tick": 23949,
+     "x": 121,
+     "layer": 23
+    }
+   ]
+  },
+  {
+   "id": "S30",
+   "name": "Kaeraops",
+   "parent": "S7",
+   "appeared": 19000,
+   "extinct": 23750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.64,
+    "armor": 0.45,
+    "appendages": 0,
+    "diet": 0.53,
+    "hue": 0.34,
+    "brain": 0.18
+   },
+   "behaviors": {
+    "fleeing": 0.04,
+    "schooling": 0.82,
+    "ambushing": 0.44,
+    "grazing": 0.65,
+    "hunting": 0,
+    "anchored": 0.17,
+    "kinHunting": 0
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 12,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T303",
+     "tick": 19409,
+     "x": 132,
+     "layer": 19
+    }
+   ]
+  },
+  {
+   "id": "S31",
+   "name": "Loukaeidae",
+   "parent": "S29",
+   "appeared": 20250,
+   "extinct": 22250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.6,
+    "armor": 0.52,
+    "appendages": 0,
+    "diet": 0.11,
+    "hue": 0.21,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0.37,
+    "schooling": 0.83,
+    "ambushing": 0,
+    "grazing": 0.44,
+    "hunting": 0.03,
+    "anchored": 0.05,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 19,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S32",
+   "name": "Queula",
+   "parent": "S7",
+   "appeared": 21500,
+   "extinct": 37750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.51,
+    "armor": 0.23,
+    "appendages": 0,
+    "diet": 0,
+    "hue": 0.11,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.84,
+    "ambushing": 0,
+    "grazing": 0.67,
+    "hunting": 0,
+    "anchored": 0.03,
+    "kinHunting": 0.8
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 342,
+   "fossilCount": 79,
+   "fossils": [
+    {
+     "id": "T325",
+     "tick": 21919,
+     "x": 121,
+     "layer": 21
+    },
+    {
+     "id": "T348",
+     "tick": 24446,
+     "x": 92,
+     "layer": 24
+    },
+    {
+     "id": "T350",
+     "tick": 24519,
+     "x": 112,
+     "layer": 24
+    },
+    {
+     "id": "T351",
+     "tick": 24600,
+     "x": 84,
+     "layer": 24
+    },
+    {
+     "id": "T585",
+     "tick": 30393,
+     "x": 80,
+     "layer": 30
+    },
+    {
+     "id": "T640",
+     "tick": 31264,
+     "x": 91,
+     "layer": 31
+    },
+    {
+     "id": "T689",
+     "tick": 32028,
+     "x": 89,
+     "layer": 32
+    },
+    {
+     "id": "T806",
+     "tick": 34319,
+     "x": 80,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S33",
+   "name": "Glion",
+   "parent": "S29",
+   "appeared": 21750,
+   "extinct": 34000,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.88,
+    "armor": 0.4,
+    "appendages": 1,
+    "diet": 0.02,
+    "hue": 0.22,
+    "brain": 0.15
+   },
+   "behaviors": {
+    "fleeing": 0.1,
+    "schooling": 0.99,
+    "ambushing": 0,
+    "grazing": 0.32,
+    "hunting": 0.02,
+    "anchored": 0.25,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 73,
+   "fossilCount": 24,
+   "fossils": [
+    {
+     "id": "T409",
+     "tick": 26881,
+     "x": 121,
+     "layer": 26
+    },
+    {
+     "id": "T420",
+     "tick": 27163,
+     "x": 125,
+     "layer": 27
+    },
+    {
+     "id": "T421",
+     "tick": 27166,
+     "x": 131,
+     "layer": 27
+    },
+    {
+     "id": "T422",
+     "tick": 27195,
+     "x": 125,
+     "layer": 27
+    },
+    {
+     "id": "T545",
+     "tick": 29599,
+     "x": 137,
+     "layer": 29
+    },
+    {
+     "id": "T665",
+     "tick": 31577,
+     "x": 135,
+     "layer": 31
+    },
+    {
+     "id": "T731",
+     "tick": 32936,
+     "x": 137,
+     "layer": 32
+    },
+    {
+     "id": "T477",
+     "tick": 28372,
+     "x": 137,
+     "layer": 28
+    }
+   ]
+  },
+  {
+   "id": "S34",
+   "name": "Quareula",
+   "parent": "S7",
+   "appeared": 23500,
+   "extinct": 28250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.67,
+    "armor": 0.41,
+    "appendages": 4,
+    "diet": 0.36,
+    "hue": 0.16,
+    "brain": 0.08
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.9,
+    "ambushing": 0,
+    "grazing": 0.46,
+    "hunting": 0,
+    "anchored": 0.07,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "highpool"
+   ],
+   "peakPop": 12,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T342",
+     "tick": 23943,
+     "x": 136,
+     "layer": 23
+    }
+   ]
+  },
+  {
+   "id": "S35",
+   "name": "Mithrix",
+   "parent": "S29",
+   "appeared": 24250,
+   "extinct": 25500,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.75,
+    "armor": 0.54,
+    "appendages": 3,
+    "diet": 0.31,
+    "hue": 0.15,
+    "brain": 0.06
+   },
+   "behaviors": {
+    "fleeing": 0.09,
+    "schooling": 0.94,
+    "ambushing": 0,
+    "grazing": 0.48,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.83
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 17,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S36",
+   "name": "Kuax",
+   "parent": "S35",
+   "appeared": 24750,
+   "extinct": 30250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 5,
+    "size": 0.62,
+    "armor": 0.48,
+    "appendages": 0,
+    "diet": 0.31,
+    "hue": 0.1,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0.07,
+    "schooling": 0.65,
+    "ambushing": 0,
+    "grazing": 0.47,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.95
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 9,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S37",
+   "name": "Driula",
+   "parent": "S7",
+   "appeared": 25000,
+   "extinct": 38250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.64,
+    "armor": 0.29,
+    "appendages": 1,
+    "diet": 0.32,
+    "hue": 0.34,
+    "brain": 0.05
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.93,
+    "ambushing": 0.01,
+    "grazing": 0.43,
+    "hunting": 0.03,
+    "anchored": 0.01,
+    "kinHunting": 0.92
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 31,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T493",
+     "tick": 28744,
+     "x": 135,
+     "layer": 28
+    },
+    {
+     "id": "T515",
+     "tick": 29033,
+     "x": 135,
+     "layer": 29
+    },
+    {
+     "id": "T718",
+     "tick": 32593,
+     "x": 127,
+     "layer": 32
+    }
+   ]
+  },
+  {
+   "id": "S38",
+   "name": "Ruura",
+   "parent": "S32",
+   "appeared": 25500,
+   "extinct": 30000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.63,
+    "armor": 0.33,
+    "appendages": 1,
+    "diet": 0.19,
+    "hue": 0.11,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0.04,
+    "schooling": 0.36,
+    "ambushing": 0,
+    "grazing": 0.84,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.72
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 69,
+   "fossilCount": 8,
+   "fossils": [
+    {
+     "id": "T370",
+     "tick": 25616,
+     "x": 36,
+     "layer": 25
+    },
+    {
+     "id": "T371",
+     "tick": 25622,
+     "x": 16,
+     "layer": 25
+    },
+    {
+     "id": "T391",
+     "tick": 26412,
+     "x": 35,
+     "layer": 26
+    },
+    {
+     "id": "T408",
+     "tick": 26866,
+     "x": 47,
+     "layer": 26
+    },
+    {
+     "id": "T416",
+     "tick": 27035,
+     "x": 15,
+     "layer": 27
+    },
+    {
+     "id": "T435",
+     "tick": 27364,
+     "x": 0,
+     "layer": 27
+    },
+    {
+     "id": "T528",
+     "tick": 29264,
+     "x": 0,
+     "layer": 29
+    },
+    {
+     "id": "T559",
+     "tick": 29925,
+     "x": 1,
+     "layer": 29
+    }
+   ]
+  },
+  {
+   "id": "S39",
+   "name": "Draon",
+   "parent": "S38",
+   "appeared": 25750,
+   "extinct": 27000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.64,
+    "armor": 0.33,
+    "appendages": 2,
+    "diet": 0.33,
+    "hue": 0.2,
+    "brain": 0.13
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.19,
+    "ambushing": 0,
+    "grazing": 0.61,
+    "hunting": 0,
+    "anchored": 0.17,
+    "kinHunting": 0.5
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 18,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T376",
+     "tick": 25780,
+     "x": 0,
+     "layer": 25
+    },
+    {
+     "id": "T377",
+     "tick": 25788,
+     "x": 5,
+     "layer": 25
+    }
+   ]
+  },
+  {
+   "id": "S40",
+   "name": "Luidae",
+   "parent": "S38",
+   "appeared": 26250,
+   "extinct": 38750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.65,
+    "armor": 0.33,
+    "appendages": 0,
+    "diet": 0.01,
+    "hue": 0.27,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.79,
+    "ambushing": 0,
+    "grazing": 0.77,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.88
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 312,
+   "fossilCount": 112,
+   "fossils": [
+    {
+     "id": "T405",
+     "tick": 26771,
+     "x": 43,
+     "layer": 26
+    },
+    {
+     "id": "T415",
+     "tick": 27010,
+     "x": 20,
+     "layer": 27
+    },
+    {
+     "id": "T423",
+     "tick": 27207,
+     "x": 41,
+     "layer": 27
+    },
+    {
+     "id": "T425",
+     "tick": 27231,
+     "x": 29,
+     "layer": 27
+    },
+    {
+     "id": "T964",
+     "tick": 36912,
+     "x": 48,
+     "layer": 36
+    },
+    {
+     "id": "T706",
+     "tick": 32452,
+     "x": 31,
+     "layer": 32
+    },
+    {
+     "id": "T820",
+     "tick": 34526,
+     "x": 39,
+     "layer": 34
+    },
+    {
+     "id": "T840",
+     "tick": 34907,
+     "x": 75,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S41",
+   "name": "Quoax",
+   "parent": "S38",
+   "appeared": 26500,
+   "extinct": 27250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 4,
+    "size": 0.64,
+    "armor": 0.4,
+    "appendages": 2,
+    "diet": 0.25,
+    "hue": 0.26,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0.04,
+    "schooling": 0.02,
+    "ambushing": 0,
+    "grazing": 0.97,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 10,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S42",
+   "name": "Theyne",
+   "parent": "S40",
+   "appeared": 26500,
+   "extinct": 29500,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 5,
+    "size": 0.77,
+    "armor": 0.49,
+    "appendages": 2,
+    "diet": 0.05,
+    "hue": 0.11,
+    "brain": 0.19
+   },
+   "behaviors": {
+    "fleeing": 0.03,
+    "schooling": 0.09,
+    "ambushing": 0,
+    "grazing": 0.86,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.67
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 11,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S43",
+   "name": "Xaevathrix",
+   "parent": "S37",
+   "appeared": 27250,
+   "extinct": 29500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.6,
+    "armor": 0.33,
+    "appendages": 1,
+    "diet": 0.3,
+    "hue": 0.1,
+    "brain": 0.1
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.87,
+    "ambushing": 0,
+    "grazing": 0.43,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 8,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S44",
+   "name": "Kaops",
+   "parent": "S32",
+   "appeared": 27500,
+   "extinct": 34500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.53,
+    "armor": 0.45,
+    "appendages": 0,
+    "diet": 0.01,
+    "hue": 0.12,
+    "brain": 0.13
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.92,
+    "ambushing": 0,
+    "grazing": 0.52,
+    "hunting": 0.01,
+    "anchored": 0.01,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 128,
+   "fossilCount": 15,
+   "fossils": [
+    {
+     "id": "T446",
+     "tick": 27653,
+     "x": 105,
+     "layer": 27
+    },
+    {
+     "id": "T450",
+     "tick": 27749,
+     "x": 103,
+     "layer": 27
+    },
+    {
+     "id": "T456",
+     "tick": 27787,
+     "x": 85,
+     "layer": 27
+    },
+    {
+     "id": "T478",
+     "tick": 28377,
+     "x": 104,
+     "layer": 28
+    },
+    {
+     "id": "T484",
+     "tick": 28506,
+     "x": 91,
+     "layer": 28
+    },
+    {
+     "id": "T504",
+     "tick": 28892,
+     "x": 98,
+     "layer": 28
+    },
+    {
+     "id": "T509",
+     "tick": 28984,
+     "x": 105,
+     "layer": 28
+    },
+    {
+     "id": "T625",
+     "tick": 31046,
+     "x": 106,
+     "layer": 31
+    }
+   ]
+  },
+  {
+   "id": "S45",
+   "name": "Ramaula",
+   "parent": "S33",
+   "appeared": 27500,
+   "extinct": 36750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.61,
+    "armor": 0.68,
+    "appendages": 0,
+    "diet": 0.06,
+    "hue": 0.07,
+    "brain": 0.13
+   },
+   "behaviors": {
+    "fleeing": 0.02,
+    "schooling": 0.99,
+    "ambushing": 0,
+    "grazing": 0.3,
+    "hunting": 0.02,
+    "anchored": 0.15,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 34,
+   "fossilCount": 7,
+   "fossils": [
+    {
+     "id": "T463",
+     "tick": 28067,
+     "x": 124,
+     "layer": 28
+    },
+    {
+     "id": "T634",
+     "tick": 31234,
+     "x": 125,
+     "layer": 31
+    },
+    {
+     "id": "T814",
+     "tick": 34492,
+     "x": 126,
+     "layer": 34
+    },
+    {
+     "id": "T833",
+     "tick": 34722,
+     "x": 127,
+     "layer": 34
+    },
+    {
+     "id": "T872",
+     "tick": 35373,
+     "x": 123,
+     "layer": 35
+    },
+    {
+     "id": "T888",
+     "tick": 35648,
+     "x": 123,
+     "layer": 35
+    },
+    {
+     "id": "T937",
+     "tick": 36491,
+     "x": 123,
+     "layer": 36
+    }
+   ]
+  },
+  {
+   "id": "S46",
+   "name": "Chapod",
+   "parent": "S44",
+   "appeared": 27750,
+   "extinct": 38500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 0.62,
+    "armor": 0.86,
+    "appendages": 0,
+    "diet": 0,
+    "hue": 0.12,
+    "brain": 0.1
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.97,
+    "ambushing": 0,
+    "grazing": 0.43,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "intertidal"
+   ],
+   "peakPop": 27,
+   "fossilCount": 16,
+   "fossils": [
+    {
+     "id": "T455",
+     "tick": 27775,
+     "x": 109,
+     "layer": 27
+    },
+    {
+     "id": "T502",
+     "tick": 28855,
+     "x": 115,
+     "layer": 28
+    },
+    {
+     "id": "T505",
+     "tick": 28898,
+     "x": 111,
+     "layer": 28
+    },
+    {
+     "id": "T506",
+     "tick": 28926,
+     "x": 111,
+     "layer": 28
+    },
+    {
+     "id": "T916",
+     "tick": 36205,
+     "x": 110,
+     "layer": 36
+    },
+    {
+     "id": "T518",
+     "tick": 29062,
+     "x": 109,
+     "layer": 29
+    },
+    {
+     "id": "T582",
+     "tick": 30318,
+     "x": 109,
+     "layer": 30
+    },
+    {
+     "id": "T732",
+     "tick": 32962,
+     "x": 111,
+     "layer": 32
+    }
+   ]
+  },
+  {
+   "id": "S47",
+   "name": "Draegleax",
+   "parent": "S46",
+   "appeared": 28000,
+   "extinct": 30750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.56,
+    "armor": 0.58,
+    "appendages": 1,
+    "diet": 0.24,
+    "hue": 0.2,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.63,
+    "ambushing": 0,
+    "grazing": 0.46,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.7
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 12,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T530",
+     "tick": 29321,
+     "x": 100,
+     "layer": 29
+    }
+   ]
+  },
+  {
+   "id": "S48",
+   "name": "Paesoupod",
+   "parent": "S32",
+   "appeared": 28250,
+   "extinct": 29250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.54,
+    "armor": 0.26,
+    "appendages": 0,
+    "diet": 0.15,
+    "hue": 0.09,
+    "brain": 0.18
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.36,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.02,
+    "anchored": 0.05,
+    "kinHunting": 0.84
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 25,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S49",
+   "name": "Roix",
+   "parent": "S33",
+   "appeared": 28250,
+   "extinct": 37750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.66,
+    "armor": 0.42,
+    "appendages": 2,
+    "diet": 0.03,
+    "hue": 0.32,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0.08,
+    "schooling": 0.96,
+    "ambushing": 0,
+    "grazing": 0.3,
+    "hunting": 0.01,
+    "anchored": 0.12,
+    "kinHunting": 0.9
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 21,
+   "fossilCount": 6,
+   "fossils": [
+    {
+     "id": "T487",
+     "tick": 28574,
+     "x": 134,
+     "layer": 28
+    },
+    {
+     "id": "T572",
+     "tick": 30091,
+     "x": 121,
+     "layer": 30
+    },
+    {
+     "id": "T682",
+     "tick": 31948,
+     "x": 129,
+     "layer": 31
+    },
+    {
+     "id": "T784",
+     "tick": 33932,
+     "x": 122,
+     "layer": 33
+    },
+    {
+     "id": "T788",
+     "tick": 33977,
+     "x": 122,
+     "layer": 33
+    },
+    {
+     "id": "T880",
+     "tick": 35551,
+     "x": 122,
+     "layer": 35
+    }
+   ]
+  },
+  {
+   "id": "S50",
+   "name": "Xuula",
+   "parent": "S44",
+   "appeared": 28500,
+   "extinct": 32750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.66,
+    "armor": 0.48,
+    "appendages": 0,
+    "diet": 0.25,
+    "hue": 0.12,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.61,
+    "ambushing": 0,
+    "grazing": 0.6,
+    "hunting": 0,
+    "anchored": 0.01,
+    "kinHunting": 0.8
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 39,
+   "fossilCount": 7,
+   "fossils": [
+    {
+     "id": "T503",
+     "tick": 28862,
+     "x": 90,
+     "layer": 28
+    },
+    {
+     "id": "T522",
+     "tick": 29139,
+     "x": 81,
+     "layer": 29
+    },
+    {
+     "id": "T573",
+     "tick": 30119,
+     "x": 100,
+     "layer": 30
+    },
+    {
+     "id": "T630",
+     "tick": 31124,
+     "x": 84,
+     "layer": 31
+    },
+    {
+     "id": "T654",
+     "tick": 31436,
+     "x": 107,
+     "layer": 31
+    },
+    {
+     "id": "T697",
+     "tick": 32249,
+     "x": 113,
+     "layer": 32
+    },
+    {
+     "id": "T714",
+     "tick": 32507,
+     "x": 101,
+     "layer": 32
+    }
+   ]
+  },
+  {
+   "id": "S51",
+   "name": "Drathrix",
+   "parent": "S48",
+   "appeared": 28500,
+   "extinct": 30750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.7,
+    "armor": 0.14,
+    "appendages": 1,
+    "diet": 0.25,
+    "hue": 0.2,
+    "brain": 0.25
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.16,
+    "ambushing": 0,
+    "grazing": 0.74,
+    "hunting": 0.02,
+    "anchored": 0,
+    "kinHunting": 0.77
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 13,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T523",
+     "tick": 29200,
+     "x": 76,
+     "layer": 29
+    },
+    {
+     "id": "T607",
+     "tick": 30647,
+     "x": 72,
+     "layer": 30
+    }
+   ]
+  },
+  {
+   "id": "S52",
+   "name": "Laxaula",
+   "parent": "S32",
+   "appeared": 28750,
+   "extinct": 30750,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 3,
+    "size": 0.66,
+    "armor": 0.3,
+    "appendages": 2,
+    "diet": 0.11,
+    "hue": 0.33,
+    "brain": 0.05
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.31,
+    "ambushing": 0,
+    "grazing": 0.67,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.9
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 9,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T498",
+     "tick": 28776,
+     "x": 94,
+     "layer": 28
+    },
+    {
+     "id": "T537",
+     "tick": 29476,
+     "x": 80,
+     "layer": 29
+    }
+   ]
+  },
+  {
+   "id": "S53",
+   "name": "Driveix",
+   "parent": "S50",
+   "appeared": 28750,
+   "extinct": 32000,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.77,
+    "armor": 0.49,
+    "appendages": 0,
+    "diet": 0.21,
+    "hue": 0.46,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.42,
+    "ambushing": 0,
+    "grazing": 0.65,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 16,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T627",
+     "tick": 31053,
+     "x": 75,
+     "layer": 31
+    }
+   ]
+  },
+  {
+   "id": "S54",
+   "name": "Nethrix",
+   "parent": "S45",
+   "appeared": 29500,
+   "extinct": 31250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.57,
+    "armor": 0.44,
+    "appendages": 0,
+    "diet": 0.27,
+    "hue": 0.13,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.99,
+    "ambushing": 0,
+    "grazing": 0.28,
+    "hunting": 0.01,
+    "anchored": 0.13,
+    "kinHunting": 0.88
+   },
+   "range": [
+    "highpool"
+   ],
+   "peakPop": 9,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S55",
+   "name": "Naeax",
+   "parent": "S40",
+   "appeared": 29750,
+   "extinct": 32500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.64,
+    "armor": 0.41,
+    "appendages": 1,
+    "diet": 0.12,
+    "hue": 0.48,
+    "brain": 0.01
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.36,
+    "ambushing": 0,
+    "grazing": 0.78,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.78
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 52,
+   "fossilCount": 5,
+   "fossils": [
+    {
+     "id": "T562",
+     "tick": 29983,
+     "x": 43,
+     "layer": 29
+    },
+    {
+     "id": "T575",
+     "tick": 30223,
+     "x": 98,
+     "layer": 30
+    },
+    {
+     "id": "T603",
+     "tick": 30562,
+     "x": 65,
+     "layer": 30
+    },
+    {
+     "id": "T679",
+     "tick": 31901,
+     "x": 18,
+     "layer": 31
+    },
+    {
+     "id": "T690",
+     "tick": 32047,
+     "x": 10,
+     "layer": 32
+    }
+   ]
+  },
+  {
+   "id": "S56",
+   "name": "Vapuidae",
+   "parent": "S44",
+   "appeared": 29750,
+   "extinct": 39000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.73,
+    "armor": 0.09,
+    "appendages": 0,
+    "diet": 0.11,
+    "hue": 0.03,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.7,
+    "ambushing": 0,
+    "grazing": 0.49,
+    "hunting": 0,
+    "anchored": 0.04,
+    "kinHunting": 0.74
+   },
+   "range": [
+    "slope",
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 25,
+   "fossilCount": 9,
+   "fossils": [
+    {
+     "id": "T574",
+     "tick": 30167,
+     "x": 102,
+     "layer": 30
+    },
+    {
+     "id": "T580",
+     "tick": 30260,
+     "x": 103,
+     "layer": 30
+    },
+    {
+     "id": "T584",
+     "tick": 30358,
+     "x": 97,
+     "layer": 30
+    },
+    {
+     "id": "T622",
+     "tick": 31004,
+     "x": 107,
+     "layer": 31
+    },
+    {
+     "id": "T741",
+     "tick": 33068,
+     "x": 112,
+     "layer": 33
+    },
+    {
+     "id": "T768",
+     "tick": 33470,
+     "x": 111,
+     "layer": 33
+    },
+    {
+     "id": "T771",
+     "tick": 33492,
+     "x": 108,
+     "layer": 33
+    },
+    {
+     "id": "T810",
+     "tick": 34335,
+     "x": 113,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S57",
+   "name": "Kouchyyne",
+   "parent": "S33",
+   "appeared": 30000,
+   "extinct": 31250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.67,
+    "armor": 0.74,
+    "appendages": 1,
+    "diet": 0,
+    "hue": 0.35,
+    "brain": 0.25
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.91,
+    "ambushing": 0,
+    "grazing": 0.28,
+    "hunting": 0.01,
+    "anchored": 0.06,
+    "kinHunting": 0.91
+   },
+   "range": [
+    "highpool"
+   ],
+   "peakPop": 15,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T576",
+     "tick": 30241,
+     "x": 137,
+     "layer": 30
+    },
+    {
+     "id": "T609",
+     "tick": 30710,
+     "x": 137,
+     "layer": 30
+    }
+   ]
+  },
+  {
+   "id": "S58",
+   "name": "Gloroupod",
+   "parent": "S29",
+   "appeared": 30500,
+   "extinct": 36500,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.55,
+    "armor": 0.61,
+    "appendages": 2,
+    "diet": 0.23,
+    "hue": 0.32,
+    "brain": 0.26
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.98,
+    "ambushing": 0,
+    "grazing": 0.39,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.93
+   },
+   "range": [
+    "intertidal"
+   ],
+   "peakPop": 17,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T619",
+     "tick": 30898,
+     "x": 128,
+     "layer": 30
+    },
+    {
+     "id": "T766",
+     "tick": 33465,
+     "x": 129,
+     "layer": 33
+    }
+   ]
+  },
+  {
+   "id": "S59",
+   "name": "Senothrix",
+   "parent": "S32",
+   "appeared": 30500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.63,
+    "armor": 0.08,
+    "appendages": 3,
+    "diet": 0.07,
+    "hue": 0.14,
+    "brain": 0.03
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.21,
+    "ambushing": 0,
+    "grazing": 0.45,
+    "hunting": 0,
+    "anchored": 0.04,
+    "kinHunting": 0.76
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 21,
+   "fossilCount": 7,
+   "fossils": [
+    {
+     "id": "T616",
+     "tick": 30805,
+     "x": 84,
+     "layer": 30
+    },
+    {
+     "id": "T657",
+     "tick": 31483,
+     "x": 102,
+     "layer": 31
+    },
+    {
+     "id": "T973",
+     "tick": 37091,
+     "x": 25,
+     "layer": 37
+    },
+    {
+     "id": "T1022",
+     "tick": 38128,
+     "x": 41,
+     "layer": 38
+    },
+    {
+     "id": "T1045",
+     "tick": 38633,
+     "x": 29,
+     "layer": 38
+    },
+    {
+     "id": "T1109",
+     "tick": 39685,
+     "x": 6,
+     "layer": 39
+    },
+    {
+     "id": "T1113",
+     "tick": 39726,
+     "x": 22,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S60",
+   "name": "Droidae",
+   "parent": "S33",
+   "appeared": 30500,
+   "extinct": 34000,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 3,
+    "size": 0.56,
+    "armor": 0.45,
+    "appendages": 2,
+    "diet": 0,
+    "hue": 0.23,
+    "brain": 0.15
+   },
+   "behaviors": {
+    "fleeing": 0.1,
+    "schooling": 0.91,
+    "ambushing": 0,
+    "grazing": 0.27,
+    "hunting": 0.01,
+    "anchored": 0.35,
+    "kinHunting": 0.82
+   },
+   "range": [
+    "highpool"
+   ],
+   "peakPop": 16,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T763",
+     "tick": 33442,
+     "x": 123,
+     "layer": 33
+    }
+   ]
+  },
+  {
+   "id": "S61",
+   "name": "Zaops",
+   "parent": "S55",
+   "appeared": 30500,
+   "extinct": 35000,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.71,
+    "armor": 0.18,
+    "appendages": 2,
+    "diet": 0.16,
+    "hue": 0.51,
+    "brain": 0.1
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.37,
+    "ambushing": 0,
+    "grazing": 0.64,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.5
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 27,
+   "fossilCount": 4,
+   "fossils": [
+    {
+     "id": "T624",
+     "tick": 31045,
+     "x": 84,
+     "layer": 31
+    },
+    {
+     "id": "T707",
+     "tick": 32454,
+     "x": 97,
+     "layer": 32
+    },
+    {
+     "id": "T708",
+     "tick": 32477,
+     "x": 91,
+     "layer": 32
+    },
+    {
+     "id": "T716",
+     "tick": 32564,
+     "x": 96,
+     "layer": 32
+    }
+   ]
+  },
+  {
+   "id": "S62",
+   "name": "Zaedraix",
+   "parent": "S40",
+   "appeared": 31500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.64,
+    "armor": 0.33,
+    "appendages": 0,
+    "diet": 0.03,
+    "hue": 0.12,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.74,
+    "ambushing": 0,
+    "grazing": 0.65,
+    "hunting": 0.01,
+    "anchored": 0.02,
+    "kinHunting": 0.84
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 205,
+   "fossilCount": 90,
+   "fossils": [
+    {
+     "id": "T663",
+     "tick": 31522,
+     "x": 80,
+     "layer": 31
+    },
+    {
+     "id": "T675",
+     "tick": 31788,
+     "x": 27,
+     "layer": 31
+    },
+    {
+     "id": "T678",
+     "tick": 31900,
+     "x": 96,
+     "layer": 31
+    },
+    {
+     "id": "T684",
+     "tick": 31994,
+     "x": 0,
+     "layer": 31
+    },
+    {
+     "id": "T1009",
+     "tick": 37783,
+     "x": 84,
+     "layer": 37
+    },
+    {
+     "id": "T1080",
+     "tick": 39178,
+     "x": 49,
+     "layer": 39
+    },
+    {
+     "id": "T1112",
+     "tick": 39722,
+     "x": 95,
+     "layer": 39
+    },
+    {
+     "id": "T996",
+     "tick": 37586,
+     "x": 103,
+     "layer": 37
+    }
+   ]
+  },
+  {
+   "id": "S63",
+   "name": "Quouthrix",
+   "parent": "S32",
+   "appeared": 31750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.67,
+    "armor": 0.34,
+    "appendages": 0,
+    "diet": 0.04,
+    "hue": 0.16,
+    "brain": 0.03
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.49,
+    "ambushing": 0,
+    "grazing": 0.74,
+    "hunting": 0.01,
+    "anchored": 0.02,
+    "kinHunting": 0.88
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 141,
+   "fossilCount": 32,
+   "fossils": [
+    {
+     "id": "T720",
+     "tick": 32741,
+     "x": 39,
+     "layer": 32
+    },
+    {
+     "id": "T728",
+     "tick": 32910,
+     "x": 55,
+     "layer": 32
+    },
+    {
+     "id": "T739",
+     "tick": 33021,
+     "x": 37,
+     "layer": 33
+    },
+    {
+     "id": "T796",
+     "tick": 34054,
+     "x": 55,
+     "layer": 34
+    },
+    {
+     "id": "T1114",
+     "tick": 39730,
+     "x": 18,
+     "layer": 39
+    },
+    {
+     "id": "T908",
+     "tick": 36032,
+     "x": 27,
+     "layer": 36
+    },
+    {
+     "id": "T945",
+     "tick": 36672,
+     "x": 21,
+     "layer": 36
+    },
+    {
+     "id": "T998",
+     "tick": 37617,
+     "x": 10,
+     "layer": 37
+    }
+   ]
+  },
+  {
+   "id": "S64",
+   "name": "Puops",
+   "parent": "S32",
+   "appeared": 32000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.63,
+    "armor": 0.26,
+    "appendages": 0,
+    "diet": 0.14,
+    "hue": 0.22,
+    "brain": 0.07
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.79,
+    "ambushing": 0,
+    "grazing": 0.49,
+    "hunting": 0,
+    "anchored": 0.03,
+    "kinHunting": 0.83
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 65,
+   "fossilCount": 16,
+   "fossils": [
+    {
+     "id": "T693",
+     "tick": 32141,
+     "x": 95,
+     "layer": 32
+    },
+    {
+     "id": "T759",
+     "tick": 33381,
+     "x": 96,
+     "layer": 33
+    },
+    {
+     "id": "T769",
+     "tick": 33487,
+     "x": 90,
+     "layer": 33
+    },
+    {
+     "id": "T776",
+     "tick": 33573,
+     "x": 100,
+     "layer": 33
+    },
+    {
+     "id": "T1127",
+     "tick": 39819,
+     "x": 111,
+     "layer": 39
+    },
+    {
+     "id": "T857",
+     "tick": 35201,
+     "x": 105,
+     "layer": 35
+    },
+    {
+     "id": "T912",
+     "tick": 36126,
+     "x": 112,
+     "layer": 36
+    },
+    {
+     "id": "T1060",
+     "tick": 38799,
+     "x": 107,
+     "layer": 38
+    }
+   ]
+  },
+  {
+   "id": "S65",
+   "name": "Muyne",
+   "parent": "S40",
+   "appeared": 32000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.66,
+    "armor": 0.3,
+    "appendages": 0,
+    "diet": 0.02,
+    "hue": 0.21,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.63,
+    "ambushing": 0,
+    "grazing": 0.71,
+    "hunting": 0.01,
+    "anchored": 0.01,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 174,
+   "fossilCount": 58,
+   "fossils": [
+    {
+     "id": "T695",
+     "tick": 32215,
+     "x": 15,
+     "layer": 32
+    },
+    {
+     "id": "T696",
+     "tick": 32220,
+     "x": 31,
+     "layer": 32
+    },
+    {
+     "id": "T710",
+     "tick": 32495,
+     "x": 35,
+     "layer": 32
+    },
+    {
+     "id": "T749",
+     "tick": 33202,
+     "x": 31,
+     "layer": 33
+    },
+    {
+     "id": "T1085",
+     "tick": 39222,
+     "x": 25,
+     "layer": 39
+    },
+    {
+     "id": "T1123",
+     "tick": 39765,
+     "x": 3,
+     "layer": 39
+    },
+    {
+     "id": "T1131",
+     "tick": 39882,
+     "x": 0,
+     "layer": 39
+    },
+    {
+     "id": "T1066",
+     "tick": 38948,
+     "x": 12,
+     "layer": 38
+    }
+   ]
+  },
+  {
+   "id": "S66",
+   "name": "Noxoon",
+   "parent": "S40",
+   "appeared": 32250,
+   "extinct": 34500,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 4,
+    "size": 0.64,
+    "armor": 0.69,
+    "appendages": 0,
+    "diet": 0,
+    "hue": 0.27,
+    "brain": 0.14
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.26,
+    "ambushing": 0,
+    "grazing": 0.81,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.68
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 28,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T701",
+     "tick": 32295,
+     "x": 52,
+     "layer": 32
+    },
+    {
+     "id": "T762",
+     "tick": 33435,
+     "x": 43,
+     "layer": 33
+    },
+    {
+     "id": "T765",
+     "tick": 33460,
+     "x": 37,
+     "layer": 33
+    }
+   ]
+  },
+  {
+   "id": "S67",
+   "name": "Chouyne",
+   "parent": "S49",
+   "appeared": 32250,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.91,
+    "armor": 0.47,
+    "appendages": 2,
+    "diet": 0.04,
+    "hue": 0.03,
+    "brain": 0.18
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.99,
+    "ambushing": 0,
+    "grazing": 0.36,
+    "hunting": 0.07,
+    "anchored": 0.11,
+    "kinHunting": 0.96
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 78,
+   "fossilCount": 28,
+   "fossils": [
+    {
+     "id": "T758",
+     "tick": 33378,
+     "x": 131,
+     "layer": 33
+    },
+    {
+     "id": "T761",
+     "tick": 33412,
+     "x": 137,
+     "layer": 33
+    },
+    {
+     "id": "T774",
+     "tick": 33518,
+     "x": 131,
+     "layer": 33
+    },
+    {
+     "id": "T779",
+     "tick": 33706,
+     "x": 137,
+     "layer": 33
+    },
+    {
+     "id": "T965",
+     "tick": 36975,
+     "x": 137,
+     "layer": 36
+    },
+    {
+     "id": "T1008",
+     "tick": 37762,
+     "x": 134,
+     "layer": 37
+    },
+    {
+     "id": "T1074",
+     "tick": 39036,
+     "x": 133,
+     "layer": 39
+    },
+    {
+     "id": "T1133",
+     "tick": 39903,
+     "x": 137,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S68",
+   "name": "Glogloops",
+   "parent": "S62",
+   "appeared": 32500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.73,
+    "armor": 0.27,
+    "appendages": 2,
+    "diet": 0.02,
+    "hue": 0.35,
+    "brain": 0.14
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.39,
+    "ambushing": 0,
+    "grazing": 0.72,
+    "hunting": 0,
+    "anchored": 0.01,
+    "kinHunting": 0.85
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 60,
+   "fossilCount": 18,
+   "fossils": [
+    {
+     "id": "T742",
+     "tick": 33073,
+     "x": 76,
+     "layer": 33
+    },
+    {
+     "id": "T744",
+     "tick": 33080,
+     "x": 1,
+     "layer": 33
+    },
+    {
+     "id": "T805",
+     "tick": 34272,
+     "x": 44,
+     "layer": 34
+    },
+    {
+     "id": "T812",
+     "tick": 34384,
+     "x": 43,
+     "layer": 34
+    },
+    {
+     "id": "T1016",
+     "tick": 37931,
+     "x": 55,
+     "layer": 37
+    },
+    {
+     "id": "T868",
+     "tick": 35305,
+     "x": 3,
+     "layer": 35
+    },
+    {
+     "id": "T897",
+     "tick": 35820,
+     "x": 72,
+     "layer": 35
+    },
+    {
+     "id": "T976",
+     "tick": 37205,
+     "x": 36,
+     "layer": 37
+    }
+   ]
+  },
+  {
+   "id": "S69",
+   "name": "Quyyne",
+   "parent": "S45",
+   "appeared": 32750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.75,
+    "armor": 0.57,
+    "appendages": 0,
+    "diet": 0.03,
+    "hue": 0.19,
+    "brain": 0.21
+   },
+   "behaviors": {
+    "fleeing": 0.01,
+    "schooling": 0.99,
+    "ambushing": 0,
+    "grazing": 0.31,
+    "hunting": 0.02,
+    "anchored": 0.34,
+    "kinHunting": 0.93
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 25,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T760",
+     "tick": 33391,
+     "x": 124,
+     "layer": 33
+    },
+    {
+     "id": "T914",
+     "tick": 36146,
+     "x": 124,
+     "layer": 36
+    },
+    {
+     "id": "T995",
+     "tick": 37574,
+     "x": 123,
+     "layer": 37
+    }
+   ]
+  },
+  {
+   "id": "S70",
+   "name": "Laechoax",
+   "parent": "S65",
+   "appeared": 32750,
+   "extinct": 36250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.68,
+    "armor": 0.37,
+    "appendages": 1,
+    "diet": 0,
+    "hue": 0.43,
+    "brain": 0.05
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0,
+    "ambushing": 0,
+    "grazing": 0.91,
+    "hunting": 0.02,
+    "anchored": 0,
+    "kinHunting": 0.74
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 15,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S71",
+   "name": "Glaidae",
+   "parent": "S68",
+   "appeared": 32750,
+   "extinct": 37250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.64,
+    "armor": 0.25,
+    "appendages": 2,
+    "diet": 0.01,
+    "hue": 0.14,
+    "brain": 0.32
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.29,
+    "ambushing": 0,
+    "grazing": 0.73,
+    "hunting": 0,
+    "anchored": 0.02,
+    "kinHunting": 0.83
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 23,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T727",
+     "tick": 32865,
+     "x": 25,
+     "layer": 32
+    },
+    {
+     "id": "T829",
+     "tick": 34671,
+     "x": 5,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S72",
+   "name": "Niella",
+   "parent": "S68",
+   "appeared": 33000,
+   "extinct": 34750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.75,
+    "armor": 0.2,
+    "appendages": 1,
+    "diet": 0,
+    "hue": 0.23,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.2,
+    "ambushing": 0,
+    "grazing": 0.86,
+    "hunting": 0.01,
+    "anchored": 0.06,
+    "kinHunting": 0.89
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 8,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T778",
+     "tick": 33672,
+     "x": 44,
+     "layer": 33
+    },
+    {
+     "id": "T811",
+     "tick": 34343,
+     "x": 33,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S73",
+   "name": "Maethrix",
+   "parent": "S65",
+   "appeared": 33250,
+   "extinct": 38750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.63,
+    "armor": 0.4,
+    "appendages": 1,
+    "diet": 0.11,
+    "hue": 0.28,
+    "brain": 0.27
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.19,
+    "ambushing": 0,
+    "grazing": 0.69,
+    "hunting": 0.01,
+    "anchored": 0.04,
+    "kinHunting": 0.85
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 25,
+   "fossilCount": 4,
+   "fossils": [
+    {
+     "id": "T767",
+     "tick": 33468,
+     "x": 14,
+     "layer": 33
+    },
+    {
+     "id": "T841",
+     "tick": 34923,
+     "x": 9,
+     "layer": 34
+    },
+    {
+     "id": "T865",
+     "tick": 35282,
+     "x": 26,
+     "layer": 35
+    },
+    {
+     "id": "T1034",
+     "tick": 38385,
+     "x": 22,
+     "layer": 38
+    }
+   ]
+  },
+  {
+   "id": "S74",
+   "name": "Saon",
+   "parent": "S65",
+   "appeared": 33500,
+   "extinct": 36250,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.66,
+    "armor": 0.34,
+    "appendages": 1,
+    "diet": 0.03,
+    "hue": 0.17,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.42,
+    "ambushing": 0,
+    "grazing": 0.58,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.7
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 10,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T798",
+     "tick": 34107,
+     "x": 15,
+     "layer": 34
+    },
+    {
+     "id": "T823",
+     "tick": 34563,
+     "x": 12,
+     "layer": 34
+    },
+    {
+     "id": "T904",
+     "tick": 35981,
+     "x": 5,
+     "layer": 35
+    }
+   ]
+  },
+  {
+   "id": "S75",
+   "name": "Dryrouthrix",
+   "parent": "S68",
+   "appeared": 34000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.67,
+    "armor": 0.03,
+    "appendages": 1,
+    "diet": 0.04,
+    "hue": 0.39,
+    "brain": 0.03
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.24,
+    "ambushing": 0,
+    "grazing": 0.78,
+    "hunting": 0,
+    "anchored": 0.01,
+    "kinHunting": 0.76
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 100,
+   "fossilCount": 11,
+   "fossils": [
+    {
+     "id": "T854",
+     "tick": 35163,
+     "x": 20,
+     "layer": 35
+    },
+    {
+     "id": "T891",
+     "tick": 35738,
+     "x": 29,
+     "layer": 35
+    },
+    {
+     "id": "T955",
+     "tick": 36765,
+     "x": 3,
+     "layer": 36
+    },
+    {
+     "id": "T959",
+     "tick": 36869,
+     "x": 0,
+     "layer": 36
+    },
+    {
+     "id": "T962",
+     "tick": 36898,
+     "x": 23,
+     "layer": 36
+    },
+    {
+     "id": "T1023",
+     "tick": 38150,
+     "x": 33,
+     "layer": 38
+    },
+    {
+     "id": "T1028",
+     "tick": 38272,
+     "x": 24,
+     "layer": 38
+    },
+    {
+     "id": "T1084",
+     "tick": 39196,
+     "x": 8,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S76",
+   "name": "Ryax",
+   "parent": "S73",
+   "appeared": 34000,
+   "extinct": 36750,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.59,
+    "armor": 0.15,
+    "appendages": 0,
+    "diet": 0,
+    "hue": 0.25,
+    "brain": 0.16
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.28,
+    "ambushing": 0,
+    "grazing": 0.21,
+    "hunting": 0.02,
+    "anchored": 0.25,
+    "kinHunting": 0.86
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 12,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T824",
+     "tick": 34565,
+     "x": 44,
+     "layer": 34
+    }
+   ]
+  },
+  {
+   "id": "S77",
+   "name": "Koumaeax",
+   "parent": "S32",
+   "appeared": 34500,
+   "extinct": 35250,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 3,
+    "size": 0.57,
+    "armor": 0.33,
+    "appendages": 1,
+    "diet": 0.25,
+    "hue": 0.28,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.43,
+    "ambushing": 0,
+    "grazing": 0.47,
+    "hunting": 0,
+    "anchored": 0.01,
+    "kinHunting": 0.5
+   },
+   "range": [
+    "intertidal"
+   ],
+   "peakPop": 10,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S78",
+   "name": "Myquithrix",
+   "parent": "S32",
+   "appeared": 35000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.94,
+    "armor": 0.39,
+    "appendages": 0,
+    "diet": 0.05,
+    "hue": 0.4,
+    "brain": 0.24
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.42,
+    "ambushing": 0,
+    "grazing": 0.59,
+    "hunting": 0,
+    "anchored": 0.02,
+    "kinHunting": 0.5
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 16,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T881",
+     "tick": 35592,
+     "x": 78,
+     "layer": 35
+    },
+    {
+     "id": "T887",
+     "tick": 35641,
+     "x": 78,
+     "layer": 35
+    },
+    {
+     "id": "T890",
+     "tick": 35718,
+     "x": 77,
+     "layer": 35
+    }
+   ]
+  },
+  {
+   "id": "S79",
+   "name": "Quochuula",
+   "parent": "S63",
+   "appeared": 36000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.68,
+    "armor": 0.32,
+    "appendages": 0,
+    "diet": 0.04,
+    "hue": 0.24,
+    "brain": 0
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.28,
+    "ambushing": 0,
+    "grazing": 0.7,
+    "hunting": 0.01,
+    "anchored": 0.05,
+    "kinHunting": 0.82
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 54,
+   "fossilCount": 4,
+   "fossils": [
+    {
+     "id": "T958",
+     "tick": 36837,
+     "x": 2,
+     "layer": 36
+    },
+    {
+     "id": "T969",
+     "tick": 37003,
+     "x": 11,
+     "layer": 37
+    },
+    {
+     "id": "T986",
+     "tick": 37381,
+     "x": 78,
+     "layer": 37
+    },
+    {
+     "id": "T987",
+     "tick": 37394,
+     "x": 76,
+     "layer": 37
+    }
+   ]
+  },
+  {
+   "id": "S80",
+   "name": "Zaequyix",
+   "parent": "S62",
+   "appeared": 36750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.76,
+    "armor": 0.16,
+    "appendages": 1,
+    "diet": 0.02,
+    "hue": 0.18,
+    "brain": 0.19
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.44,
+    "ambushing": 0,
+    "grazing": 0.62,
+    "hunting": 0.01,
+    "anchored": 0.05,
+    "kinHunting": 0.82
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 77,
+   "fossilCount": 8,
+   "fossils": [
+    {
+     "id": "T956",
+     "tick": 36820,
+     "x": 39,
+     "layer": 36
+    },
+    {
+     "id": "T957",
+     "tick": 36828,
+     "x": 74,
+     "layer": 36
+    },
+    {
+     "id": "T971",
+     "tick": 37028,
+     "x": 18,
+     "layer": 37
+    },
+    {
+     "id": "T974",
+     "tick": 37112,
+     "x": 107,
+     "layer": 37
+    },
+    {
+     "id": "T1013",
+     "tick": 37879,
+     "x": 86,
+     "layer": 37
+    },
+    {
+     "id": "T1030",
+     "tick": 38345,
+     "x": 99,
+     "layer": 38
+    },
+    {
+     "id": "T1048",
+     "tick": 38699,
+     "x": 118,
+     "layer": 38
+    },
+    {
+     "id": "T1090",
+     "tick": 39301,
+     "x": 75,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S81",
+   "name": "Soella",
+   "parent": "S75",
+   "appeared": 36750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.68,
+    "armor": 0.26,
+    "appendages": 1,
+    "diet": 0,
+    "hue": 0.5,
+    "brain": 0.01
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.24,
+    "ambushing": 0,
+    "grazing": 0.74,
+    "hunting": 0.04,
+    "anchored": 0,
+    "kinHunting": 0.8
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 19,
+   "fossilCount": 3,
+   "fossils": [
+    {
+     "id": "T1029",
+     "tick": 38287,
+     "x": 43,
+     "layer": 38
+    },
+    {
+     "id": "T1032",
+     "tick": 38379,
+     "x": 66,
+     "layer": 38
+    },
+    {
+     "id": "T1082",
+     "tick": 39192,
+     "x": 31,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S82",
+   "name": "Ruura",
+   "parent": "S68",
+   "appeared": 37000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.64,
+    "armor": 0.01,
+    "appendages": 2,
+    "diet": 0.04,
+    "hue": 0.21,
+    "brain": 0.02
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.25,
+    "ambushing": 0,
+    "grazing": 0.72,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.81
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 28,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T1067",
+     "tick": 38952,
+     "x": 90,
+     "layer": 38
+    }
+   ]
+  },
+  {
+   "id": "S83",
+   "name": "Quuon",
+   "parent": "S80",
+   "appeared": 37250,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.76,
+    "armor": 0.14,
+    "appendages": 2,
+    "diet": 0.13,
+    "hue": 0.16,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.66,
+    "ambushing": 0,
+    "grazing": 0.53,
+    "hunting": 0.04,
+    "anchored": 0,
+    "kinHunting": 0.82
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 47,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T999",
+     "tick": 37671,
+     "x": 80,
+     "layer": 37
+    },
+    {
+     "id": "T1091",
+     "tick": 39326,
+     "x": 114,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S84",
+   "name": "Draeyne",
+   "parent": "S62",
+   "appeared": 38250,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 5,
+    "size": 0.77,
+    "armor": 0.38,
+    "appendages": 1,
+    "diet": 0.04,
+    "hue": 0.09,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.11,
+    "ambushing": 0,
+    "grazing": 0.65,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 19,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T1044",
+     "tick": 38628,
+     "x": 82,
+     "layer": 38
+    }
+   ]
+  },
+  {
+   "id": "S85",
+   "name": "Zoyne",
+   "parent": "S63",
+   "appeared": 38500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.64,
+    "armor": 0.23,
+    "appendages": 0,
+    "diet": 0.13,
+    "hue": 0.22,
+    "brain": 0.01
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.51,
+    "ambushing": 0,
+    "grazing": 0.53,
+    "hunting": 0.02,
+    "anchored": 0.03,
+    "kinHunting": 0.91
+   },
+   "range": [
+    "deep",
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 15,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S86",
+   "name": "Souops",
+   "parent": "S83",
+   "appeared": 38500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.81,
+    "armor": 0.04,
+    "appendages": 1,
+    "diet": 0.19,
+    "hue": 0.16,
+    "brain": 0.11
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.58,
+    "ambushing": 0,
+    "grazing": 0.55,
+    "hunting": 0.02,
+    "anchored": 0.01,
+    "kinHunting": 0.79
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 28,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S87",
+   "name": "Sodroix",
+   "parent": "S62",
+   "appeared": 38750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 2,
+    "size": 0.74,
+    "armor": 0.46,
+    "appendages": 2,
+    "diet": 0,
+    "hue": 0.12,
+    "brain": 0.12
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.26,
+    "ambushing": 0,
+    "grazing": 0.59,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 16,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T1077",
+     "tick": 39100,
+     "x": 99,
+     "layer": 39
+    },
+    {
+     "id": "T1105",
+     "tick": 39613,
+     "x": 87,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S88",
+   "name": "Xypiura",
+   "parent": "S67",
+   "appeared": 38750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.74,
+    "armor": 0.58,
+    "appendages": 1,
+    "diet": 0.03,
+    "hue": 0.06,
+    "brain": 0.17
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.94,
+    "ambushing": 0,
+    "grazing": 0.32,
+    "hunting": 0.11,
+    "anchored": 0.13,
+    "kinHunting": 0.94
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 39,
+   "fossilCount": 5,
+   "fossils": [
+    {
+     "id": "T1059",
+     "tick": 38787,
+     "x": 122,
+     "layer": 38
+    },
+    {
+     "id": "T1064",
+     "tick": 38898,
+     "x": 122,
+     "layer": 38
+    },
+    {
+     "id": "T1094",
+     "tick": 39365,
+     "x": 121,
+     "layer": 39
+    },
+    {
+     "id": "T1107",
+     "tick": 39664,
+     "x": 126,
+     "layer": 39
+    },
+    {
+     "id": "T1108",
+     "tick": 39674,
+     "x": 122,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S89",
+   "name": "Pouxaeops",
+   "parent": "S83",
+   "appeared": 38750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.79,
+    "armor": 0.08,
+    "appendages": 1,
+    "diet": 0.03,
+    "hue": 0.08,
+    "brain": 0.15
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.32,
+    "ambushing": 0,
+    "grazing": 0.62,
+    "hunting": 0.01,
+    "anchored": 0,
+    "kinHunting": 0.7
+   },
+   "range": [
+    "deep",
+    "intertidal"
+   ],
+   "peakPop": 19,
+   "fossilCount": 4,
+   "fossils": [
+    {
+     "id": "T1075",
+     "tick": 39088,
+     "x": 26,
+     "layer": 39
+    },
+    {
+     "id": "T1095",
+     "tick": 39374,
+     "x": 48,
+     "layer": 39
+    },
+    {
+     "id": "T1096",
+     "tick": 39397,
+     "x": 102,
+     "layer": 39
+    },
+    {
+     "id": "T1102",
+     "tick": 39557,
+     "x": 102,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S90",
+   "name": "Riidae",
+   "parent": "S64",
+   "appeared": 39000,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 2,
+    "size": 0.62,
+    "armor": 0.26,
+    "appendages": 0,
+    "diet": 0.1,
+    "hue": 0.99,
+    "brain": 0.02
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.73,
+    "ambushing": 0,
+    "grazing": 0.48,
+    "hunting": 0,
+    "anchored": 0.03,
+    "kinHunting": 0.65
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 17,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T1129",
+     "tick": 39826,
+     "x": 111,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S91",
+   "name": "Mousyax",
+   "parent": "S65",
+   "appeared": 39500,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.74,
+    "armor": 0.27,
+    "appendages": 2,
+    "diet": 0,
+    "hue": 0.11,
+    "brain": 0.09
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.38,
+    "ambushing": 0,
+    "grazing": 0.72,
+    "hunting": 0.01,
+    "anchored": 0.02,
+    "kinHunting": 0.79
+   },
+   "range": [
+    "deep",
+    "slope"
+   ],
+   "peakPop": 80,
+   "fossilCount": 2,
+   "fossils": [
+    {
+     "id": "T1103",
+     "tick": 39584,
+     "x": 0,
+     "layer": 39
+    },
+    {
+     "id": "T1106",
+     "tick": 39635,
+     "x": 44,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S92",
+   "name": "Xyryura",
+   "parent": "S64",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.63,
+    "armor": 0.07,
+    "appendages": 0,
+    "diet": 0,
+    "hue": 0.07,
+    "brain": 0.04
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.93,
+    "ambushing": 0,
+    "grazing": 0.27,
+    "hunting": 0,
+    "anchored": 0.25,
+    "kinHunting": 0
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 19,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S93",
+   "name": "Glaeyne",
+   "parent": "S65",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 3,
+    "size": 0.62,
+    "armor": 0.12,
+    "appendages": 0,
+    "diet": 0.01,
+    "hue": 0.07,
+    "brain": 0.26
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.73,
+    "ambushing": 0,
+    "grazing": 0.47,
+    "hunting": 0.07,
+    "anchored": 0,
+    "kinHunting": 0.93
+   },
+   "range": [
+    "deep"
+   ],
+   "peakPop": 21,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S94",
+   "name": "Chiura",
+   "parent": "S67",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.78,
+    "armor": 0.56,
+    "appendages": 1,
+    "diet": 0.01,
+    "hue": 0.92,
+    "brain": 0.32
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.86,
+    "ambushing": 0,
+    "grazing": 0.35,
+    "hunting": 0.01,
+    "anchored": 0.06,
+    "kinHunting": 0.71
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 24,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S95",
+   "name": "Xaon",
+   "parent": "S88",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 1,
+    "size": 0.66,
+    "armor": 0.4,
+    "appendages": 1,
+    "diet": 0.04,
+    "hue": 0.09,
+    "brain": 0.21
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 1,
+    "ambushing": 0,
+    "grazing": 0.21,
+    "hunting": 0.02,
+    "anchored": 0.02,
+    "kinHunting": 0.97
+   },
+   "range": [
+    "intertidal",
+    "highpool"
+   ],
+   "peakPop": 16,
+   "fossilCount": 1,
+   "fossils": [
+    {
+     "id": "T1136",
+     "tick": 39991,
+     "x": 128,
+     "layer": 39
+    }
+   ]
+  },
+  {
+   "id": "S96",
+   "name": "Droloura",
+   "parent": "S90",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "bilateral",
+    "segments": 4,
+    "size": 0.66,
+    "armor": 0.21,
+    "appendages": 0,
+    "diet": 0.09,
+    "hue": 0.09,
+    "brain": 0.06
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.54,
+    "ambushing": 0,
+    "grazing": 0.55,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0.5
+   },
+   "range": [
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 16,
+   "fossilCount": 0,
+   "fossils": []
+  },
+  {
+   "id": "S97",
+   "name": "Chiula",
+   "parent": "S91",
+   "appeared": 39750,
+   "extinct": null,
+   "traits": {
+    "symmetry": "radial",
+    "segments": 1,
+    "size": 0.68,
+    "armor": 0.29,
+    "appendages": 4,
+    "diet": 0,
+    "hue": 0.1,
+    "brain": 0.06
+   },
+   "behaviors": {
+    "fleeing": 0,
+    "schooling": 0.15,
+    "ambushing": 0,
+    "grazing": 0.62,
+    "hunting": 0,
+    "anchored": 0,
+    "kinHunting": 0
+   },
+   "range": [
+    "deep",
+    "slope",
+    "intertidal"
+   ],
+   "peakPop": 19,
+   "fossilCount": 0,
+   "fossils": []
+  }
+ ]
+}

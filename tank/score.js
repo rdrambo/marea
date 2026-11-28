@@ -47,5 +47,8 @@ export function scoreTank(tank) {
 
   const parts = { band, tree, coexist, extinctions, bodyPlans, noMonopoly };
   const vals = Object.values(parts);
-  return { score: vals.reduce((a, b) => a + b, 0) / vals.length, parts, depth, branching };
+  // gate: the world inherits only survivors, so a pool ending with 2 or fewer species can't pass
+  const alive = sp.filter((s) => s.extinct === null).length;
+  const gate = alive >= 3 ? 1 : 0.5;
+  return { score: gate * vals.reduce((a, b) => a + b, 0) / vals.length, parts, alive, depth, branching };
 }

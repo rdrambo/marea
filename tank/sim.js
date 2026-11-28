@@ -5,7 +5,7 @@ import { dsin, dtanh, clamp, sigmoid, TAU } from '../lib/dmath.js';
 import { makeLog } from '../lib/events.js';
 import { TANK_PARAMS } from './params.js';
 
-export const SIM_VERSION = 'tank-2';
+export const SIM_VERSION = 'tank-3';
 
 // Genome layout
 export const G = { SYM: 0, SEG: 1, SIZE: 2, ARMOR: 3, APP: 4, DIET: 5, HUE: 6, BRAIN: 7, W: 8 };
@@ -330,6 +330,12 @@ export function createTank(seed, overrides = {}) {
         const bite = P.biteSize * (0.5 + c.size);
         let got = Math.min(plankton[i], bite);
         plankton[i] -= got;
+        // filter feeding: the rest of the bite comes from other water cells the body covers
+        const rr = Math.round(c.r);
+        for (let dy = -rr; dy <= rr && got < bite; dy++) for (let dx = -rr; dx <= rr && got < bite; dx++) {
+          const x2 = xi + dx, y2 = yi + dy;
+          if ((dx || dy) && dx * dx + dy * dy <= rr * rr && isWater(x2, y2)) { const j = y2 * W + x2, a = Math.min(plankton[j], bite - got); plankton[j] -= a; got += a; }
+        }
         if (!c.anchored && yi >= g[xi] - 2 && got < bite) { const a = Math.min(algae[xi], bite - got); algae[xi] -= a; got += a; }
         if (got > 0) { c.e += got * (1 - c.diet) * P.grazeEff; species.get(c.sp).stats.grazing++; }
       }
@@ -388,13 +394,15 @@ export function createTank(seed, overrides = {}) {
       if (c.e <= 0 || c.age > c.life) kill(c, null);
     }
     for (const c of creatures) if (c.dead) settle(c, c.killed);
+    const had = creatures.length;
     let w = 0;
     for (const c of creatures) if (!c.dead) creatures[w++] = c;
     creatures.length = w;
     for (const b of births) creatures.push(b);
 
     tick++;
-    if (tick % P.clusterEvery === 0) doCensus();
+    // a pool that just died gets a last census, so no species is left marked alive
+    if (tick % P.clusterEvery === 0 || !creatures.length && had) doCensus();
   }
 
   // ---- species clustering
