@@ -36,7 +36,6 @@
     const { runs } = await (await fetch('runs/index.json')).json();
     el.innerHTML = runs.map((r) => `<li><b>Seed ${r.seed}</b>
       <a class="btn" href="tank/?seed=${r.seed}">Tank</a>
-      <a class="btn" href="tank/guide.html?seed=${r.seed}">Field guide</a>
       <span class="muted">${r.species} species, ${r.alive} alive at the end</span></li>`).join('');
   } catch { el.innerHTML = '<li class="muted">No runs exported yet.</li>'; }
 </script>

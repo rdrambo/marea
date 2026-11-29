@@ -187,13 +187,17 @@ start from `P.rivers` high cells and walk downhill to the sea. **Fertility** per
   matches its zone (deep → coast, slope → plains, intertidal → forest/plains near rivers,
   highpool → hills), at `depth = (ticks − extinct) / ticks` (0 shallow, 1 deep).
 - **Wildlife:** each surviving species gets a role:
-  livestock if diet < 0.35 and size < 0.5 and fleeing < 0.4; predator if diet > 0.5 and size ≥ median;
-  pest if peakPop above the 75th percentile and size < 0.4; otherwise game. Its biome follows its zones.
+  livestock if diet < 0.35 and size below the median survivor size and fleeing < 0.4; predator if
+  diet > 0.5 and size ≥ median; pest if peakPop above the 75th percentile and size in the bottom quarter;
+  otherwise game (relative sizes: DECISIONS.md "Phase 3"). Its biome follows its zones.
   Density per cell grows logistically (`P.wildR`, capacity by biome), diffuses to neighbors, and
   predators eat game and livestock.
 - **The people:** the surviving species with the highest `brain + schooling + kinHunting`
   (ties → lowest id). Removed from wildlife. Their body plan is shown on the map and in the museum.
-  They start as one band on the most fertile coast cell.
+  They start as one band on the most fertile coast cell, with culture from their behaviour: aggression
+  0.2 + 0.6·kinHunting, openness 0.2 + 0.6·schooling, novelty 0.2 + 0.6·brain (±0.1), piety random.
+  Meat and herd yield scale ×(0.5 + animal size); plague risk ×2·kinship(people, herd animal);
+  tech chances ×(0.5 + novelty) (DECISIONS.md "Phase 3").
 
 ### Groups
 
@@ -221,7 +225,10 @@ A polity: `pop`, `cells`, `tech` (1-4), `culture` = [aggression, openness, piety
 9. **Plague:** p = `P.plagueBase · density · livestockShare`; kills `P.plagueKill` of pop; spreads to
    trade partners next year (`plague`, causes include the `domestication` event).
 10. **Institutions:** when pop > `P.instPop[k]` and tech ≥ 2 a dynasty/temple/law code/guild is founded
-    (`institution`); stability drops with stress and it ends at 0 (`institution-end`).
+    with p `P.instP` per year
+    (`institution`); stability drops with stress and it ends at 0 (`institution-end`). Institutions
+    also end when their polity dies, is absorbed, fragments, or splits keeping less than half its people
+    (DECISIONS.md "Phase 3").
 11. **Collapse:** stress > resilience → loses half its people and fragments into 2-3 polities, or is
     absorbed by the strongest neighbor, or dies out if pop < `P.minPop` (`collapse`).
 12. **Tech:** 2 needs a livestock species in reach and fertile land (`domestication`), 3 needs ore and
@@ -247,7 +254,7 @@ Each part maps to 0-1 with a band: 1 inside `[lo, hi]`, falling linearly to 0 at
 | Turnover | collapse + absorbed events | 4-15 | 2 |
 | Migrations | migration events | 3-12 | 1 |
 | Institutions | institutions lasting ≥ 500 years | 2-8 | 2 |
-| Contact | trade and war both > 0, neither > 80% of the two | 1 or 0 | 1 |
+| Contact | neighbour pairs that traded (T) and pairs that fought (F) both > 0, neither > 80% of T + F | 1 or 0 | 1 |
 | Causal depth | mean causal depth of major events | ≥ 4 (0 at 1) | 2 |
 | Cultural memory | fossil myths + sacred animals | ≥ 3 (0 at 0) | 2 |
 | No runaway | no polity > 70% of people for > 1,000 years | 1 or 0 | 1 |

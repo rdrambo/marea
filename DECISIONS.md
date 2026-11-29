@@ -148,3 +148,156 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   9 0.790 (29) | 101 0.904 (26) | 102 0.894 (14) | 103 0.844 (27) | 104 0.704 (3).
   Median 0.817, 7 of 8 ≥ 0.7, 7 of 8 end with 3+ species - bar met. **Gap:** hunter/grazer
   coexistence is still 0.24-0.35 on 4 held-out seeds; seed 6 ends with 2 species.
+
+## Phase 3
+
+- **Livestock and pest roles use the roster's own size scale.** SPEC said livestock need size < 0.5 and
+  pests < 0.4, but tank tuning made every survivor big: across the 10 rosters only roster 2 had any
+  species under 0.5, so 9 of 10 worlds could never herd, never reach tech 2, never found an
+  institution. The plan says "small calm grazers", so small now means below the roster's median size
+  (livestock) or in its bottom quarter (pests). Predators were already relative. SPEC "Wildlife"
+  changed accordingly. Dustin approved keeping this rule, 2026-11-28.
+- **Cultural memory is left out of the score until phase 4** builds myths and totems. The other eight
+  parts keep their weights (sum 12). It comes back with its weight of 2 in phase 4.
+- **Target: median ≥ 0.7** over all 10 rosters × 3 training world seeds, and the same on 2 held-out
+  world seeds (4, 5). The plan names no number for the world; 0.7 matches the tank.
+- **Yardsticks frozen before tuning:** score bands, weights and the major-event list live in
+  `world/score.js` and `world/sim.js`, not in params. Run settings `W`, `H`, `years`, `budgetMs`,
+  `snapEvery` and the starting band `startPop` are excluded from the tuner. Everything else in
+  `world/params.js` is a rule parameter.
+- **Starting values were set by hand once** (war, plague, split and institution rates divided down
+  after the first runs produced 100+ polities and thousands of wars), then left to the tuner.
+- **Snapshots are built, not shipped.** `tools/world-run.mjs --save` writes `runs/<seed>/world/snap-<year>.json`
+  every 100 years, but one snapshot is ~140 KB (wildlife per cell), ~7 MB a run, so they're
+  gitignored. The browser viewer runs the same sim (2-8 s for 5,000 years), keeps a snapshot every
+  100 years in memory and scrubs by restoring the nearest one. Tests check that restoring from a
+  JSON round-tripped snapshot replays the rest of the run exactly, and that the browser matches Node.
+- **Calls the SPEC left open:** the attacker in a war is the side with more stress × aggression; a
+  collapsing polity with a neighbour is absorbed by the strongest one with p 0.5, otherwise it
+  fragments; split-off and migrant polities inherit tech and herds; trade pulls culture together but
+  not tech (no tech diffusion yet); a famine is logged when one starts, not every famine year; new
+  polities get a `polity` event (not major) so every polity traces to its cause.
+- **Parked:** nudge and god-mode controls, polity names (phase 4 syllable sets), linking the world
+  from the landing page (`index.html` has another thread's uncommitted work).
+- **Diagnosis: why three score parts sat at 0** (30 runs, 10 rosters × 3 world seeds, medians).
+  Turnover 32 collapses/absorptions (band 4-15), 43 institutions lasting 500+ years (band 2-8),
+  27 polities at peak (band 6-20): the world splits into many small polities and every one of them
+  founds lasting institutions. Contact was 0 because wars were rare (median 3 against 44 trade
+  routes): war needs stress, and with no bad years stress stayed near zero once land filled up.
+  The first tuning run (78 rounds before roci restarted) only took ±30% steps, too small to bring
+  counts that are 2-5x outside their band back into it.
+- **New rule: regional droughts.** The map is 4 × 3 regions; each year a region not already in
+  drought starts one with p `P.droughtP`, lasting `P.droughtLen`-`2·P.droughtLen` years and cutting
+  farmland yield there by `P.droughtSev`. The drought is logged and becomes a cause of whatever it
+  stresses. It singles out no polity and protects none. Compared on the same 30 runs:
+  | Rule | Median | Contact | Wars | Turnover |
+  |---|---|---|---|---|
+  | none | 0.456 | 0 | 3 | 32 |
+  | regional droughts | 0.522 | 1 | 39 | 78 |
+  | populations overshoot (growth undamped below K) | 0.425 | 0 | 5 | 54 |
+  Droughts fix contact and migrations; turnover and institution counts still need the tuner, which
+  now takes an occasional large step (×e^(±1.2)) as well as small ones.
+- **Can the people die out?** Yes - nothing floors population or protects the last polity: with
+  `cellK` 12 the first band starved in year 1. But in 120 runs it never happened, because after the
+  first few centuries there are 15-40 polities spread across the continent and every killer
+  (famine, war, plague, drought) is local or hits a fraction at a time. Extinction after year ~500
+  would need a continent-wide shock, and the rules have none. Left as is: forcing it would be an
+  authored outcome. Flagged for Dustin.
+- **World tuning run 2 - gap, not passed.** The tuner process stopped on its own at 16:04 CST, 50 min
+  into its 90-minute box after 146 rounds, without its final summary or write-back (cause unknown; roci
+  had not restarted). Best settings rebuilt from the round log into `runs/tuning/world-best-run2.json`;
+  `world/params.js` keeps the hand-set start. Training median 0.522 → 0.608, 0 of 30 runs ≥ 0.7.
+  Held-out world seeds 4, 5: median 0.521, 0 of 20. People extinct in 0 of 50 runs.
+  Stuck parts: institutions (median 67 lasting 500+ years against a band of 2-8 - every polity founds
+  up to four and few end) and turnover. This is now a rule or yardstick question, not a tuning one.
+- **New rule: institutions end with the realm that founded them.** They already ended when their
+  polity died or was absorbed; now they also end when it fragments in a collapse, or splits and the
+  founding side keeps less than half its people. SPEC "Groups" step 10 amended. `WORLD_VERSION` →
+  `world-2`. Test added; it fails on the old rules.
+  Compared on the same 30 training runs (run 2's best values): median 0.608 → 0.576, institutions
+  lasting 500+ years 55.5 → 58, turnover 50 → 63. **It barely moves the count**, because most
+  polities never split after founding. The diagnostic that did move it: founding thresholds
+  (`instPop`) ×4 → 7.5 lasting institutions (in band) and 6 of 30 runs ≥ 0.7. So the count was a
+  parameter gap; the tuner can reach it with its large steps. Turnover is too *high*, not too low
+  (50-80 collapses+absorptions against a band of 4-15).
+- **Why world tuning run 2 died (most likely - its error output was lost, so unconfirmed):** a worker that throws (a parameter set the sim can't run) rejected
+  the whole pool and killed the tuner, and its error output went nowhere. Now a crashing run scores 0
+  and is counted in the log; stderr goes to `runs/tuning/world.err`.
+- **World tuning run 3 - gap, not passed** (institutions rule in; hit the 300-round cap at ~85 min;
+  no crashes). Training (10 rosters × world seeds 1-3): median 0.576 → 0.750, 17 of 30 ≥ 0.7.
+  Held-out world seeds 4-7 (40 runs): median 0.555, 6 of 40 ≥ 0.7. People extinct in 0 of 70.
+  Held-out part medians: diversity 0.7, turnover 0.67, migrations 0.33, institutions 0, contact 0,
+  depth 1, no runaway 1, pulse 1. What the tuner found is a map trick, not a general fix: it raised
+  `domFert` to 1.29 (domestication needs mean fertility above what most maps have), so on most maps
+  nobody herds, nobody passes tech 1, and there are no institutions at all; on maps with rich river
+  land everyone does and there are 50-70. Institutions are all-or-nothing either way. Also, runs with
+  the same world seed score the same across rosters (e.g. world 5: rosters 1, 5, 7, 8 all 0.679):
+  the map decides the history far more than the tank does.
+- **Parameter bound: `domFert` ≤ 1.0** (ordinary plains). Run 3 pushed it to 1.29, which only river
+  valleys meet, switching off herding on most maps. That fit 3 training maps and failed on new ones.
+  A bound on a setting, not a rule; enforced in the tuner.
+- **New rule: institutions are founded by chance.** Above the population threshold, a polity founds
+  each kind with p `P.instP` per year instead of the moment it qualifies. SPEC "Groups" step 10
+  amended; `WORLD_VERSION` → `world-3`. Test added; it fails on the old rule. Compared on 80 runs
+  (10 rosters × world seeds 1-8, run 3 values with the bound): median 0.617 → 0.601, lasting
+  institutions 34.5 → 23 at `instP` 0.005 - moving, still above the 2-8 band; the tuner owns `instP`.
+- **Tuning now trains on 8 maps** (world seeds 1-8) and holds out 9-12, since the map was deciding
+  history more than the roster.
+- **World tuning run 4 (A + B) - gap, not passed.** 8 training maps, `domFert` ≤ 1, institutions by
+  chance. Time box hit at 152 rounds. Training (80 runs): median 0.601 → 0.670, 31 of 80 ≥ 0.7.
+  Held-out maps 9-12 (40 runs): median 0.592, 9 of 40. Settings in `runs/tuning/world-best-run4.json`.
+- **New rules: the tank shapes history** (option C). (1) The people's starting culture comes from
+  their roster behaviour: kin hunting → aggression, schooling → openness, brain → novelty (each
+  0.2 + 0.6·trait, ±0.1 jitter); piety stays random. (2) Novelty speeds every tech step
+  (`P.techP·(0.5 + novelty)`). (3) Meat and herd yield scale with the animal's size (`×(0.5 + size)`).
+  (4) Plague risk scales with how closely the herd animal is related to the people in the roster tree
+  (`×2·kinship`, kinship = 1/(1 + steps to the common ancestor/4)): the deep past can kill them, as the
+  plan says. None names a species or polity; all read the roster. SPEC "From the roster" and
+  "Groups" steps 9 and 12 amended. `WORLD_VERSION` → `world-4`. Test added; fails without (1).
+  Compared on 80 runs, run 4 values: median 0.670 → 0.613 untuned, turnover 31 → 122, and the people
+  died out in 4 runs (all on map 2, years 1961-3499) - the first extinctions in any world run.
+  Rosters now matter more: on the same map, 8-9 of 10 rosters score differently (6-8 before).
+- **Curiosity:** every roster's people are strong schoolers and kin hunters (≥ 0.8), because the tank's
+  survivors all school. So cultures start similar; the tank's variety is in size, brain and lineage.
+- **World tuning run 5 (A + B + C) - gap, not passed; stopped to talk with Dustin.** Time box hit at
+  127 rounds. Training (80 runs): median 0.613 → 0.663, 27 of 80 ≥ 0.7; people extinct in 6.
+  Held-out maps 9-12 (40 runs): median 0.548, 9 of 40, people extinct in 3. Held-out part medians:
+  diversity 0.9, turnover 0, migrations 0.33, institutions 0, contact 0, depth 1, no runaway 1,
+  pulse 1. Map 10 fails on every roster (one polity holds >70% for 1,000+ years, shallow causes);
+  map 9 scores well on most. Settings in `runs/tuning/world-best-run5.json`. Three rule rounds and
+  five tuning runs have moved the held-out median 0.52 → 0.59 → 0.55; the next step is a look at the
+  yardstick with Dustin, not another rule.
+
+## Phase 3 - yardstick review with Dustin (2026-11-28)
+
+- **Rule for every yardstick fix (Dustin):** state the measurement flaw first, write the new
+  definition before re-scoring, then re-score once. No tweaking a definition after seeing how it
+  scores. Each fix is logged here.
+- **0.7 is not a world gate (Dustin).** The plan never set a world target; 0.7 was copied from the
+  tank. The score is a smoke alarm for boring history, not the goal. Plan: finish the yardstick
+  fixes, re-tune once inside a time box, then move to phase 4 at whatever score that lands on. The
+  real test of the world is whether the museum built from it is interesting.
+- **Yardstick fix: contact.** Flaw: the part compared *event* counts, and events are not
+  relationships. One war between two neighbours logs every time they fight, and a trade route logs
+  again every time it is lost and re-formed, so the ratio tracked how chatty the log was, not how
+  mixed the neighbourhood was. New definition, written before re-scoring: T = distinct neighbour
+  pairs with at least one `trade-route` event, F = distinct pairs with at least one `war` event (a
+  pair that did both counts in each). Contact = 1 if T > 0, F > 0 and neither exceeds 80% of T + F,
+  else 0. Weight unchanged (1). SPEC score table amended.
+  Re-scored once, held-out maps 9-12 × 10 rosters, run 5 settings: median 0.548 → 0.548, contact
+  passes 6 of 40 (same as before). **The flaw I named was wrong:** trade-route events already equal
+  distinct trading pairs on every run (e.g. 263 events, 263 pairs), because a route rarely re-forms.
+  The pair definition is still the right measure and stays. What the numbers really show: on most
+  maps hundreds of neighbour pairs trade and only 1-13 ever fight, and 8 of 40 runs have neither.
+  That is a rule question (war is rare), not a yardstick one - logged, not tuned around.
+- **Institutions end with their realm** was already in (`world-2`, above): split, conquest or
+  collapse ends them. It did not settle turnover: held-out runs swing
+  from 0-2 to 95+ against a band of 4-15.
+- **World tuning run 6 - the one re-tune after the yardstick review.** Contact by pairs; 90-minute
+  time box hit at 118 rounds, no crashes. Training (maps 1-8, 80 runs): median 0.663 → 0.750, 48 of
+  80 ≥ 0.7. Held-out maps 9-12 (40 runs): median 0.548 → 0.617, 15 of 40 ≥ 0.7 (was 9), people extinct
+  in 4. Held-out part medians: diversity 0.8, turnover 0.87, migrations 0.42, institutions 0, contact 0,
+  depth 1, no runaway 1, pulse 1. Map 10 no longer grows a runaway empire on most rosters. Contact
+  still fails nearly everywhere (maps either trade or fight, rarely both). Per Dustin, there is no
+  world target: phase 3 closes here and phase 4 starts. Settings in `world/params.js` (copy in
+  `runs/tuning/world-params-run6.js`; previous in `world-params-before-run6.js`).

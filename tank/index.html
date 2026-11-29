@@ -18,7 +18,7 @@
     <button id="play" class="primary">Play</button>
     <button id="speed">1x</button>
     <button id="zoom">Zoom 1x</button>
-    <a id="guide" class="btn" href="guide.html">Field guide</a>
+    <button id="guide">Field guide</button>
   </div>
   <label class="scrub"><span>Scrub</span><input id="scrub" type="range" min="0" max="0" value="0"></label>
   <p id="hint" class="hint">Tap a creature to inspect it.</p>
@@ -40,6 +40,7 @@
       <button data-k="meteor" class="danger" data-tap="1">Meteor</button>
     </div>
   </section>
+  <section id="guidePanel" hidden><h2 class="guide-h">Field guide <span class="muted">- so far</span></h2><div id="guideBody"></div></section>
   <section class="card">
     <h2>Living species <span id="spcount" class="muted"></span></h2>
     <ul id="species" class="splist"></ul>

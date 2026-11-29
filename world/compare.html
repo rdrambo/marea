@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea - compare worlds</title>
+<link rel="stylesheet" href="../lib/app.css">
+<style>
+  .pair { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
+  canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 8px; display: block; }
+  dl.kv { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="home" aria-label="Home">Marea</a>
+  <span class="crumb">Same map, different tanks</span>
+  <span id="clock" class="clock"></span>
+</header>
+<main>
+  <p class="hint" id="intro">Running both worlds…</p>
+  <div class="pair" id="pair"></div>
+</main>
+<script type="module">
+// Same world seed (the map) under different rosters (the tank). Shows how much the roster changes history.
+import { createWorld } from './sim.js';
+const q = new URLSearchParams(location.search);
+const ws = Number(q.get('w') ?? 5), year = Number(q.get('year') ?? 2500);
+const rosters = (q.get('rosters') ?? '1,8').split(',');
+const TCOL = ['#123247', '#c9b98a', '#7fa65a', '#3f7046', '#8b7a5c', '#d8d4cc'];
+document.getElementById('clock').textContent = `map ${ws} · year ${year}`;
+document.getElementById('intro').textContent = `World seed ${ws} (the map) at year ${year}, under rosters ${rosters.join(' and ')} (the tank).`;
+for (const r of rosters) {
+  const roster = await (await fetch(`../runs/${r}/roster.json`)).json();
+  const w = createWorld(roster, ws);
+  w.run(year);
+  const { W, H, terrain, river } = w.map, S = 8;
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S;
+  const ctx = cv.getContext('2d');
+  for (let i = 0; i < W * H; i++) {
+    const x = i % W, y = (i / W) | 0;
+    ctx.fillStyle = TCOL[terrain[i]]; ctx.fillRect(x * S, y * S, S, S);
+    if (river[i]) { ctx.fillStyle = '#3b82c4'; ctx.fillRect(x * S + 2, y * S + 2, S - 4, S - 4); }
+    const o = w.owner[i];
+    if (o >= 0) { ctx.fillStyle = `hsla(${(o * 137.5) % 360},80%,55%,0.5)`; ctx.fillRect(x * S, y * S, S, S); }
+  }
+  const count = (t) => w.log.events.filter((e) => e.type === t).length;
+  const live = w.polities.filter((p) => p.alive);
+  const t = w.people.traits, b = w.people.behaviors;
+  const herds = [...new Set(w.polities.map((p) => p.livestock).filter(Boolean))];
+  const card = document.createElement('section'); card.className = 'card';
+  card.innerHTML = `<h2>Roster ${r} <span class="muted">${roster.species.filter((s) => s.extinct === null).length} survivors</span></h2>`;
+  card.append(cv);
+  card.insertAdjacentHTML('beforeend', `<dl class="kv">
+    <dt>The people</dt><dd>${w.people.name} (${w.people.id}): ${t.symmetry}, size ${t.size}, brain ${t.brain}, schooling ${b.schooling}, kin hunting ${b.kinHunting}</dd>
+    <dt>Wildlife</dt><dd>${Object.entries(w.wild.reduce((m, x) => (m[x.role] = (m[x.role] || 0) + 1, m), {})).map(([k, v]) => `${v} ${k}`).join(', ')}; ${w.wild.filter((x) => x.extinct !== null).length} hunted out</dd>
+    <dt>Herd animal</dt><dd>${herds.join(', ') || 'none - never herded'}</dd>
+    <dt>Polities</dt><dd>${live.length} alive, ${w.polities.length} ever</dd>
+    <dt>People</dt><dd>${Math.round(live.reduce((a, p) => a + p.pop, 0)).toLocaleString()}, top tech ${Math.max(0, ...live.map((p) => p.tech))}</dd>
+    <dt>So far</dt><dd>${count('war')} wars, ${count('trade-route')} trade routes, ${count('institution')} institutions, ${count('collapse')} collapses, ${count('plague')} plagues, ${count('drought')} droughts</dd>
+  </dl>`);
+  document.getElementById('pair').append(card);
+}
+</script>
+</body>
+</html>

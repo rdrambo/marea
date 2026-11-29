@@ -1,12 +1,13 @@
 // Tank viewer: watch, pause, scrub, inspect, nudge. URL: ?seed=11&t=12000
 import { createTank, G } from './sim.js';
 import { drawCreature, portrait } from '../lib/draw.js';
+import { buildRoster } from './roster.js';
+import { renderGuide } from './guide.js';
 
 const qs = new URLSearchParams(location.search);
 const seed = Number(qs.get('seed') ?? 55);
 const $ = (id) => document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
-$('guide').href = `guide.html?seed=${seed}`;
 
 let tank, playing = false, speed = 1, zoom = 1, selected = null, armed = null, maxTick = 0, busy = false;
 const SPEEDS = [1, 4, 16, 64];
@@ -34,7 +35,28 @@ async function goTo(target) {
   maxTick = Math.max(maxTick, tank.tick);
   if (selected && !tank.creatures.includes(selected)) selected = null;
   render(); ui();
+  if (guideOpen) showGuide();
 }
+
+// ---- field guide: built live from this tank, so it only knows the past, interventions included
+let guideOpen = false, guideAt = 0;
+function showGuide() {
+  guideAt = performance.now();
+  renderGuide($('guideBody'), buildRoster(tank), (t) => `<a href="#" data-t="${t}">t&nbsp;${t.toLocaleString()}</a>`);
+}
+function openGuide(open) {
+  guideOpen = open; $('guidePanel').hidden = !open; $('guide').textContent = open ? 'Hide guide' : 'Field guide';
+  if (open) showGuide();
+}
+$('guide').addEventListener('click', () => { openGuide(!guideOpen); if (guideOpen) $('guidePanel').scrollIntoView({ behavior: 'smooth' }); });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-t], a[data-sp]');
+  if (!a) return;
+  e.preventDefault();
+  if (a.dataset.t) { playing = false; scrollTo({ top: 0, behavior: 'smooth' }); goTo(Number(a.dataset.t)); return; }
+  if (!guideOpen) openGuide(true);
+  document.getElementById(a.dataset.sp)?.scrollIntoView({ behavior: 'smooth' });
+});
 
 // ---- layout
 function size() {
@@ -97,7 +119,7 @@ function ui() {
     const li = document.createElement('li');
     const c = document.createElement('canvas'); c.width = 80; c.height = 56;
     const t = speciesTraits(s); if (t) portrait(c, t);
-    const a = document.createElement('a'); a.href = `guide.html?seed=${seed}#${s.id}`; a.textContent = s.name;
+    const a = document.createElement('a'); a.href = `#${s.id}`; a.dataset.sp = s.id; a.textContent = s.name;
     const n = document.createElement('span'); n.className = 'n'; n.textContent = `${s.count} · ${t ? role(t.diet) : ''}`;
     li.append(c, a, n);
     return li;
@@ -119,7 +141,7 @@ function inspect() {
       <dt>Energy</dt><dd>${Math.round(c.e)} / ${Math.round(c.maxE)}</dd>
       <dt>Age</dt><dd>${c.age} / ${Math.round(c.life)} ticks</dd>
     </dl>
-    <div class="lineage">Lineage: ${lineage(c.sp).map((s) => `<a href="guide.html?seed=${seed}#${s.id}">${s.name}</a>`).join(' ← ')}</div>`;
+    <div class="lineage">Lineage: ${lineage(c.sp).map((s) => `<a href="#${s.id}" data-sp="${s.id}">${s.name}</a>`).join(' ← ')}</div>`;
 }
 
 // ---- input
@@ -169,6 +191,7 @@ function frame(now) {
     maxTick = Math.max(maxTick, tank.tick);
     render();
     if (tank.tick % 10 < speed) ui(); else $('clock').textContent = `t ${tank.tick.toLocaleString()}`;
+    if (guideOpen && now - guideAt > 3000) showGuide();
   }
   requestAnimationFrame(frame);
 }

@@ -1,29 +1,28 @@
-// Field guide: a page per species, generated from runs/<seed>/roster.json. Every claim links to its tick.
+// Field guide renderer: a page per species, from a roster. The tank passes a roster built live from
+// the running sim, so the guide only knows what has happened - including your interventions.
 import { portrait, creatureColor } from '../lib/draw.js';
 
-const seed = Number(new URLSearchParams(location.search).get('seed') ?? 55);
-const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const at = (t) => `<a href="./?seed=${seed}&t=${t}">t&nbsp;${t.toLocaleString()}</a>`;
 const pct = (v) => `${Math.round(v * 100)}%`;
 const role = (d) => (d > 0.5 ? 'hunter' : d < 0.35 ? 'grazer' : 'omnivore');
 const drawT = (t) => ({ bilateral: t.symmetry === 'bilateral', seg: t.segments, app: t.appendages, size: t.size, armor: t.armor, diet: t.diet, hue: t.hue });
 
-$('tanklink').href = `./?seed=${seed}`;
-const res = await fetch(`../runs/${seed}/roster.json`);
-if (!res.ok) { $('meta').textContent = `No roster for seed ${seed} yet.`; throw new Error('no roster'); }
-const roster = await res.json();
-const sp = roster.species, byId = new Map(sp.map((s) => [s.id, s])), T = roster.meta.ticks;
+// root: element to fill. at(tick) returns the link html for a moment in the tank.
+export function renderGuide(root, roster, at) {
+const sp = roster.species, byId = new Map(sp.map((s) => [s.id, s])), T = Math.max(1, roster.meta.ticks);
 const kids = new Map(sp.map((s) => [s.id, []]));
 for (const s of sp) if (s.parent) kids.get(s.parent).push(s);
-
-$('meta').textContent = `Seed ${seed} · ${T.toLocaleString()} ticks · ${sp.length} species, ${sp.filter((s) => s.extinct === null).length} alive at the end.`;
+root.innerHTML = `<p class="muted">Seed ${roster.meta.seed} · t ${roster.meta.ticks.toLocaleString()} · ${sp.length} species so far, ${sp.filter((s) => s.extinct === null).length} alive.</p>
+  <section class="card"><h2>Tree of life</h2><p class="hint">Each line is a species, left to right through time. Tap one to jump to it.</p><svg class="tree"></svg></section>
+  <section class="card"><h2>Extinctions</h2><table class="ext"></table></section>
+  <div class="splist-pages"></div>`;
+const q = (sel) => root.querySelector(sel);
 
 // ---- tree: rows in depth-first order, lines from appeared to extinct
 const order = [];
 const walk = (s) => { order.push(s); kids.get(s.id).sort((a, b) => a.appeared - b.appeared).forEach(walk); };
 sp.filter((s) => !s.parent).forEach(walk);
-const ROW = 16, PADL = 4, w = Math.max(320, $('tree').parentElement.clientWidth - 30), h = order.length * ROW + 24;
+const ROW = 16, PADL = 4, w = Math.max(300, q('.tree').parentElement.clientWidth - 30), h = order.length * ROW + 24;
 const xOf = (t) => PADL + (t / T) * (w - PADL - 8);
 const row = new Map(order.map((s, i) => [s.id, i]));
 let svg = `<line x1="${PADL}" x2="${w - 8}" y1="${h - 14}" y2="${h - 14}" stroke="#1f3446"/>`;
@@ -35,25 +34,25 @@ for (const s of order) {
   if (s.extinct === null) svg += `<circle cx="${x1}" cy="${y}" r="3.5" fill="${col}"/>`;
   svg += `</a>`;
 }
-$('tree').setAttribute('viewBox', `0 0 ${w} ${h}`);
-$('tree').style.height = `${h}px`;
-$('tree').innerHTML = svg;
+q('.tree').setAttribute('viewBox', `0 0 ${w} ${h}`);
+q('.tree').style.height = `${h}px`;
+q('.tree').innerHTML = svg;
 
 // ---- extinction log
 const ext = sp.filter((s) => s.extinct !== null).sort((a, b) => a.extinct - b.extinct);
-$('ext').innerHTML = `<tr><th>When</th><th>Species</th><th>Was</th></tr>` + ext.map((s) =>
+q('.ext').innerHTML = `<tr><th>When</th><th>Species</th><th>Was</th></tr>` + ext.map((s) =>
   `<tr><td>${at(s.extinct)}</td><td><a href="#${s.id}">${esc(s.name)}</a></td><td>${role(s.traits.diet)}, peak ${s.peakPop}</td></tr>`).join('');
 
 // ---- species pages
 const BEH = [['grazing', 'Grazing'], ['hunting', 'Attacking'], ['fleeing', 'Fleeing'], ['schooling', 'Schooling'], ['ambushing', 'Ambushing'], ['anchored', 'Anchored'], ['kinHunting', 'Hunts with kin']];
-$('list').innerHTML = order.map((s) => {
+q('.splist-pages').innerHTML = order.map((s) => {
   const t = s.traits, anc = [];
   for (let p = s.parent && byId.get(s.parent); p; p = p.parent && byId.get(p.parent)) anc.push(p);
   const desc = kids.get(s.id);
   return `<section class="card sp" id="${s.id}">
     <header><canvas width="192" height="128" data-id="${s.id}"></canvas><div>
       <h2>${esc(s.name)}</h2>
-      <div class="muted">${role(t.diet)} · ${s.extinct === null ? 'alive at the end' : `<span class="gone">extinct</span> ${at(s.extinct)}`}</div>
+      <div class="muted">${role(t.diet)} · ${s.extinct === null ? 'alive' : `<span class="gone">extinct</span> ${at(s.extinct)}`}</div>
     </div></header>
     <dl class="kv">
       <dt>Body</dt><dd>${t.symmetry}, ${t.segments} segment${t.segments > 1 ? 's' : ''}, ${t.appendages} appendage${t.appendages === 1 ? '' : 's'}</dd>
@@ -68,5 +67,6 @@ $('list').innerHTML = order.map((s) => {
     <div class="lineage">Descendants: ${desc.length ? desc.map((d) => `<a href="#${d.id}">${esc(d.name)}</a>`).join(', ') : 'none'}</div>
   </section>`;
 }).join('');
-document.querySelectorAll('canvas[data-id]').forEach((c) => portrait(c, drawT(byId.get(c.dataset.id).traits)));
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+root.querySelectorAll('canvas[data-id]').forEach((c) => portrait(c, drawT(byId.get(c.dataset.id).traits)));
+if (!ext.length) q('.ext').innerHTML = '<tr><td class="muted">None yet.</td></tr>';
+}
