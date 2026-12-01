@@ -354,3 +354,7 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
 - **Score: cultural memory joins with its SPEC weight (2).** It was left out in phase 3 because nothing
   produced it. Count = monster myths founded + distinct sacred animal species, written before
   scoring with it.
+- **Foragers find fossils too, at half the rate (Dustin, 2026-12-02).** SPEC gated discovery on
+  tech ≥ 2, and tech 2 needs livestock, so rosters 3, 6 and 7 never found a fossil in 5,000 years. The
+  plan says "dig, farm or build", and tech 1 peoples already farm. New rule: tech 1 digs with
+  `P.digP · P.forageDig · (1 − depth)`, `forageDig` 0.5.

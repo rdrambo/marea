@@ -496,10 +496,11 @@ export function createWorld(roster, seed, overrides = {}) {
       if (!p.alive) continue;
       if (!p.tongue) p.tongue = newTongue();
       // discovery: farming and building turn up what lies in the ground
-      if (p.tech >= 2) for (const c of p.cells) {
+      const dig = P.digP * (p.tech >= 2 ? 1 : P.forageDig); // foragers turn the ground less (DECISIONS.md "Phase 4")
+      for (const c of p.cells) {
         const l = fossilAt.get(c); if (!l) continue;
         let fi = -1; for (const i of l) if (!found[i]) { fi = i; break; }
-        if (fi < 0 || !rMyth.chance(P.digP * (1 - fossils[fi].depth))) continue;
+        if (fi < 0 || !rMyth.chance(dig * (1 - fossils[fi].depth))) continue;
         found[fi] = 1;
         const f = fossils[fi], sp = spById.get(f.species);
         const dev = log.add(year, 'discovery', { actors: [`P${p.id}`, f.species], loc: xy(c), causes: [f.find], data: { fossil: fi, find: f.find, species: f.species, depth: +f.depth.toFixed(3) } });
