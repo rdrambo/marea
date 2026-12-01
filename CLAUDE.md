@@ -43,6 +43,9 @@ DECISIONS.md  every spec change, with the reason
 
 ## Stack
 
+Marea is PC first (Dustin mostly runs it on a desktop browser) - this overrides the phone-first rule in the global CLAUDE.md. Keep it usable on a phone. Battery and GPU cost are not a concern (Dustin, 2026-11-30).
+
+
 Vanilla JS and Canvas, no framework, browser-first. Headless Node for long runs and tuning. Spatial hashing in the tank and snapshots in the world to keep the browser smooth.
 
 ## Working rules from the plan

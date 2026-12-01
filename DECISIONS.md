@@ -301,3 +301,16 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   still fails nearly everywhere (maps either trade or fight, rarely both). Per Dustin, there is no
   world target: phase 3 closes here and phase 4 starts. Settings in `world/params.js` (copy in
   `runs/tuning/world-params-run6.js`; previous in `world-params-before-run6.js`).
+
+## Visuals (2026-11-30)
+
+- **Night bloom look, PC first (Dustin).** The tank fills the window; the water, light and ground are one
+  WebGL2 shader (`tank/water.js`) fed the tank's cells as a texture. Render only: no sim code, state or
+  determinism changes. Stays 2D because the sim is a 2D side slice; WebGL2 rather than WebGPU for reach.
+- **Creatures are gelatinous forms from the real ocean** (`lib/draw.js`), picked by genome traits only:
+  radial 1/2/3/4+ segments → moon / box / helmet / lion's mane jelly, no appendages → sea gooseberry;
+  bilateral 1/2/3+ → comb jelly / Venus girdle / siphonophore chain (armour > 0.3 → salp chain). The hue
+  gene's lower digits pick plain, two-tone or speckled colouring; hunters get lures or a wide mouth.
+  Crowded creatures (neighbours within 5 cells) draw shorter, fainter tentacles so crowds stay readable.
+  Dustin asked for more variety than one jelly shape ("nature is amazing").
+- **Phone camera-hole padding** (40px top) now applies only under 760px wide.

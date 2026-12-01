@@ -6,14 +6,16 @@
 <title>Marea - tank</title>
 <link rel="stylesheet" href="../lib/app.css">
 </head>
-<body>
+<body class="tankpage">
 <header class="bar">
   <a href="../" class="home" aria-label="Home">Marea</a>
   <span class="crumb">Tank</span>
   <span id="clock" class="clock">t 0</span>
+  <button id="panelBtn" class="small">Panel</button>
 </header>
-<main>
-  <div id="stage" class="stage"><canvas id="cv"></canvas><div id="busy" class="busy" hidden></div></div>
+<div class="tank-layout">
+  <div id="stage" class="stage"><canvas id="gl"></canvas><canvas id="cv"></canvas><div id="busy" class="busy" hidden></div>
+  <div class="controls">
   <div class="row">
     <button id="play" class="primary">Play</button>
     <button id="speed">1x</button>
@@ -21,7 +23,9 @@
     <button id="guide">Field guide</button>
   </div>
   <label class="scrub"><span>Scrub</span><input id="scrub" type="range" min="0" max="0" value="0"></label>
-  <p id="hint" class="hint">Tap a creature to inspect it.</p>
+  </div></div>
+  <aside id="panel">
+  <p id="hint" class="hint">Tap a creature to inspect it. Drag to look around.</p>
   <section id="inspect" class="card" hidden></section>
   <section class="card">
     <h2>Nudge</h2>
@@ -45,7 +49,8 @@
     <h2>Living species <span id="spcount" class="muted"></span></h2>
     <ul id="species" class="splist"></ul>
   </section>
-</main>
+</aside>
+</div>
 <script type="module" src="view.js"></script>
 </body>
 </html>
