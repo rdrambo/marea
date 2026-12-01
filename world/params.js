@@ -22,4 +22,7 @@ export const WORLD_PARAMS = {
   resBase: 1.25, resTech: 0.15, minPop: 9.65,
   droughtP: 0.0111, droughtLen: 10, droughtSev: 0.446,
   domFert: 0.833, techP: 0.00875, townPop: 962,
+
+  // cultural memory (phase 4): starting values, untuned
+  digP: 0.002, mythDrift: 0.3, mythSpread: 0.01, mythWar: 0.3,
 };

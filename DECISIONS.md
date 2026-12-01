@@ -314,3 +314,43 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   Crowded creatures (neighbours within 5 cells) draw shorter, fainter tentacles so crowds stay readable.
   Dustin asked for more variety than one jelly shape ("nature is amazing").
 - **Phone camera-hole padding** (40px top) now applies only under 760px wide.
+
+## Phase 4 (2026-12-01)
+
+- **Thin-bestiary check, before building.** 10 rosters × 5 world seeds on phase 3 code. Fossils are
+  not thin: 36-89 extinct species per roster, and settlement reaches nearly every fossil cell.
+  Extinct large hunters reachable in 9 of 10 rosters (roster 9: none). Living animals are thin in
+  three: rosters 3 and 6 have one wild species besides the people and no livestock, roster 7 no
+  livestock; roster 3's one animal dies out in 3 of 5 worlds.
+- **Lost animals stay sacred (Dustin).** SPEC says "the wildlife species a polity took most from". Read
+  as: food taken over the polity's whole history (hunting + herding, in food units), carried into
+  every polity that splits or migrates off it. So an animal hunted to extinction keeps its place until
+  something else has fed the people more. Not a rescue: it changes no animal or person, only who is
+  revered. The totem event cites the polity's birth, the domestication (if livestock) and the
+  wild-extinction (if gone).
+- **Cultural memory has its own PRNG stream** (`fork('myth')`). Myths, totems, names and stories never
+  feed back into the history, so phase 3 histories are unchanged event for event (tested).
+  `WORLD_VERSION` → `world-5` (snapshots carry the new stream and per-polity myths).
+- **Rules where SPEC section 4 was silent:**
+  - "Size ≥ median" for a monster myth = the median size of all roster species (the find is a fossil,
+    so survivors' median makes no sense).
+  - A people founds one myth per beast: a second find of a species they already tell of is logged as
+    a discovery only.
+  - A retelling happens on trade (`P.mythSpread` per myth per route per year), war (`P.mythWar`, both
+    ways), absorption (all myths pass) and when a group splits, migrates or fragments off (all myths
+    pass). Each may drift with `P.mythDrift`; a drift is a `myth-version` citing the parent version
+    and the trade/war/split event. Splits count as retellings because trade contact is near zero on
+    most maps; without them myths would barely move.
+  - A drift changes one of: size (×/÷ 1.2-1.5), a part count (±1-2), the power, or one syllable of the
+    name (taken from the hearer's tongue).
+  - The monster's power comes from the fossil species's own tank behaviours, weighted by strength
+    (hunting → "devours the living", ambushing → "waits inside the stone", and so on). Fixed vocabulary
+    of 7, one per behaviour: rule-level, not authored per myth.
+  - Origin story: told once per polity, when it founds a temple or reaches tech 4. Each ancestor in the
+    true chain keeps size, segments, limbs, symmetry and diet each with p 0.6; garbled otherwise. Each
+    ancestor gets a name in the teller's tongue.
+  - Tongues: 6 syllables per culture; a polity that splits off swaps one. Names are 2-3 syllables.
+- **Starting values, untuned:** `digP` 0.002, `mythDrift` 0.3, `mythSpread` 0.01, `mythWar` 0.3.
+- **Score: cultural memory joins with its SPEC weight (2).** It was left out in phase 3 because nothing
+  produced it. Count = monster myths founded + distinct sacred animal species, written before
+  scoring with it.
