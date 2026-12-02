@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea - museum</title>
+<link rel="stylesheet" href="../lib/app.css">
+<style>
+  main { max-width: 1240px; }
+  .hall { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .hall button { min-height: 40px; }
+  .hall button[aria-selected="true"] { background: #13303a; border-color: var(--accent); color: var(--accent); }
+  .hall button .n { color: var(--muted); margin-left: 6px; font-size: 13px; }
+  .intro { color: var(--muted); max-width: 70ch; margin: 6px 0 14px; }
+  .reveal-all { margin-left: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ex { background: linear-gradient(180deg, #0f1e2c, #0b1723); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .ex.wide { grid-column: 1 / -1; }
+  .ex .case { position: relative; background: radial-gradient(ellipse at 50% 40%, #0c2030 0%, #030a14 75%); border-bottom: 1px solid var(--line); }
+  .ex .case canvas { display: block; width: 100%; height: 200px; }
+  .ex.wide .case canvas { height: 340px; }
+  .ex .plaque { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ex h3 { margin: 0; font-size: 17px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: 0.01em; }
+  .ex p { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cross { color: var(--warm); border-color: #5b4526; }
+  .ex footer { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .ex footer .toggle { min-height: 36px; font-size: 14px; color: var(--muted); }
+  .truth { border-top: 1px dashed #5b4526; padding-top: 8px; font-size: 14px; display: grid; gap: 6px; }
+  .truth h4 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm); }
+  .truth ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; }
+  .truth .y { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .verdict.right { color: var(--accent); }
+  .verdict.wrong { color: var(--danger); }
+  .wing-empty { color: var(--muted); padding: 24px 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="home" aria-label="Home">Marea</a>
+  <span class="crumb">Museum</span>
+  <span id="where" class="clock"></span>
+</header>
+<main>
+  <h1 id="title">The museum</h1>
+  <p class="intro" id="intro">Loading the dig…</p>
+  <div class="row wrap">
+    <nav class="hall" id="hall" role="tablist"></nav>
+    <label class="toggle reveal-all"><input type="checkbox" id="revealAll"> Reveal the truth everywhere</label>
+  </div>
+  <p class="intro" id="wingIntro"></p>
+  <section class="grid" id="grid"></section>
+</main>
+<script type="module" src="view.js"></script>
+</body>
+</html>

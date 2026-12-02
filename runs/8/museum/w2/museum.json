@@ -1,0 +1,879 @@
+{
+ "v": "curator-1",
+ "exhibits": [
+  {
+   "id": "X0",
+   "wing": "natural",
+   "title": "Form A: small radial body, 1 segment, 3 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 93% down the rock. No older form resembles it: it stands alone at the root of a branch.",
+   "finds": [
+    "F9"
+   ],
+   "kind": "Form A"
+  },
+  {
+   "id": "X1",
+   "wing": "natural",
+   "title": "Form B: mid-sized bilateral body, 3 segments, 1 limb, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 89% down the rock. No older form resembles it: it stands alone at the root of a branch.",
+   "finds": [
+    "F14"
+   ],
+   "kind": "Form B"
+  },
+  {
+   "id": "X2",
+   "wing": "natural",
+   "title": "Form C: mid-sized radial body, 3 segments, 2 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 88% down the rock. Its body is closest to Form A, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F88"
+   ],
+   "kind": "Form C"
+  },
+  {
+   "id": "X3",
+   "wing": "natural",
+   "title": "Form D: large radial body, 2 segments, 3 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 87% down the rock. Its body is closest to Form A, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F36"
+   ],
+   "kind": "Form D"
+  },
+  {
+   "id": "X4",
+   "wing": "natural",
+   "title": "Form E: large bilateral body, 2 segments, 8 limbs, grinding teeth",
+   "text": "Known from 2 fossils, the deepest at 76% down the rock. Its body is closest to Form B, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F7",
+    "F100"
+   ],
+   "kind": "Form E"
+  },
+  {
+   "id": "X5",
+   "wing": "natural",
+   "title": "Form F: large radial body, 2 segments, 8 limbs, mixed teeth",
+   "text": "Known from 1 fossil, the deepest at 76% down the rock. No older form resembles it: it stands alone at the root of a branch.",
+   "finds": [
+    "F89"
+   ],
+   "kind": "Form F"
+  },
+  {
+   "id": "X6",
+   "wing": "natural",
+   "title": "Form G: large bilateral body, 1 segment, 7 limbs, mixed teeth",
+   "text": "Known from 1 fossil, the deepest at 64% down the rock. Its body is closest to Form E, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F6"
+   ],
+   "kind": "Form G"
+  },
+  {
+   "id": "X7",
+   "wing": "natural",
+   "title": "Form H: large radial body, 3 segments, 8 limbs, mixed teeth",
+   "text": "Known from 1 fossil, the deepest at 59% down the rock. Its body is closest to Form F, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F10"
+   ],
+   "kind": "Form H"
+  },
+  {
+   "id": "X8",
+   "wing": "natural",
+   "title": "Form I: large bilateral body, 1 segment, 7 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 53% down the rock. Its body is closest to Form G, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F20"
+   ],
+   "kind": "Form I"
+  },
+  {
+   "id": "X9",
+   "wing": "natural",
+   "title": "Form J: large bilateral body, 1 segment, 8 limbs, mixed teeth",
+   "text": "Known from 1 fossil, the deepest at 35% down the rock. Its body is closest to Form G, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F0"
+   ],
+   "kind": "Form J"
+  },
+  {
+   "id": "X10",
+   "wing": "natural",
+   "title": "Form K: large radial body, 1 segment, 8 limbs, mixed teeth",
+   "text": "Known from 2 fossils, the deepest at 30% down the rock. Its body is closest to Form F, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F3",
+    "F11"
+   ],
+   "kind": "Form K"
+  },
+  {
+   "id": "X11",
+   "wing": "natural",
+   "title": "Form L: large bilateral body, 1 segment, 8 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 10% down the rock. Its body is closest to Form I, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F15"
+   ],
+   "kind": "Form L"
+  },
+  {
+   "id": "X12",
+   "wing": "natural",
+   "title": "The tree of life, as the rock tells it",
+   "text": "12 body forms from 14 fossils. 3 have no likely ancestor in the rock, so the tree has that many roots. Forms that look alike are drawn as one; the true number of species may be higher.",
+   "finds": [
+    "F0",
+    "F3",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F14",
+    "F15",
+    "F20",
+    "F36",
+    "F88",
+    "F89",
+    "F100"
+   ],
+   "tree": [
+    {
+     "name": "Form A",
+     "parent": null,
+     "depth": 0.925,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 1,
+      "limbs": 3,
+      "size": 0.22,
+      "armor": 0.03,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form B",
+     "parent": null,
+     "depth": 0.894,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 3,
+      "limbs": 1,
+      "size": 0.54,
+      "armor": 0.24,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form C",
+     "parent": "Form A",
+     "depth": 0.875,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 3,
+      "limbs": 2,
+      "size": 0.31,
+      "armor": 0.23,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form D",
+     "parent": "Form A",
+     "depth": 0.869,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 3,
+      "size": 0.67,
+      "armor": 0,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form E",
+     "parent": "Form B",
+     "depth": 0.756,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 8,
+      "size": 0.68,
+      "armor": 0.21,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form F",
+     "parent": null,
+     "depth": 0.756,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 8,
+      "size": 0.77,
+      "armor": 0.41,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form G",
+     "parent": "Form E",
+     "depth": 0.644,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 7,
+      "size": 0.95,
+      "armor": 0.48,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form H",
+     "parent": "Form F",
+     "depth": 0.594,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 3,
+      "limbs": 8,
+      "size": 0.87,
+      "armor": 0.12,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form I",
+     "parent": "Form G",
+     "depth": 0.531,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 7,
+      "size": 0.96,
+      "armor": 0.42,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form J",
+     "parent": "Form G",
+     "depth": 0.35,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.88,
+      "armor": 0.51,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form K",
+     "parent": "Form F",
+     "depth": 0.3,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.99,
+      "armor": 0.45,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form L",
+     "parent": "Form I",
+     "depth": 0.1,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.84,
+      "armor": 0.41,
+      "teeth": "grinders"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X13",
+   "wing": "natural",
+   "title": "What still lives here",
+   "text": "The survey counts 7 kinds of animal alive today. One looks like Form I from the rock. One looks like Form E from the rock. One looks like Form E from the rock.",
+   "finds": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  {
+   "id": "X14",
+   "wing": "anthropology",
+   "title": "Who they were",
+   "text": "Their bones show a large bilateral body, 2 segments, 8 limbs, grinding teeth. The nearest form in the rock is Form L; we take it as their ancestor.",
+   "finds": [
+    "F19",
+    "F21",
+    "F22",
+    "F15"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X15",
+   "wing": "anthropology",
+   "title": "How the Gydy said they began",
+   "text": "An origin frieze dated 610-990 names 11 ancestors, first Chysa, a mid-sized bilateral body, 2 segments, 2 limbs, grinding teeth, and last Gysa, a huge radial body, 3 segments, 8 limbs, blade teeth.",
+   "finds": [
+    "F5"
+   ]
+  },
+  {
+   "id": "X16",
+   "wing": "anthropology",
+   "title": "The monster Chysady",
+   "text": "Chysady devours the living. Carved 4 times, under 2 names (Chysady, Chyslaidy), from 10 on.",
+   "finds": [
+    "F1",
+    "F16",
+    "F83",
+    "F92"
+   ]
+  },
+  {
+   "id": "X17",
+   "wing": "anthropology",
+   "title": "The monster Gysady and the bones behind it",
+   "text": "Gysady comes as a swarm. Carved 2 times, from 1170 on. Its body plan matches Form H, a large radial body, 3 segments, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F13",
+    "F37",
+    "F10"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X18",
+   "wing": "anthropology",
+   "title": "The monster Salloukdy and the bones behind it",
+   "text": "Salloukdy strips the fields bare. Carved 2 times, under 2 names (Salloukdy, Salaidy), from 2200 on. Its body plan matches Form J, a large bilateral body, 1 segment, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F33",
+    "F38",
+    "F0"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X19",
+   "wing": "anthropology",
+   "title": "The monster Satiasa and the bones behind it",
+   "text": "Satiasa strips the fields bare. Carved 2 times, from 2390 on. Its body plan matches Form G, a large bilateral body, 1 segment, 7 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F34",
+    "F84",
+    "F6"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X20",
+   "wing": "anthropology",
+   "title": "The monster Tiaatia and the bones behind it",
+   "text": "Tiaatia comes as a swarm. Carved 1 time, from 2180 on. Its body plan matches Form F, a large radial body, 2 segments, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F32",
+    "F89"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X21",
+   "wing": "anthropology",
+   "title": "The monster Shaatia and the bones behind it",
+   "text": "Shaatia comes as a swarm. Carved 1 time, from 3110 on. Its body plan matches Form H, a large radial body, 3 segments, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F91",
+    "F10"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X22",
+   "wing": "history",
+   "title": "The Gysa",
+   "text": "Their script appears on 124 finds from 1570 to 4290. No seals: no sign of kings or laws. 5 burned layers mark hard times.",
+   "finds": [
+    "F16",
+    "F18",
+    "F19",
+    "F33",
+    "F34",
+    "F35",
+    "F79",
+    "F156"
+   ],
+   "people": "Gysa",
+   "from": 1570,
+   "to": 4290
+  },
+  {
+   "id": "X23",
+   "wing": "history",
+   "title": "The Gydy",
+   "text": "Their script appears on 30 finds from 0 to 2720. 2 seals and law stones show rulers and laws.",
+   "finds": [
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F8",
+    "F12"
+   ],
+   "people": "Gydy",
+   "from": 0,
+   "to": 2720
+  },
+  {
+   "id": "X24",
+   "wing": "history",
+   "title": "The Losa",
+   "text": "Their script appears on 17 finds from 2180 to 3030. No seals: no sign of kings or laws. 1 burned layer mark hard times.",
+   "finds": [
+    "F32",
+    "F43",
+    "F46",
+    "F49",
+    "F52",
+    "F54",
+    "F86"
+   ],
+   "people": "Losa",
+   "from": 2180,
+   "to": 3030
+  },
+  {
+   "id": "X25",
+   "wing": "history",
+   "title": "The Gyxo",
+   "text": "Their script appears on 14 finds from 2410 to 2990. No seals: no sign of kings or laws. 1 burned layer mark hard times.",
+   "finds": [
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F48",
+    "F51",
+    "F81"
+   ],
+   "people": "Gyxo",
+   "from": 2410,
+   "to": 2990
+  },
+  {
+   "id": "X26",
+   "wing": "history",
+   "title": "The Gythuk",
+   "text": "Their script appears on 7 finds from 3110 to 4220. No seals: no sign of kings or laws.",
+   "finds": [
+    "F90",
+    "F111",
+    "F116",
+    "F122",
+    "F130",
+    "F137"
+   ],
+   "people": "Gythuk",
+   "from": 3110,
+   "to": 4220
+  },
+  {
+   "id": "X27",
+   "wing": "history",
+   "title": "The Gyche",
+   "text": "Their script appears on 6 finds from 3800 to 4240. No seals: no sign of kings or laws.",
+   "finds": [
+    "F98",
+    "F114",
+    "F118",
+    "F133",
+    "F140",
+    "F155"
+   ],
+   "people": "Gyche",
+   "from": 3800,
+   "to": 4240
+  },
+  {
+   "id": "X28",
+   "wing": "history",
+   "title": "Allies: Gysa and Losa",
+   "text": "10 treaty tablets carry both scripts, 2570-3030.",
+   "finds": [
+    "F49",
+    "F52",
+    "F58",
+    "F64",
+    "F68"
+   ]
+  },
+  {
+   "id": "X29",
+   "wing": "history",
+   "title": "Allies: Gysa and Gyxo",
+   "text": "8 treaty tablets carry both scripts, 2490-2990.",
+   "finds": [
+    "F39",
+    "F48",
+    "F53",
+    "F57",
+    "F60"
+   ]
+  },
+  {
+   "id": "X30",
+   "wing": "history",
+   "title": "Allies: Gysa and Gythuk",
+   "text": "7 treaty tablets carry both scripts, 3110-4220.",
+   "finds": [
+    "F90",
+    "F111",
+    "F116",
+    "F122",
+    "F130"
+   ]
+  },
+  {
+   "id": "X31",
+   "wing": "history",
+   "title": "War: Gydy and Gysa",
+   "text": "1 weapons cache carry both scripts, 1570-1870.",
+   "finds": [
+    "F18"
+   ]
+  },
+  {
+   "id": "X32",
+   "wing": "history",
+   "title": "Hungry years",
+   "text": "4 grain ledgers record shortfalls; the worst, 3470-3630, is 27% short.",
+   "finds": [
+    "F95",
+    "F96",
+    "F17",
+    "F101"
+   ]
+  },
+  {
+   "id": "X33",
+   "wing": "history",
+   "title": "The map, 0-1000",
+   "text": "5 finds from these centuries, from the Gydy.",
+   "finds": [
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F8"
+   ],
+   "map": {
+    "from": 0,
+    "to": 1000
+   }
+  },
+  {
+   "id": "X34",
+   "wing": "history",
+   "title": "The map, 1000-2000",
+   "text": "5 finds from these centuries, from the Gysa, the Gydy.",
+   "finds": [
+    "F12",
+    "F13",
+    "F16",
+    "F17",
+    "F18"
+   ],
+   "map": {
+    "from": 1000,
+    "to": 2000
+   }
+  },
+  {
+   "id": "X35",
+   "wing": "history",
+   "title": "The map, 2000-3000",
+   "text": "66 finds from these centuries, from the Gysa, the Gydy, the Losa, the Gyxo.",
+   "finds": [
+    "F19",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48",
+    "F49",
+    "F50",
+    "F51",
+    "F52",
+    "F53",
+    "F54",
+    "F55",
+    "F56",
+    "F57",
+    "F58",
+    "F59",
+    "F60",
+    "F61",
+    "F62",
+    "F63",
+    "F64",
+    "F65",
+    "F66",
+    "F67",
+    "F68",
+    "F69",
+    "F70",
+    "F71",
+    "F72",
+    "F73",
+    "F74",
+    "F75",
+    "F76",
+    "F77",
+    "F78",
+    "F79",
+    "F80",
+    "F81",
+    "F82",
+    "F83",
+    "F84",
+    "F85",
+    "F86"
+   ],
+   "map": {
+    "from": 2000,
+    "to": 3000
+   }
+  },
+  {
+   "id": "X36",
+   "wing": "history",
+   "title": "The map, 3000-4000",
+   "text": "11 finds from these centuries, from the Gysa, the Losa, the Gythuk, the Gyche.",
+   "finds": [
+    "F87",
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F94",
+    "F95",
+    "F96",
+    "F97",
+    "F98",
+    "F99"
+   ],
+   "map": {
+    "from": 3000,
+    "to": 4000
+   }
+  },
+  {
+   "id": "X37",
+   "wing": "history",
+   "title": "The map, 4000-5000",
+   "text": "62 finds from these centuries, from the Gysa, the Gythuk, the Gyche.",
+   "finds": [
+    "F101",
+    "F102",
+    "F103",
+    "F104",
+    "F105",
+    "F106",
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139",
+    "F140",
+    "F141",
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155",
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162"
+   ],
+   "map": {
+    "from": 4000,
+    "to": 5000
+   }
+  },
+  {
+   "id": "X38",
+   "wing": "mysteries",
+   "title": "Where did Chysady come from?",
+   "text": "No fossil in the rock fits Chysady's body. Either the bones lie in ground we never dug, or the story was carried in from elsewhere.",
+   "finds": [
+    "F1",
+    "F16"
+   ]
+  },
+  {
+   "id": "X39",
+   "wing": "mysteries",
+   "title": "What happened to the Gydy?",
+   "text": "Their script stops around 2720 with no burned layer and no mass grave to say why.",
+   "finds": [
+    "F30",
+    "F31"
+   ]
+  },
+  {
+   "id": "X40",
+   "wing": "mysteries",
+   "title": "What happened to the Gythuk?",
+   "text": "Their script stops around 4220 with no burned layer and no mass grave to say why.",
+   "finds": [
+    "F137",
+    "F152"
+   ]
+  },
+  {
+   "id": "X41",
+   "wing": "mysteries",
+   "title": "The silence of 0-1000",
+   "text": "Almost nothing survives from these centuries. A dark age, or ground we never reached?",
+   "finds": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "id": "X42",
+   "wing": "last",
+   "title": "The end",
+   "text": "The survey finds no one alive. The latest writing dates to 4170-4290. Some of the last finds are mass graves.",
+   "finds": [
+    "F113",
+    "F106",
+    "F156",
+    "F124"
+   ]
+  }
+ ],
+ "peoples": [
+  {
+   "name": "Gysa",
+   "from": 1570,
+   "to": 4290,
+   "finds": 124
+  },
+  {
+   "name": "Gydy",
+   "from": 0,
+   "to": 2720,
+   "finds": 30
+  },
+  {
+   "name": "Losa",
+   "from": 2180,
+   "to": 3030,
+   "finds": 17
+  },
+  {
+   "name": "Gyxo",
+   "from": 2410,
+   "to": 2990,
+   "finds": 14
+  },
+  {
+   "name": "Gythuk",
+   "from": 3110,
+   "to": 4220,
+   "finds": 7
+  },
+  {
+   "name": "Gyche",
+   "from": 3800,
+   "to": 4240,
+   "finds": 6
+  }
+ ]
+}

@@ -2,3 +2,7 @@ node_modules/
 runs/*/world/
 runs/screens/
 runs/tuning/*.err
+runs/*/museum/
+!runs/8/museum/
+runs/8/museum/*
+!runs/8/museum/w2/

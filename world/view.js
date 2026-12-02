@@ -74,4 +74,6 @@ cv.onclick = (e) => {
   const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * W), y = Math.floor((e.clientY - r.top) / r.height * H);
   const o = w.owner[y * W + x]; picked = o >= 0 ? o : null; if (picked === null) $('inspect').hidden = true; draw();
 };
+const y0 = Number(q.get('year') || 0); // deep link from the museum's reveal switch
+if (y0) seek(Math.min(w.P.years, y0));
 frame();
