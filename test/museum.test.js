@@ -55,3 +55,17 @@ test('cities preserve more; stone outlasts wood', () => {
   const r2 = synthetic((i) => (i % 2 ? ev(i, 4000, 'alliance', 500) : ev(i, 4000, 'famine', 500, { pop: 10, K: 8 })));
   assert.ok(r2((e) => e.type === 'alliance') > 3 * r2((e) => e.type === 'famine'));
 });
+
+test('the curator builds every wing, crosses wings, and passes the citation validator', async () => {
+  const { curate } = await import('../museum/curator.js');
+  const { validate } = await import('../museum/validate.js');
+  const tank = new Set(roster.species.flatMap((s) => [s.id, ...s.fossils.map((f) => f.id)]));
+  const m = curate(JSON.parse(JSON.stringify(a.finds)));
+  const v = validate(m, a.finds, a.key, a.world.log.events, tank);
+  assert.deepEqual(v.errors, []);
+  for (const wing of ['natural', 'anthropology', 'history']) assert.ok(v.wings.includes(wing), wing);
+  assert.ok(v.cross >= 1);
+  // and it catches a made-up citation
+  const bad = { exhibits: [{ id: 'X0', wing: 'history', finds: ['F99999'] }] };
+  assert.equal(validate(bad, a.finds, a.key, a.world.log.events, tank).ok, false);
+});
