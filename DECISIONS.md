@@ -385,3 +385,7 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   penned animal bones, plague → mass grave. New material bone (0.4, same as metal).
 - **Field survey:** the museum stands at year 5,000, so the animals still alive (and the people, if
   they are) can be observed directly. Listed in finds.json as `survey`, keyed to roster species.
+- **Archaeologist's names for peoples (Dustin, 2026-12-02).** A people is named for the find most
+  over-represented among its finds against the whole dig ("Frieze Folk", "Pit People", "Bone
+  Gatherers"). The best-known people keep the plain name; on a clash, the next most telling find, then
+  place ("of the North") and time ("Late"). Replaces names built from script syllables.

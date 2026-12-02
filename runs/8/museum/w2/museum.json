@@ -334,7 +334,7 @@
   {
    "id": "X15",
    "wing": "anthropology",
-   "title": "How the Gydy said they began",
+   "title": "How the Bone Gatherers said they began",
    "text": "An origin frieze dated 610-990 names 11 ancestors, first Chysa, a mid-sized bilateral body, 2 segments, 2 limbs, grinding teeth, and last Gysa, a huge radial body, 3 segments, 8 limbs, blade teeth.",
    "finds": [
     "F5"
@@ -413,7 +413,7 @@
   {
    "id": "X22",
    "wing": "history",
-   "title": "The Gysa",
+   "title": "The Tablet People",
    "text": "Their script appears on 124 finds from 1570 to 4290. No seals: no sign of kings or laws. 5 burned layers mark hard times.",
    "finds": [
     "F16",
@@ -425,14 +425,14 @@
     "F79",
     "F156"
    ],
-   "people": "Gysa",
+   "people": "Tablet People",
    "from": 1570,
    "to": 4290
   },
   {
    "id": "X23",
    "wing": "history",
-   "title": "The Gydy",
+   "title": "The Bone Gatherers",
    "text": "Their script appears on 30 finds from 0 to 2720. 2 seals and law stones show rulers and laws.",
    "finds": [
     "F1",
@@ -442,14 +442,14 @@
     "F8",
     "F12"
    ],
-   "people": "Gydy",
+   "people": "Bone Gatherers",
    "from": 0,
    "to": 2720
   },
   {
    "id": "X24",
    "wing": "history",
-   "title": "The Losa",
+   "title": "The Pit People",
    "text": "Their script appears on 17 finds from 2180 to 3030. No seals: no sign of kings or laws. 1 burned layer mark hard times.",
    "finds": [
     "F32",
@@ -460,14 +460,14 @@
     "F54",
     "F86"
    ],
-   "people": "Losa",
+   "people": "Pit People",
    "from": 2180,
    "to": 3030
   },
   {
    "id": "X25",
    "wing": "history",
-   "title": "The Gyxo",
+   "title": "The Frieze Folk",
    "text": "Their script appears on 14 finds from 2410 to 2990. No seals: no sign of kings or laws. 1 burned layer mark hard times.",
    "finds": [
     "F37",
@@ -478,14 +478,14 @@
     "F51",
     "F81"
    ],
-   "people": "Gyxo",
+   "people": "Frieze Folk",
    "from": 2410,
    "to": 2990
   },
   {
    "id": "X26",
    "wing": "history",
-   "title": "The Gythuk",
+   "title": "The Tablet People of the North",
    "text": "Their script appears on 7 finds from 3110 to 4220. No seals: no sign of kings or laws.",
    "finds": [
     "F90",
@@ -495,14 +495,14 @@
     "F130",
     "F137"
    ],
-   "people": "Gythuk",
+   "people": "Tablet People of the North",
    "from": 3110,
    "to": 4220
   },
   {
    "id": "X27",
    "wing": "history",
-   "title": "The Gyche",
+   "title": "The Late Tablet People of the North",
    "text": "Their script appears on 6 finds from 3800 to 4240. No seals: no sign of kings or laws.",
    "finds": [
     "F98",
@@ -512,14 +512,14 @@
     "F140",
     "F155"
    ],
-   "people": "Gyche",
+   "people": "Late Tablet People of the North",
    "from": 3800,
    "to": 4240
   },
   {
    "id": "X28",
    "wing": "history",
-   "title": "Allies: Gysa and Losa",
+   "title": "Allies: Pit People and Tablet People",
    "text": "10 treaty tablets carry both scripts, 2570-3030.",
    "finds": [
     "F49",
@@ -532,7 +532,7 @@
   {
    "id": "X29",
    "wing": "history",
-   "title": "Allies: Gysa and Gyxo",
+   "title": "Allies: Frieze Folk and Tablet People",
    "text": "8 treaty tablets carry both scripts, 2490-2990.",
    "finds": [
     "F39",
@@ -545,7 +545,7 @@
   {
    "id": "X30",
    "wing": "history",
-   "title": "Allies: Gysa and Gythuk",
+   "title": "Allies: Tablet People and Tablet People of the North",
    "text": "7 treaty tablets carry both scripts, 3110-4220.",
    "finds": [
     "F90",
@@ -558,7 +558,7 @@
   {
    "id": "X31",
    "wing": "history",
-   "title": "War: Gydy and Gysa",
+   "title": "War: Bone Gatherers and Tablet People",
    "text": "1 weapons cache carry both scripts, 1570-1870.",
    "finds": [
     "F18"
@@ -580,7 +580,7 @@
    "id": "X33",
    "wing": "history",
    "title": "The map, 0-1000",
-   "text": "5 finds from these centuries, from the Gydy.",
+   "text": "5 finds from these centuries, from the Bone Gatherers.",
    "finds": [
     "F1",
     "F2",
@@ -597,7 +597,7 @@
    "id": "X34",
    "wing": "history",
    "title": "The map, 1000-2000",
-   "text": "5 finds from these centuries, from the Gysa, the Gydy.",
+   "text": "5 finds from these centuries, from the Tablet People, the Bone Gatherers.",
    "finds": [
     "F12",
     "F13",
@@ -614,7 +614,7 @@
    "id": "X35",
    "wing": "history",
    "title": "The map, 2000-3000",
-   "text": "66 finds from these centuries, from the Gysa, the Gydy, the Losa, the Gyxo.",
+   "text": "66 finds from these centuries, from the Tablet People, the Bone Gatherers, the Pit People, the Frieze Folk.",
    "finds": [
     "F19",
     "F21",
@@ -692,7 +692,7 @@
    "id": "X36",
    "wing": "history",
    "title": "The map, 3000-4000",
-   "text": "11 finds from these centuries, from the Gysa, the Losa, the Gythuk, the Gyche.",
+   "text": "11 finds from these centuries, from the Tablet People, the Pit People, the Tablet People of the North, the Late Tablet People of the North.",
    "finds": [
     "F87",
     "F90",
@@ -715,7 +715,7 @@
    "id": "X37",
    "wing": "history",
    "title": "The map, 4000-5000",
-   "text": "62 finds from these centuries, from the Gysa, the Gythuk, the Gyche.",
+   "text": "62 finds from these centuries, from the Tablet People, the Tablet People of the North, the Late Tablet People of the North.",
    "finds": [
     "F101",
     "F102",
@@ -798,7 +798,7 @@
   {
    "id": "X39",
    "wing": "mysteries",
-   "title": "What happened to the Gydy?",
+   "title": "What happened to the Bone Gatherers?",
    "text": "Their script stops around 2720 with no burned layer and no mass grave to say why.",
    "finds": [
     "F30",
@@ -808,7 +808,7 @@
   {
    "id": "X40",
    "wing": "mysteries",
-   "title": "What happened to the Gythuk?",
+   "title": "What happened to the Tablet People of the North?",
    "text": "Their script stops around 4220 with no burned layer and no mass grave to say why.",
    "finds": [
     "F137",
@@ -840,37 +840,37 @@
  ],
  "peoples": [
   {
-   "name": "Gysa",
+   "name": "Tablet People",
    "from": 1570,
    "to": 4290,
    "finds": 124
   },
   {
-   "name": "Gydy",
+   "name": "Bone Gatherers",
    "from": 0,
    "to": 2720,
    "finds": 30
   },
   {
-   "name": "Losa",
+   "name": "Pit People",
    "from": 2180,
    "to": 3030,
    "finds": 17
   },
   {
-   "name": "Gyxo",
+   "name": "Frieze Folk",
    "from": 2410,
    "to": 2990,
    "finds": 14
   },
   {
-   "name": "Gythuk",
+   "name": "Tablet People of the North",
    "from": 3110,
    "to": 4220,
    "finds": 7
   },
   {
-   "name": "Gyche",
+   "name": "Late Tablet People of the North",
    "from": 3800,
    "to": 4240,
    "finds": 6

@@ -31,13 +31,36 @@ export function curate(data) {
     const p = peoples.find((q) => shared(q.script, s) >= 5);
     if (p) p.scripts.add(k); else peoples.push({ script: s, scripts: new Set([k]) });
   }
+  // Archaeologist's names: each people is called after the find that marks it out most (the kind most
+  // over-represented in its finds against the whole dig), then by where and when if two names clash.
+  const NOUN = { 'treaty tablet': 'Tablet People', 'temple frieze': 'Frieze Folk', 'grain ledger': 'Ledger Keepers',
+    'weapons cache': 'Blade People', 'royal seal': 'Seal People', 'guild seal': 'Guild Folk', 'temple cornerstone': 'Temple Builders',
+    'law stone': 'Lawgivers', 'mass grave': 'Pit People', 'burned layer': 'Ash People', 'grave goods far from home': 'Wanderers',
+    'origin frieze': 'Storytellers', 'animal figure': 'Figure Carvers', 'penned animal bones': 'Herders', fossil: 'Bone Gatherers' };
+  const overall = {}; for (const f of finds) overall[f.artifact] = (overall[f.artifact] || 0) + 1 / finds.length;
+  const { W, H } = data.map;
+  const compass = (fs) => { const x = fs.reduce((a, f) => a + f.x, 0) / fs.length / W, y = fs.reduce((a, f) => a + f.y, 0) / fs.length / H;
+    const ns = y < 0.4 ? 'North' : y > 0.6 ? 'South' : '', ew = x < 0.4 ? 'West' : x > 0.6 ? 'East' : '';
+    return ns + (ns && ew ? '-' : '') + (ew ? (ns ? ew.toLowerCase() : ew) : '') || 'Heartland'; };
   peoples.forEach((p, i) => {
     p.id = i;
-    const used = new Set(peoples.slice(0, i).map((q) => q.name));
-    p.name = [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4]].map(([a, b]) => cap(p.script[a] + p.script[b])).find((n) => !used.has(n)) ?? `${cap(p.script[0])} ${i}`;
     p.finds = finds.filter((f) => f.scripts.some((s) => p.scripts.has(s.join('-'))));
     p.first = Math.min(...p.finds.map((f) => f.dated.from)); p.last = Math.max(...p.finds.map((f) => f.dated.to));
+    const c = {}; for (const f of p.finds) c[f.artifact] = (c[f.artifact] || 0) + 1;
+    const arts = Object.keys(c).sort((a, b) => c[b] / p.finds.length / overall[b] - c[a] / p.finds.length / overall[a] || c[b] - c[a] || (a < b ? -1 : 1));
+    p.marks = [...new Set([...arts.filter((a) => c[a] >= 2), arts[0]].map((a) => NOUN[a] ?? 'Unknown People'))];
+    p.base = p.marks[0];
   });
+  // most finds first, so the best-known people keep the plain name
+  const byFinds = [...peoples].sort((a, b) => b.finds.length - a.finds.length || a.id - b.id);
+  const taken = new Set();
+  for (const p of byFinds) {
+    const where = compass(p.finds), when = p.first < years / 3 ? 'Early' : p.first > (2 * years) / 3 ? 'Late' : 'Middle';
+    // next-most telling find before falling back on place and time
+    const tries = [...p.marks, `${p.base} of the ${where}`, `${when} ${p.base} of the ${where}`];
+    p.name = tries.find((n) => !taken.has(n)) ?? `${p.base} ${p.id + 1}`;
+    taken.add(p.name);
+  }
   const named = peoples.filter((p) => p.finds.length >= 3);
   const peopleOf = (s) => peoples.find((p) => p.scripts.has(s.join('-')));
 
