@@ -358,3 +358,30 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   tech ≥ 2, and tech 2 needs livestock, so rosters 3, 6 and 7 never found a fossil in 5,000 years. The
   plan says "dig, farm or build", and tech 1 peoples already farm. New rule: tech 1 digs with
   `P.digP · P.forageDig · (1 − depth)`, `forageDig` 0.5.
+
+## Phase 5 - the museum
+
+- **The dig is two files.** `runs/<roster>/museum/w<world>/finds.json` is all the curator may read: no
+  event ids at all (tested). `key.json` maps find id → world event id (and survey id → roster species)
+  for the validator and the reveal switch only. SPEC said `runs/<seed>/finds.json`; one folder per world
+  seed instead, since a roster has many worlds.
+- **Own PRNG stream** (`fork('dig-<roster>')` off the world seed), so digging never touches history.
+  Every candidate event draws its roll and dating error whether or not it survives, so the streams stay
+  stable.
+- **Rules where SPEC section 5 was silent:**
+  - Events with no place (alliance) are found at the first actor's capital at the time.
+  - "City" = a cell that was ever the capital of a polity with pop ≥ `P.townPop`.
+  - Regions = the 4×3 drought regions; `undugShare` 0.25 → 3 of 12 never dug.
+  - Weapons and seals are metal from tech 3, stone before. Grave goods are metal from tech 3, cloth/wood
+    before.
+  - Dating: the find gets a date range from its layer, centred on the true year plus error with
+    sd = 0.06·age + 20 years, half-width 0.04·age + 25. The true year can fall outside it: a confident
+    mistake that comes from the dirt, not from the curator.
+  - What a find shows: scripts (the makers' syllables, so the curator can group finds by tongue without
+    knowing polities), bodies as bones (no colour, brain or behaviour; teeth hint diet), a frieze's
+    beast, a ledger's shortfall, a seal's kind.
+- **Artifacts added beyond SPEC's list**, because the anthropology wing needs them: myth-version →
+  temple frieze (retellings), origin-story → origin frieze, totem → animal figure, domestication →
+  penned animal bones, plague → mass grave. New material bone (0.4, same as metal).
+- **Field survey:** the museum stands at year 5,000, so the animals still alive (and the people, if
+  they are) can be observed directly. Listed in finds.json as `survey`, keyed to roster species.
