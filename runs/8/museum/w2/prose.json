@@ -1,0 +1,217 @@
+{
+ "v": "prose-1",
+ "curator": "Claude, in the manner of a nineteenth-century keeper of antiquities. Written from finds.json alone; each plaque cites only finds its exhibit already cites.",
+ "foreword": "Visitors are asked to remember that every word upon these walls rests upon an object one may see with one's own eyes. Where the soil is silent, this Museum has ventured a reasonable opinion; it has never ventured an invention. Three of the twelve districts of this continent remain undug, and the Keeper begs the indulgence of posterity for whatever lies beneath them.",
+ "plaques": {
+  "X0": {
+   "finds": [
+    "F9"
+   ],
+   "text": "A modest creature, scarcely larger than a man's palm, with a single segment, three limbs and the flat grinding teeth of a grazer. It lay nearly at the very bottom of the rock. This Museum regards it, without hesitation, as among the eldest things that ever lived upon this shore."
+  },
+  "X4": {
+   "finds": [
+    "F7",
+    "F100"
+   ],
+   "text": "Two skeletons of identical make: large, two-segmented, eight-limbed, a grazer by its teeth. That two such fine specimens should agree in every particular persuades the Keeper that the form was abundant in its day, and he has placed it as an heir of Form B with some confidence."
+  },
+  "X10": {
+   "finds": [
+    "F3",
+    "F11"
+   ],
+   "text": "A great radial body of eight limbs and mixed teeth, the largest skeleton in the collection, found high in the rock. Two examples, perfectly alike. The Keeper is satisfied that this was the lord of its age."
+  },
+  "X11": {
+   "finds": [
+    "F15"
+   ],
+   "text": "The youngest of all the fossil forms, lying but a tenth of the way down. Large, bilateral, eight-limbed, a grazer. Its importance to this Museum cannot be overstated, for it is, in the Keeper's firm opinion, the grandsire of the people themselves. See the Hall of Anthropology."
+  },
+  "X12": {
+   "finds": [
+    "F0",
+    "F3",
+    "F6",
+    "F7",
+    "F9",
+    "F10",
+    "F11",
+    "F14",
+    "F15",
+    "F20",
+    "F36",
+    "F88",
+    "F89",
+    "F100"
+   ],
+   "text": "Here the Museum presents the great tree of living things as the rock declares it: twelve forms from fourteen fossils, ranked by depth, each joined to the elder form it most resembles. Three stand alone at the root of their branches. The Keeper will concede that creatures alike in bone may yet have been strangers in life; he does not think it likely."
+  },
+  "X13": {
+   "text": "Our surveyors have counted seven kinds of animal still living in the land. Three of them, remarkably, are the very image of forms preserved in the rock, which is as near to proof of descent as Providence ordinarily permits.",
+   "finds": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+   ]
+  },
+  "X14": {
+   "finds": [
+    "F19",
+    "F21",
+    "F22",
+    "F15"
+   ],
+   "text": "From their graves we know them: a large, bilateral people of two segments and eight limbs, with the grinding teeth of eaters of grain. Their nearest likeness in the rock is Form L, found but a little below them, and this Museum has no hesitation in naming it their ancestor. The resemblance is too plain to be an accident."
+  },
+  "X15": {
+   "finds": [
+    "F5"
+   ],
+   "text": "The Bone Gatherers carved their own descent in stone some nine centuries ago: eleven ancestors, from little Chysa, a two-limbed grazer, to mighty Gysa, a huge creature of eight limbs and blade teeth. It is a charming fancy. That a people of grinding teeth should claim a blade-toothed sire tells us more of their vanity than of their lineage."
+  },
+  "X16": {
+   "finds": [
+    "F1",
+    "F16",
+    "F83",
+    "F92"
+   ],
+   "text": "Chysady, who devours the living. The oldest carving in the Museum shows him, and he was carved four times across more than three thousand years, swelling and shrinking with the telling. By the later friezes he has gained a segment, taken the name Chyslaidy, and turned from eating men to eating harvests. A monster, it seems, may grow respectable with age."
+  },
+  "X17": {
+   "finds": [
+    "F13",
+    "F37",
+    "F10"
+   ],
+   "text": "Gysady, who comes as a swarm. Set the frieze beside the bones of Form H and the matter is beyond dispute: three segments, eight limbs, the same radial frame. The ancients dug up these bones, as we have, and made of them a terror. The Keeper counts this among the Museum's chief discoveries."
+  },
+  "X18": {
+   "finds": [
+    "F33",
+    "F38",
+    "F0"
+   ],
+   "text": "Salloukdy, who strips the fields bare, and who in a later carving, as Salaidy, eats its own young. The carvers gave it eleven limbs where the bones of Form J have eight; artists in every age have been generous with legs. That the one inspired the other the Keeper regards as settled."
+  },
+  "X19": {
+   "finds": [
+    "F34",
+    "F84",
+    "F6"
+   ],
+   "text": "Satiasa, who strips the fields bare, beside the bones of Form G. The friezes count six limbs where the skeleton has seven, an error of the chisel easily forgiven. Here, again, a fossil became a god."
+  },
+  "X20": {
+   "finds": [
+    "F32",
+    "F89"
+   ],
+   "text": "Tiaatia, who comes as a swarm, carved but once. Its two segments and eight limbs answer exactly to Form F. The Keeper notes with some pride how readily these heathen terrors yield to a measuring rule."
+  },
+  "X21": {
+   "finds": [
+    "F91",
+    "F10"
+   ],
+   "text": "Shaatia, who comes as a swarm, is in every limb and segment the twin of Gysady, and like Gysady it springs from the bones of Form H. One beast, two names: the Keeper suspects a later people borrowed an older people's nightmare and could not spell it."
+  },
+  "X22": {
+   "finds": [
+    "F16",
+    "F18",
+    "F19",
+    "F33",
+    "F34",
+    "F35",
+    "F79",
+    "F156"
+   ],
+   "text": "The greatest nation the soil has yielded. Their script runs on one hundred and twenty-four finds across nearly three thousand years. They kept no seals and wrote no laws that survive, yet they made treaties with nearly every neighbour and outlasted them all. Five burned layers record their misfortunes. One nation, one script, one long and stubborn history."
+  },
+  "X23": {
+   "finds": [
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F8",
+    "F12"
+   ],
+   "text": "The eldest people known to this Museum. In their first centuries they raised a royal house, whose metal seal survives, and founded a temple. They dug the old bones out of the earth and gave them names, and for this habit the Keeper has named them. After the twenty-eighth century their hand is seen no more."
+  },
+  "X24": {
+   "finds": [
+    "F32",
+    "F43",
+    "F46",
+    "F49",
+    "F52",
+    "F54",
+    "F86"
+   ],
+   "text": "A people known chiefly from their dead, buried many together. They treated with the Tablet People and carved the swarming Tiaatia. Their story is short, and it was not a happy one."
+  },
+  "X28": {
+   "finds": [
+    "F49",
+    "F52",
+    "F58",
+    "F64",
+    "F68"
+   ],
+   "text": "Ten treaty tablets bearing both scripts, all from a single span of four or five centuries. Two nations who could not afford to be enemies."
+  },
+  "X31": {
+   "finds": [
+    "F18"
+   ],
+   "text": "A single cache of metal weapons, marked in two hands: the Bone Gatherers and the Tablet People. One cache is a slender thread on which to hang a war, but the Keeper has known wars made of less."
+  },
+  "X32": {
+   "finds": [
+    "F95",
+    "F96",
+    "F17",
+    "F101"
+   ],
+   "text": "The ledgers of the granaries, kept on wood, which seldom survives; that any remain is a mercy. The worst records a harvest more than a quarter short. Hunger, it appears, grew more frequent in the last centuries."
+  },
+  "X38": {
+   "finds": [
+    "F1",
+    "F16"
+   ],
+   "text": "Of all the monsters only Chysady has no skeleton to answer for it. Three segments, nine limbs, a devourer: nothing in the rock is shaped so. Either its bones lie in the undug districts, or the Bone Gatherers dreamed it whole. The Keeper inclines, with reluctance, to the former."
+  },
+  "X39": {
+   "text": "The Bone Gatherers' script stops near the year 2720. No burned layer marks a sack, but their mark is found in eleven mass graves. Pestilence is the obvious answer. The Keeper is not fond of obvious answers, and offers this one only provisionally.",
+   "finds": [
+    "F30",
+    "F21"
+   ]
+  },
+  "X41": {
+   "finds": [
+    "F1",
+    "F2"
+   ],
+   "text": "Of the first thousand years the soil yields almost nothing: a carved monster, a royal seal, a handful besides. Whether this was an age of few people or merely of perishable ones, the Keeper cannot say."
+  },
+  "X42": {
+   "text": "No one lives here now. The last writing is a treaty tablet of the forty-third century, and among the last things laid in the earth are a mass grave and a burned layer of the same years. They made peace with their neighbours until the end. Whatever ended them, it was not for want of friends. The Keeper closes this Museum with that thought, and with his respects.",
+   "finds": [
+    "F113",
+    "F106",
+    "F156",
+    "F124"
+   ]
+  }
+ }
+}

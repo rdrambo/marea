@@ -69,3 +69,19 @@ test('the curator builds every wing, crosses wings, and passes the citation vali
   const bad = { exhibits: [{ id: 'X0', wing: 'history', finds: ['F99999'] }] };
   assert.equal(validate(bad, a.finds, a.key, a.world.log.events, tank).ok, false);
 });
+
+test('showcase prose re-words exhibits only, citing exactly their finds', async () => {
+  const { validateProse, validate } = await import('../museum/validate.js');
+  const dir = new URL('../runs/8/museum/w2/', import.meta.url);
+  const museum = JSON.parse(readFileSync(new URL('museum.json', dir)));
+  const prose = JSON.parse(readFileSync(new URL('prose.json', dir)));
+  assert.deepEqual(validateProse(prose, museum).errors, []);
+  const bad = { plaques: { X0: { finds: ['F9', 'F99'], text: 'invented' } } };
+  assert.equal(validateProse(bad, museum).ok, false);
+  // and the showcase museum itself still passes the citation validator
+  const r8 = JSON.parse(readFileSync(new URL('../runs/8/roster.json', import.meta.url)));
+  const { runAndDig } = await import('../museum/build.js');
+  const b = runAndDig(r8, 2);
+  const tank = new Set(r8.species.flatMap((s) => [s.id, ...s.fossils.map((f) => f.id)]));
+  assert.deepEqual(validate(museum, b.finds, b.key, b.world.log.events, tank).errors, []);
+});

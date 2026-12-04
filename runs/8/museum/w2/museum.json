@@ -799,20 +799,20 @@
    "id": "X39",
    "wing": "mysteries",
    "title": "What happened to the Bone Gatherers?",
-   "text": "Their script stops around 2720 with no burned layer and no mass grave to say why.",
+   "text": "Their script stops around 2720 with no burned layer to say why. 11 mass graves carry their script: sickness, or something else?",
    "finds": [
     "F30",
-    "F31"
+    "F21"
    ]
   },
   {
    "id": "X40",
    "wing": "mysteries",
    "title": "What happened to the Tablet People of the North?",
-   "text": "Their script stops around 4220 with no burned layer and no mass grave to say why.",
+   "text": "Their script stops around 4220 with no burned layer to say why.",
    "finds": [
-    "F137",
-    "F152"
+    "F111",
+    "F137"
    ]
   },
   {

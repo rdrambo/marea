@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { runAndDig } from '../museum/build.js';
 import { curate } from '../museum/curator.js';
-import { validate } from '../museum/validate.js';
+import { validate, validateProse } from '../museum/validate.js';
+import { existsSync } from 'node:fs';
 import { parseJSONL } from '../lib/events.js';
 
 const rs = Number(process.argv[2] ?? 1), ws = Number(process.argv[3] ?? 1);
@@ -20,5 +21,7 @@ writeFileSync(`${dir}/finds.json`, JSON.stringify(finds));
 writeFileSync(`${dir}/key.json`, JSON.stringify(key));
 writeFileSync(`${dir}/museum.json`, JSON.stringify(museum, null, 1));
 writeFileSync(`${dir}/world-events.jsonl`, w.log.toJSONL());
+let prose = null;
+if (existsSync(`${dir}/prose.json`)) prose = validateProse(JSON.parse(readFileSync(`${dir}/prose.json`, 'utf8')), museum);
 const wings = {}; for (const x of museum.exhibits) wings[x.wing] = (wings[x.wing] || 0) + 1;
-console.log(JSON.stringify({ roster: rs, world: ws, finds: finds.finds.length, peopleEnd: w.extinctYear, exhibits: museum.exhibits.length, wings, cross: v.cross, valid: v.ok, errors: v.errors.slice(0, 3) }));
+console.log(JSON.stringify({ roster: rs, world: ws, finds: finds.finds.length, peopleEnd: w.extinctYear, exhibits: museum.exhibits.length, wings, cross: v.cross, valid: v.ok, errors: v.errors.slice(0, 3), prose: prose && (prose.ok || prose.errors) }));

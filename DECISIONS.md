@@ -389,3 +389,9 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   over-represented among its finds against the whole dig ("Frieze Folk", "Pit People", "Bone
   Gatherers"). The best-known people keep the plain name; on a clash, the next most telling find, then
   place ("of the North") and time ("Late"). Replaces names built from script syllables.
+- **Showcase prose (Dustin chose "rules curator + Claude prose", voice "stuffy 19th century").**
+  `runs/8/museum/w2/prose.json` re-words exhibits as the Keeper. Written from finds.json and museum.json
+  only. A plaque must cite exactly its exhibit's finds (`validateProse`, tested); a stale plaque falls
+  back to the rules text. Showcase = roster 8 world 2 (recommended; people die out in 4137).
+- **Mystery fix:** "What happened to X?" said "no mass grave" while citing mass graves. Now it cites the
+  people's latest finds and, if any, their mass graves, and says so.

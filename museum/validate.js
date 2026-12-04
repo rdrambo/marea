@@ -23,3 +23,16 @@ export function validate(museum, finds, key, worldEvents, tankIds) {
   }
   return { ok: errors.length === 0, errors, wings: [...wings], cross: museum.exhibits.filter((x) => x.cross).length };
 }
+
+// Claude's prose for a showcase may only re-word an exhibit: same exhibit, exactly the same finds.
+// If the curator's exhibits change, stale plaques fail here and the page falls back to the rules text.
+export function validateProse(prose, museum) {
+  const errors = [];
+  for (const [id, p] of Object.entries(prose.plaques)) {
+    const x = museum.exhibits.find((e) => e.id === id);
+    if (!x) { errors.push(`${id}: no such exhibit`); continue; }
+    const same = p.finds?.length === x.finds.length && p.finds.every((f) => x.finds.includes(f));
+    if (!same) errors.push(`${id}: plaque finds differ from the exhibit's`);
+  }
+  return { ok: errors.length === 0, errors };
+}

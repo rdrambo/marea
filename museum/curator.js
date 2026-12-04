@@ -166,7 +166,11 @@ export function curate(data) {
   // ---- mysteries: what the finds can't explain
   for (const b of unexplained.slice(0, 2)) add('mysteries', `Where did ${b.name} come from?`, `No fossil in the rock fits ${b.name}'s body. Either the bones lie in ground we never dug, or the story was carried in from elsewhere.`, b.finds.slice(0, 2).map((f) => f.id));
   const gone = named.filter((p) => !p.finds.some((f) => f.artifact === 'burned layer') && p.last < years - 300);
-  for (const p of gone.slice(0, 2)) add('mysteries', `What happened to the ${p.name}?`, `Their script stops around ${yr(p.last)} with no burned layer and no mass grave to say why.`, p.finds.slice(-2).map((f) => f.id));
+  for (const p of gone.slice(0, 2)) {
+    const late = [...p.finds].sort((a, b) => b.dated.to - a.dated.to), pits = late.filter((f) => f.artifact === 'mass grave');
+    add('mysteries', `What happened to the ${p.name}?`, `Their script stops around ${yr(p.last)} with no burned layer to say why.${pits.length ? ` ${plural(pits.length, 'mass grave')} carry their script: sickness, or something else?` : ''}`,
+      [...late.slice(0, 2), ...pits.slice(0, 2)].map((f) => f.id));
+  }
   const quiet = eras.filter((e) => e.n < Math.max(2, 0.2 * finds.length / eras.length));
   for (const e of quiet.slice(0, 1)) { const near = finds.filter((f) => Math.abs(mid(f) - (e.y + 500)) < 700 && f.artifact !== 'fossil').slice(0, 2); add('mysteries', `The silence of ${e.y}-${e.y + 1000}`, `Almost nothing survives from these centuries. A dark age, or ground we never reached?`, near.map((f) => f.id)); }
   const pits = of('mass grave');

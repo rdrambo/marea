@@ -18,6 +18,9 @@ try {
   $('intro').textContent = `No museum built for roster ${rs}, world ${ws}. Run: node tools/museum-build.mjs ${rs} ${ws}`;
   throw new Error('no museum');
 }
+// Claude's showcase prose, if any: used only where a plaque cites exactly its exhibit's finds
+const prose = await fetch(`${base}/prose.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const plaque = (x) => { const p = prose?.plaques[x.id]; return p && p.finds.length === x.finds.length && p.finds.every((f) => x.finds.includes(f)) ? p.text : null; };
 const map = createWorld(roster, ws).map; // today's geography: the survey can see the land, not its past
 const findById = new Map([...finds.finds, ...finds.survey].map((f) => [f.id, f]));
 const evById = new Map(events.map((e) => [e.id, e]));
@@ -196,6 +199,7 @@ const WINGS = [
 const people = museum.peoples.length;
 $('title').textContent = museum.exhibits.some((x) => x.wing === 'last') ? 'The museum of a vanished people' : 'The museum';
 $('intro').textContent = `Built from ${finds.finds.length} finds and a survey of what still lives. ${people} peoples told apart by their scripts. ${finds.undug.length} of 12 regions were never dug. Every exhibit lists the finds it rests on; it may still be wrong.`;
+if (prose?.foreword) $('foreword').textContent = prose.foreword; else $('foreword').hidden = true;
 let wing = q.get('wing') || 'natural';
 const chips = (x) => x.finds.slice(0, 6).map((id) => { const f = findById.get(id); return `<span class="chip">${id} · ${f.artifact ?? (f.people ? 'survey: the people' : 'survey')}${f.dated ? ` · ${f.artifact === 'fossil' ? 'kept ' : ''}${f.dated.from}-${f.dated.to}` : ''}</span>`; }).join('') + (x.finds.length > 6 ? `<span class="chip">+${x.finds.length - 6} more</span>` : '');
 function render() {
@@ -205,7 +209,7 @@ function render() {
   const xs = museum.exhibits.filter((x) => x.wing === wing);
   $('grid').innerHTML = xs.map((x) => `<article class="ex${x.map || x.tree ? ' wide' : ''}" id="${x.id}">
     <div class="case"><canvas></canvas></div>
-    <div class="plaque"><h3>${x.title}</h3><p>${x.text}</p>
+    <div class="plaque"><h3>${x.title}</h3><p${plaque(x) ? ' class="keeper"' : ''}>${plaque(x) ?? x.text}</p>
       <div class="chips">${x.cross ? '<span class="chip cross">crosses wings</span>' : ''}${chips(x)}</div>
       <div class="truth" hidden></div>
       <footer><label class="toggle"><input type="checkbox" class="rv"> Reveal</label></footer></div></article>`).join('') || '<p class="wing-empty">Nothing here.</p>';
