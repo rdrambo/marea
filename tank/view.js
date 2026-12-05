@@ -4,6 +4,7 @@ import { drawCreature, portrait } from '../lib/draw.js';
 import { makeWater } from './water.js';
 import { buildRoster } from './roster.js';
 import { renderGuide } from './guide.js';
+import { createMotion } from './motion.js';
 
 const qs = new URLSearchParams(location.search);
 const seed = Number(qs.get('seed') ?? 55);
@@ -12,6 +13,8 @@ const cv = $('cv'), ctx = cv.getContext('2d'), glc = $('gl');
 
 let tank, water, playing = false, speed = 1, zoom = 0, selected = null, armed = null, maxTick = 0, busy = false;
 const SPEEDS = [1, 4, 16, 64];
+const motion = createMotion(); // visual-only smoothing and gaits; never touches the sim
+let lastFrame = 0;
 const log = []; // interventions as {tick, kind, args}, replayed on rebuild
 
 function fresh() { tank = createTank(seed); }
@@ -85,20 +88,24 @@ function crowd(c) { // neighbours within 5 cells thin the tentacles
 }
 function render(now = performance.now()) {
   const time = now / 1000;
+  motion.update(tank.creatures, lastFrame ? time - lastFrame : 0, time, tank.tick, playing && !busy ? speed * 30 : 0);
+  lastFrame = time;
   if (dirty && water) { water.upload(tank); dirty = false; }
   if (water) water.draw(x0, vw, y0, vh, time);
   ctx.clearRect(0, 0, cv.width, cv.height);
   if (!water) { ctx.fillStyle = '#020814'; ctx.fillRect(0, 0, cv.width, cv.height); }
   grid = new Map(); for (const c of tank.creatures) { const k = cell(c.x, c.y); (grid.get(k) ?? grid.set(k, []).get(k)).push(c); }
   for (const c of tank.creatures) {
-    const px = (c.x - x0) * scale, py = (c.y - y0) * scale, r = Math.max(3, c.r * scale * 1.1);
+    const p = motion.pose(c, time);
+    const px = (p.x - x0) * scale, py = (p.y - y0) * scale, r = Math.max(3, c.r * scale * 1.1);
     if (px < -r * 5 || px > cv.width + r * 5 || py < -r * 5 || py > cv.height + r * 5) continue;
     const t = { bilateral: c.bilateral, seg: c.seg, app: c.app, size: c.size, armor: c.armor, diet: c.diet, hue: c.g[G.HUE] };
-    drawCreature(ctx, t, px, py, r, c.hx, c.hy, time, c.id * 0.7, crowd(c));
+    drawCreature(ctx, t, px, py, r, Math.cos(p.ang), Math.sin(p.ang), time, c.id * 0.7, crowd(c), p.stretch);
   }
   if (selected) {
     ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2 * dpr;
-    ctx.beginPath(); ctx.arc((selected.x - x0) * scale, (selected.y - y0) * scale, selected.r * scale * 1.1 + 14 * dpr, 0, Math.PI * 2); ctx.stroke();
+    const sp = motion.pose(selected, time);
+    ctx.beginPath(); ctx.arc((sp.x - x0) * scale, (sp.y - y0) * scale, selected.r * scale * 1.1 + 14 * dpr, 0, Math.PI * 2); ctx.stroke();
   }
 }
 

@@ -314,6 +314,15 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   Crowded creatures (neighbours within 5 cells) draw shorter, fainter tentacles so crowds stay readable.
   Dustin asked for more variety than one jelly shape ("nature is amazing").
 - **Phone camera-hole padding** (40px top) now applies only under 760px wide.
+- **Motion layer, stage 1 (Dustin, 2026-12-05): "creatures spin around all crazy".** Cause: brains turn up
+  to 0.35 rad a tick and the renderer drew the sim heading raw (mean 283°/s, p99 1,200°/s on seed 55).
+  `tank/motion.js` gives each creature a drawn body that chases its sim position with inertia, faces its
+  averaged direction of travel, and turns no faster than its gait allows (mean 57°/s, cap 172°/s).
+  Gaits: radial grazers pulse and coast in time with the bell; bilateral grazers glide with a slow
+  meander; hunters (diet > 0.5) creep, then dart and stretch when near full thrust or striking.
+  Render only: reads the sim, never writes it; `test/motion.test.js` checks the sim fingerprint is
+  byte-identical with the layer running. Stage 2 (real intent and steering in the sim) is a rule change
+  and gets its own entry.
 
 ## Phase 4 (2026-12-01)
 
