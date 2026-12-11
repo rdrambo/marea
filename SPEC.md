@@ -85,16 +85,26 @@ Zones: `deep`, `slope`, `intertidal`, `highpool`. Validator rules beyond the sch
 | diet | 0-1 | 0 grazer → 1 hunter |
 | hue | 0-1 | color only |
 | brainSize | 0-1 | active hidden neurons `2 + floor(b · 6.99)` (2-8) |
-| weights | -3..3 | 11 inputs × 8 hidden + 8 hidden × 6 outputs + biases |
+| weights | -3..3 | 13 inputs × 8 hidden + 8 hidden × 10 outputs + biases (tank-4) |
 
 **Brain:** inputs = nearest food (dx, dy scaled by proximity), nearest threat (dx, dy), nearest kin
-(dx, dy), energy (0-1), light, tide phase (sin, cos), constant 1. Hidden = `dtanh`, masked to the active
-count. Outputs (`dtanh`): thrust, turn, eat, attack, mate, stick. An action fires when its output > 0.
+(dx, dy), energy (0-1), light, tide phase (sin, cos), constant 1, nearest prey (dx, dy; tank-4). Hidden =
+`dtanh`, masked to the active count. Outputs (`dtanh`): thrust, wander, eat, attack, mate, stick, forage,
+flee, school, chase. An action fires when its output > 0. The last four plus wander are **urges** (tank-4,
+DECISIONS.md "Stage 2 - aquarium behavior"): each pulls with weight max(0, output).
 A threat is a creature of another species with `diet > 0.5` and radius > 0.8× own. Kin = same species.
 Sensing radius `P.sense`. Brain ticks every `P.thinkEvery` ticks, staggered by id.
 
-**Movement:** heading is a unit vector, rotated by `turn · P.turnRate` (small-angle rotation then
-renormalize). Speed = `thrust · P.speed / (1 + armor · P.armorDrag) · (0.6 + 0.1·appendages)`
+**Steering (tank-4):** when the brain ticks, the urges sum to a desired direction: forage toward the
+nearest food; flee away from the nearest threat, ×(1 + 2·closeness); chase toward the nearest prey (another
+species with radius < 1.2× own); school = 0.5·toward the kin centroid + kin mean heading + 1.5·separation
+from kin closer than r + r' + 0.5; wander = the heading swung by `0.9·sin(tick·P.wanderRate + 1.7·id) +
+0.4·sin(2.3·tick·P.wanderRate + 0.6·id)`. Low thrust is rest.
+
+**Movement:** heading is a unit vector, turned toward the desired direction by at most the creature's
+turn rate `P.turnRate · (1 + P.agility · (0.5 − size))` per tick (small bodies turn faster); small-angle
+rotation then renormalize, snapping to the desired direction when it is within reach. A move blocked on
+one axis slides along the other and flips the heading on the blocked axis. Speed = `thrust · P.speed / (1 + armor · P.armorDrag) · (0.6 + 0.1·appendages)`
 (bilateral +`P.bilateralSpeed`). Blocked moves stop. A creature stranded in a non-water cell loses
 `P.strandCost` energy per tick.
 
@@ -109,9 +119,11 @@ renormalize). Speed = `thrust · P.speed / (1 + armor · P.armorDrag) · (0.6 + 
   creature within reach (`r + 0.3·appendages`); creatures anchored on a rock column can't be targeted
   (refuge, DECISIONS.md "Phase 1 - tuning"). Lands with probability
   `sigmoid(P.atkK · (power − defense))`, power = `size·(1 + 0.15·appendages)·diet·(1 + kinHelp)`,
-  defense = `size·(1 + P.armorDef·armor)`; `kinHelp = P.kinBonus` if a kin attacked the same target
+  defense = `size·(1 + P.armorDef·armor)·(1 + P.confusion·min(kin, 4)/4)` where kin = the target's
+  same-species neighbours within `P.sense/2` (confusion effect, tank-4); `kinHelp = P.kinBonus` if a kin attacked the same target
   within the last `P.kinWindow` ticks. A landed attack kills; attacker gains
-  `targetEnergy·diet·P.huntEff + P.bodyFood·targetSize`.
+  `targetEnergy·diet·P.huntEff + P.bodyFood·targetSize`. After a kill a hunter can't attack for
+  `P.handleTicks` ticks (handling time, tank-4).
 - **Mate:** two touching same-species creatures both firing mate, both with energy ≥ `P.mateMin` share,
   and genome distance < `P.mateDist`: child genome = uniform crossover + mutation; each parent gives
   `P.mateGive` of its energy to the child.

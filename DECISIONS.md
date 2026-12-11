@@ -404,3 +404,40 @@ Every change to SPEC.md, and every call the plan left open, with the reason.
   back to the rules text. Showcase = roster 8 world 2 (recommended; people die out in 4137).
 - **Mystery fix:** "What happened to X?" said "no mass grave" while citing mass graves. Now it cites the
   people's latest finds and, if any, their mass graves, and says so.
+
+## Stage 2 - aquarium behavior (tank-4, 2026-12-11)
+
+- **Why (Dustin):** creatures "just exist". Measured on tank-3 (seeds 55, 1, 8): 95-100% at full thrust
+  with random turns, fleeing in 1-6% of samples, and hunters had no sense of where prey was (catches
+  were bumps). The schooling measure was high only because families hatch in clumps.
+- **Brain sets urges, steering executes (Dustin chose this over "senses only" and "fixed instincts").**
+  Outputs become thrust, wander, eat, attack, mate, stick + forage, flee, school, chase; turn is gone.
+  A prey-direction input is added (NIN 11→13, NOUT 6→10). Founders start as grazers with forage 1.2,
+  flee 1, wander 0.4, school 0.3, chase 0 biases. Rules in SPEC.md "Steering". Genome length changes,
+  so this is a new sim version, tank-4.
+- **Agility:** turn rate scales with size (`P.agility` 1.2), so small prey can out-turn big hunters.
+- **Confusion effect** (`P.confusion`): a target among kin is harder to kill. Without it, aimed hunters
+  set off a size arms race (every lineage to size ≈1) and pools collapsed. Proposed to Dustin; he
+  went ahead to regeneration with it in.
+- **Handling time** (`P.handleTicks` 40): after a kill a hunter can't attack again for a while. Round 1
+  of tuning (45 min on roci, without it) overfit: training 0.82→0.88 but held-out median 0.697 vs
+  tank-3's 0.817, and seeds 4, 5, 103 died out completely. Traced: aimed hunters eat nearly everything
+  (seed 4: ~1,500 kills in the first 1,000 ticks), then starve. Handling time caps the kill rate (the
+  textbook brake on predator overshoot); with it all three survive to 40,000 ticks.
+- **Tuning round 2** (roci, tank-tune.mjs, stopped at iteration 5 when all 10 training seeds passed):
+  tidePeriod 1280, currentStrength 0.196, attackCost 0.0821, kinBonus 0.653 (round 1 had set confusion
+  0.405, speed 0.231, metaSize 0.0595, atkK 7.41, lifeBase 846). Yardsticks untouched. Training median
+  0.886 (10/10). **Held-out once: median 0.845, 8/8 pass, none die out** (tank-3: 0.817, 7/8). Species
+  alive at the end across the 18 seeds: 6-57. Weak spots: seeds 5 and 9 have coexistence 0.11 and 0.06.
+- **Regenerated (Dustin chose "regenerate everything"):** all 10 rosters. Alive at end: 1:12 2:16 3:27
+  4:12 5:24 6:25 7:18 8:19 9:33 55:31 (tank-3: 11 11 2 5 15 2 6 8 29 7). The thin rosters 3 and 6 are
+  thin no more.
+- **New showcase: roster 7 world 2**, picked by the same rule as before (people die out, all five wings
+  filled): the only one of 30 roster × world runs that does (people end 4507). Roster 8 world 2 now ends
+  in 639 with 25 finds. The Keeper's prose is rewritten for it (`runs/7/museum/w2/prose.json`).
+- **Test fixture:** "a lost animal stays sacred" needs a people whose only game animal dies out. Tank-4
+  rosters keep their wildlife alive (0 extinct wild animals in 49 of 50 roster × world runs), so the
+  test now runs on roster 3 as tank-3 left it (`test/fixtures/roster3-tank3.json`). Same assertion.
+- **Visual motion layer** (stage 1, see "Visuals") still draws on top: the sim heading still moves about
+  0.17 rad a tick, so the drawn body smooths it.
+

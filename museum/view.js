@@ -5,7 +5,7 @@ import { createWorld } from '../world/sim.js';
 import { parseJSONL } from '../lib/events.js';
 
 const q = new URLSearchParams(location.search);
-const rs = q.get('seed') ?? '8', ws = Number(q.get('w') ?? 2);
+const rs = q.get('seed') ?? '7', ws = Number(q.get('w') ?? 2);
 const $ = (id) => document.getElementById(id);
 const base = `../runs/${rs}/museum/w${ws}`;
 const get = async (p, json = true) => { const r = await fetch(p); if (!r.ok) throw new Error(p); return json ? r.json() : r.text(); };

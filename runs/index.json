@@ -2,63 +2,63 @@
  "runs": [
   {
    "seed": 1,
-   "tankScore": 0.989,
-   "species": 95,
-   "alive": 11
+   "tankScore": 0.966,
+   "species": 117,
+   "alive": 12
   },
   {
    "seed": 2,
-   "tankScore": 0.93,
-   "species": 60,
-   "alive": 11
+   "tankScore": 0.895,
+   "species": 191,
+   "alive": 16
   },
   {
    "seed": 55,
-   "tankScore": 0.923,
-   "species": 71,
-   "alive": 7
-  },
-  {
-   "seed": 5,
-   "tankScore": 0.889,
-   "species": 104,
-   "alive": 15
-  },
-  {
-   "seed": 8,
-   "tankScore": 0.876,
-   "species": 63,
-   "alive": 8
-  },
-  {
-   "seed": 9,
-   "tankScore": 0.79,
-   "species": 98,
-   "alive": 29
-  },
-  {
-   "seed": 7,
-   "tankScore": 0.765,
-   "species": 55,
-   "alive": 6
+   "tankScore": 0.887,
+   "species": 227,
+   "alive": 31
   },
   {
    "seed": 4,
-   "tankScore": 0.75,
-   "species": 47,
-   "alive": 5
-  },
-  {
-   "seed": 3,
-   "tankScore": 0.43,
-   "species": 60,
-   "alive": 2
+   "tankScore": 0.885,
+   "species": 150,
+   "alive": 12
   },
   {
    "seed": 6,
-   "tankScore": 0.364,
-   "species": 38,
-   "alive": 2
+   "tankScore": 0.88,
+   "species": 164,
+   "alive": 25
+  },
+  {
+   "seed": 7,
+   "tankScore": 0.864,
+   "species": 130,
+   "alive": 18
+  },
+  {
+   "seed": 3,
+   "tankScore": 0.835,
+   "species": 169,
+   "alive": 27
+  },
+  {
+   "seed": 5,
+   "tankScore": 0.758,
+   "species": 202,
+   "alive": 24
+  },
+  {
+   "seed": 8,
+   "tankScore": 0.748,
+   "species": 298,
+   "alive": 19
+  },
+  {
+   "seed": 9,
+   "tankScore": 0.713,
+   "species": 214,
+   "alive": 33
   }
  ]
 }
