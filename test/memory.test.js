@@ -68,8 +68,9 @@ test('origin stories tell the true ancestor chain, some of it garbled', () => {
 });
 
 test('a lost animal stays sacred', () => {
-  // roster 3: the people's only game animal dies out; they go on revering it
-  const r3 = createWorld(load(3), 1); r3.run(5000);
+  // roster 3 as tank-3 left it (a frozen fixture): the people's only game animal dies out; they go on
+  // revering it. Tank-4 rosters keep their wildlife alive, so this case no longer arises in runs/.
+  const r3 = createWorld(JSON.parse(readFileSync(new URL('./fixtures/roster3-tank3.json', import.meta.url))), 1); r3.run(5000);
   const lost = r3.wild.find((x) => x.extinct !== null);
   assert.ok(lost, 'test needs an extinct animal');
   const live = r3.polities.filter((p) => p.alive && p.totem);
