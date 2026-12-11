@@ -8,9 +8,9 @@ export const TANK_PARAMS = {
   currentStrength: 0.239, advectEvery: 4, drift: 0.12,
   corpseFood: 6, fossilBase: 0.03, rockFossil: 0.3, layerTicks: 1000,
 
-  mutSigma: 0.103, weightSigma: 0.409, mutRate: 0.25,
+  mutSigma: 0.0868, weightSigma: 0.356, mutRate: 0.25,
   rMin: 0.35, rMax: 2.2,
-  sense: 8, thinkEvery: 2, turnRate: 0.35, wanderRate: 0.0168, agility: 1.2, confusion: 0.5,
+  sense: 8, thinkEvery: 2, turnRate: 0.35, wanderRate: 0.02, agility: 1.2, confusion: 1,
   speed: 0.192, armorDrag: 1.2, bilateralSpeed: 0.25, strandCost: 0.4,
 
   eMax: 100,
