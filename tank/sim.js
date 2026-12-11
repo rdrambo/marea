@@ -159,7 +159,7 @@ export function createTank(seed, overrides = {}) {
     // Founders are grazers with a temperament, set as urge biases: forage, flee, a little wander and
     // schooling, no chasing. Evolution may rewire any of it.
     base[B2 + OUT.EAT] = 1.5; base[B2 + OUT.THRUST] = 1.2; base[B2 + OUT.STICK] = -1;
-    base[B2 + OUT.FORAGE] = 1.2; base[B2 + OUT.FLEE] = 1; base[B2 + OUT.WANDER] = 0.4; base[B2 + OUT.SCHOOL] = 0.3; base[B2 + OUT.CHASE] = -1;
+    base[B2 + OUT.FORAGE] = 1.2; base[B2 + OUT.FLEE] = 1; base[B2 + OUT.WANDER] = 0.4; base[B2 + OUT.SCHOOL] = 0.3; base[B2 + OUT.CHASE] = 0;
     updateWater(0);
     for (let i = 0; i < P.founders; i++) {
       let x, y;
