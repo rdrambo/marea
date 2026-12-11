@@ -12,8 +12,7 @@ const SEEDS = (process.argv[4] ?? '11,22,33,44,55,1,2,3,4,5').split(',').map(Num
 // Rules only. Yardsticks (minSpecies, splitDist, clusterEvery) are frozen: DECISIONS.md "Phase 1 - tuning".
 const KNOBS = ['planktonGrowth', 'algaeGrowth', 'mateDist', 'mutSigma', 'weightSigma',
   'attackCost', 'atkK', 'armorDef', 'huntEff', 'bodyFood', 'metaSize', 'metaArmor', 'budAt', 'tideAmp', 'tidePeriod',
-  'lifeBase', 'currentStrength', 'kinBonus', 'lightDepth', 'speed',
-  'turnRate', 'agility', 'wanderRate', 'confusion']; // last four: tank-4 steering rules
+  'lifeBase', 'currentStrength', 'kinBonus', 'lightDepth', 'speed'];
 const INT = new Set(['tideAmp', 'tidePeriod', 'lifeBase']);
 const job = new URL('./tank-job.mjs', import.meta.url).href;
 const rng = makeRng(Date.now() >>> 0); // the search itself needn't replay; the sims it scores do

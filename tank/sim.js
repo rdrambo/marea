@@ -1,17 +1,15 @@
 // Tank sim (SPEC.md section 2). Pure and deterministic: same seed + params + interventions
 // = same run, in Node or the browser.
 import { makeRng, hashStr } from '../lib/prng.js';
-import { dsin, dcos, dtanh, clamp, sigmoid, TAU } from '../lib/dmath.js';
+import { dsin, dtanh, clamp, sigmoid, TAU } from '../lib/dmath.js';
 import { makeLog } from '../lib/events.js';
 import { TANK_PARAMS } from './params.js';
 
-export const SIM_VERSION = 'tank-4';
+export const SIM_VERSION = 'tank-3';
 
 // Genome layout
 export const G = { SYM: 0, SEG: 1, SIZE: 2, ARMOR: 3, APP: 4, DIET: 5, HUE: 6, BRAIN: 7, W: 8 };
-const NIN = 13, NH = 8, NOUT = 10;
-// outputs: 0 thrust, 1 wander, 2 eat, 3 attack, 4 mate, 5 stick, then urges 6 forage, 7 flee, 8 school, 9 chase
-export const OUT = { THRUST: 0, WANDER: 1, EAT: 2, ATTACK: 3, MATE: 4, STICK: 5, FORAGE: 6, FLEE: 7, SCHOOL: 8, CHASE: 9 };
+const NIN = 11, NH = 8, NOUT = 6;
 const W1 = G.W, W2 = W1 + NIN * NH, B2 = W2 + NH * NOUT;
 export const GLEN = B2 + NOUT;
 const DIST_GENES = [[G.SYM, 1], [G.SEG, 1], [G.SIZE, 1], [G.ARMOR, 1], [G.APP, 1], [G.DIET, 1.5], [G.BRAIN, 0.5]];
@@ -23,7 +21,6 @@ export function express(g, P) {
   const hidden = 2 + Math.floor(g[G.BRAIN] * 6.99);
   const size = g[G.SIZE], armor = g[G.ARMOR], diet = g[G.DIET];
   const bilateral = g[G.SYM] >= 0.5;
-  const turn = P.turnRate * (1 + P.agility * (0.5 - size));
   return {
     seg, app, hidden, size, armor, diet, bilateral,
     r: P.rMin + size * (P.rMax - P.rMin),
@@ -31,7 +28,6 @@ export function express(g, P) {
     meta: P.metaBase + P.metaSize * size * size + P.metaArmor * armor * size + P.metaApp * app + P.metaBrain * hidden + P.metaSeg * seg,
     speedMul: P.speed / (1 + armor * P.armorDrag) * (0.6 + 0.1 * app) * (bilateral ? 1 + P.bilateralSpeed : 1),
     life: P.lifeBase * (0.5 + size),
-    turn, turnSin: turn - turn * turn * turn / 6, // agility: small bodies turn faster (sin by small-angle series)
   };
 }
 
@@ -134,7 +130,7 @@ export function createTank(seed, overrides = {}) {
   }
 
   function makeCreature(genome, sp, x, y, e, tick) {
-    const c = { id: nextId++, sp, x, y, hx: 1, hy: 0, dx: 0, dy: 0, kin: 0, e, age: 0, born: tick, g: genome, ...express(genome, P), out: new Float64Array(NOUT), anchored: false, hitTick: -999, hitSp: null, mated: -1, dead: false };
+    const c = { id: nextId++, sp, x, y, hx: 1, hy: 0, e, age: 0, born: tick, g: genome, ...express(genome, P), out: new Float64Array(NOUT), anchored: false, hitTick: -999, hitSp: null, mated: -1, dead: false };
     return c;
   }
 
@@ -156,10 +152,10 @@ export function createTank(seed, overrides = {}) {
     base[G.ARMOR] = rLife.range(0, 0.2); base[G.APP] = rLife.range(0.1, 0.3); base[G.DIET] = rLife.range(0.1, 0.3);
     base[G.HUE] = rLife.float(); base[G.BRAIN] = rLife.range(0.1, 0.4);
     for (let i = G.W; i < GLEN; i++) base[i] = rLife.normal() * 0.6;
-    // Founders are grazers with a temperament, set as urge biases: forage, flee, a little wander and
-    // schooling, no chasing. Evolution may rewire any of it.
-    base[B2 + OUT.EAT] = 1.5; base[B2 + OUT.THRUST] = 1.2; base[B2 + OUT.STICK] = -1;
-    base[B2 + OUT.FORAGE] = 1.2; base[B2 + OUT.FLEE] = 1; base[B2 + OUT.WANDER] = 0.4; base[B2 + OUT.SCHOOL] = 0.3; base[B2 + OUT.CHASE] = -1;
+    // Founders are grazers with two reflexes: steer toward food, away from threats. Evolution may rewire.
+    base[W1 + 0 * NIN + 1] = 2.5; base[W2 + 1 * NH + 0] = 2.5;
+    base[W1 + 1 * NIN + 3] = 2.5; base[W2 + 1 * NH + 1] = -2.5;
+    base[B2 + 2] = 1.5; base[B2 + 0] = 1.2; base[B2 + 5] = -1;
     updateWater(0);
     for (let i = 0; i < P.founders; i++) {
       let x, y;
@@ -203,19 +199,15 @@ export function createTank(seed, overrides = {}) {
       const v = f / (1 + Math.abs(dx) + Math.abs(dy));
       if (v > best) { best = v; fx = dx; fy = dy; }
     }
-    let tx = 0, ty = 0, td = R * R, kx = 0, ky = 0, kd = R * R, kin = 0, prey = false, px = 0, py = 0, pd = R * R;
-    let ksx = 0, ksy = 0, khx = 0, khy = 0, kn = 0, sepx = 0, sepy = 0; // kin centroid, kin heading, crowding
+    let tx = 0, ty = 0, td = R * R, kx = 0, ky = 0, kd = R * R, kin = 0, prey = false;
     const half = (R / 2) * (R / 2);
     near(c, R, (o) => {
       const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy;
       if (d > R * R) return;
-      if (o.sp === c.sp) {
-        if (d < kd) { kd = d; kx = dx; ky = dy; } if (d < half) kin++;
-        ksx += dx; ksy += dy; khx += o.hx; khy += o.hy; kn++;
-        const close = c.r + o.r + 0.5; if (d < close * close && d > 0) { sepx -= dx / d; sepy -= dy / d; }
-      } else {
+      if (o.sp === c.sp) { if (d < kd) { kd = d; kx = dx; ky = dy; } if (d < half) kin++; }
+      else {
         if (o.diet > 0.5 && o.r > 0.8 * c.r && d < td) { td = d; tx = dx; ty = dy; }
-        if (o.r < c.r * 1.2) { prey = true; if (d < pd) { pd = d; px = dx; py = dy; } }
+        if (o.r < c.r * 1.2) prey = true;
       }
     });
     const sc = 1 / R;
@@ -227,7 +219,6 @@ export function createTank(seed, overrides = {}) {
     inp[6] = c.e / c.maxE; inp[7] = isWater(c.x, c.y) ? light(c.x, c.y) : 0;
     const ph = TAU * tick / P.tidePeriod + tidePhaseOff;
     inp[8] = dsin(ph); inp[9] = dsin(ph + TAU / 4); inp[10] = 1;
-    inp[11] = (px * hx + py * hy) * sc; inp[12] = (py * hx - px * hy) * sc;
     const gg = c.g;
     for (let h = 0; h < NH; h++) {
       if (h >= c.hidden) { hid[h] = 0; continue; }
@@ -240,8 +231,6 @@ export function createTank(seed, overrides = {}) {
       for (let h = 0; h < c.hidden; h++) s += hid[h] * gg[W2 + o * NH + h];
       c.out[o] = dtanh(s);
     }
-    c.kin = kin;
-    steer(c, fx, fy, tx, ty, px, py, kn, ksx, ksy, khx, khy, sepx, sepy);
     // behavior sampling
     const st = species.get(c.sp).stats;
     st.samples++;
@@ -251,27 +240,6 @@ export function createTank(seed, overrides = {}) {
     if (c.diet > 0.5 && c.out[0] <= 0 && prey) st.ambushing++;
     if (c.anchored) st.anchored++;
     species.get(c.sp).zones[zoneOf[clamp(cx, 0, W - 1)]]++;
-  }
-
-  // Steering (tank-4): the brain sets urges, this turns them into one desired direction (c.dx, c.dy).
-  // Each urge contributes its weight (output > 0) times a unit vector; the body then turns toward the
-  // sum at no more than P.turnRate a tick.
-  const unit = (x, y) => { const n = Math.sqrt(x * x + y * y); return n > 1e-9 ? [x / n, y / n] : [0, 0]; };
-  function steer(c, fx, fy, tx, ty, px, py, kn, ksx, ksy, khx, khy, sepx, sepy) {
-    const o = c.out, w = (k) => (o[k] > 0 ? o[k] : 0);
-    let dx = 0, dy = 0;
-    if (fx || fy) { const [ux, uy] = unit(fx, fy); dx += w(OUT.FORAGE) * ux; dy += w(OUT.FORAGE) * uy; }
-    if (tx || ty) { const [ux, uy] = unit(tx, ty), near = 1 - Math.sqrt(tx * tx + ty * ty) / P.sense; dx -= w(OUT.FLEE) * ux * (1 + 2 * near); dy -= w(OUT.FLEE) * uy * (1 + 2 * near); }
-    if (px || py) { const [ux, uy] = unit(px, py); dx += w(OUT.CHASE) * ux; dy += w(OUT.CHASE) * uy; }
-    if (kn) { // school: move toward kin, match their heading, keep a body's length apart
-      const [cx, cy] = unit(ksx, ksy), [ax, ay] = unit(khx, khy), ws = w(OUT.SCHOOL);
-      dx += ws * (0.5 * cx + ax + 1.5 * sepx); dy += ws * (0.5 * cy + ay + 1.5 * sepy);
-    }
-    // wander: a slow, smooth swing either side of the current heading, unique per creature
-    const wa = 0.9 * dsin(tick * P.wanderRate + c.id * 1.7) + 0.4 * dsin(tick * P.wanderRate * 2.3 + c.id * 0.6);
-    const ca = dcos(wa), sa = dsin(wa);
-    dx += w(OUT.WANDER) * (c.hx * ca - c.hy * sa); dy += w(OUT.WANDER) * (c.hx * sa + c.hy * ca);
-    c.dx = dx; c.dy = dy;
   }
 
   function kill(c, cause) {
@@ -339,17 +307,10 @@ export function createTank(seed, overrides = {}) {
       c.anchored = o[5] > 0 && nearGround;
       let cost = c.meta * (c.anchored ? P.anchorDiscount : 1);
       if (!c.anchored) {
-        // turn toward the steering direction, at most P.turnRate: small-angle rotation, renormalize
-        const dn = Math.sqrt(c.dx * c.dx + c.dy * c.dy);
-        if (dn > 1e-6) {
-          const ux = c.dx / dn, uy = c.dy / dn, cross = c.hx * uy - c.hy * ux, dot = c.hx * ux + c.hy * uy;
-          if (dot > 0 && Math.abs(cross) <= c.turnSin) { c.hx = ux; c.hy = uy; } // within reach this tick
-          else {
-            const a = cross < 0 ? -c.turn : c.turn, ca = 1 - a * a / 2, sa = a - a * a * a / 6;
-            const hx = c.hx * ca - c.hy * sa, hy = c.hx * sa + c.hy * ca, n = Math.sqrt(hx * hx + hy * hy);
-            c.hx = hx / n; c.hy = hy / n;
-          }
-        }
+        // turn: small-angle rotation, renormalize
+        const a = o[1] * P.turnRate, ca = 1 - a * a / 2, sa = a - a * a * a / 6;
+        let hx = c.hx * ca - c.hy * sa, hy = c.hx * sa + c.hy * ca;
+        const n = Math.sqrt(hx * hx + hy * hy); c.hx = hx / n; c.hy = hy / n;
         const thrust = o[0] > 0 ? o[0] : 0;
         cost += P.thrustCost * thrust * c.size;
         let vx = c.hx * thrust * c.speedMul, vy = c.hy * thrust * c.speedMul;
@@ -359,8 +320,8 @@ export function createTank(seed, overrides = {}) {
         } else { vx = 0; vy = 0.5; } // stranded: falls
         const nx = c.x + vx, ny = c.y + vy;
         if (isWater(nx, ny) || !inWater && ny < g[clamp(nx | 0, 0, W - 1)]) { c.x = nx; c.y = ny; }
-        else if (isWater(c.x, ny)) { c.y = ny; c.hx = -c.hx; } // bumped a wall: turn away from it
-        else if (isWater(nx, c.y)) { c.x = nx; c.hy = -c.hy; }
+        else if (isWater(c.x, ny)) c.y = ny;
+        else if (isWater(nx, c.y)) c.x = nx;
       }
       if (!inWater) cost += P.strandCost * (c.anchored ? 0.2 : 1);
       // eat
@@ -397,8 +358,7 @@ export function createTank(seed, overrides = {}) {
           if (kinHelp) st.kinAttacks++;
           tgt.hitSp = c.sp; tgt.hitTick = tick;
           const power = c.size * (1 + 0.15 * c.app) * c.diet * (1 + kinHelp);
-          // confusion effect: a target in a school is harder to pick off
-          const defense = tgt.size * (1 + P.armorDef * tgt.armor) * (1 + P.confusion * Math.min(tgt.kin, 4) / 4);
+          const defense = tgt.size * (1 + P.armorDef * tgt.armor);
           if (rLife.chance(sigmoid(P.atkK * (power - defense)))) {
             c.e += Math.max(0, tgt.e) * c.diet * P.huntEff + P.bodyFood * tgt.size * c.diet;
             kill(tgt, null); tgt.killed = true;

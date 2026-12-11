@@ -10,7 +10,7 @@ export const TANK_PARAMS = {
 
   mutSigma: 0.0868, weightSigma: 0.356, mutRate: 0.25,
   rMin: 0.35, rMax: 2.2,
-  sense: 8, thinkEvery: 2, turnRate: 0.35, wanderRate: 0.02, agility: 1.2, confusion: 1,
+  sense: 8, thinkEvery: 2, turnRate: 0.35,
   speed: 0.192, armorDrag: 1.2, bilateralSpeed: 0.25, strandCost: 0.4,
 
   eMax: 100,
