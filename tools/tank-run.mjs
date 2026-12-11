@@ -16,4 +16,4 @@ for (let t = 0; t < ticks; t++) {
   if (!tank.creatures.length) { console.log('all dead at', tank.tick); break; }
 }
 const s = scoreTank(tank);
-console.log(JSON.stringify({ seed, score: +s.score.toFixed(3), parts: Object.fromEntries(Object.entries(s.parts).map(([k, v]) => [k, +v.toFixed(2)])), species: tank.species.size, fossils: tank.log.events.filter((e) => e.type === 'fossil').length, ms: Math.round(performance.now() - t0) }));
+console.log(JSON.stringify({ seed, score: +s.score.toFixed(3), parts: Object.fromEntries(Object.entries(s.parts).map(([k, v]) => [k, +v.toFixed(2)])), species: tank.species.size, alive: s.alive, fossils: tank.log.events.filter((e) => e.type === 'fossil').length, ms: Math.round(performance.now() - t0) }));
