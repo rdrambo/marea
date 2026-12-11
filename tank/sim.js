@@ -134,7 +134,7 @@ export function createTank(seed, overrides = {}) {
   }
 
   function makeCreature(genome, sp, x, y, e, tick) {
-    const c = { id: nextId++, sp, x, y, hx: 1, hy: 0, dx: 0, dy: 0, kin: 0, e, age: 0, born: tick, g: genome, ...express(genome, P), out: new Float64Array(NOUT), anchored: false, hitTick: -999, hitSp: null, mated: -1, dead: false };
+    const c = { id: nextId++, sp, x, y, hx: 1, hy: 0, dx: 0, dy: 0, kin: 0, fedTick: -1e9, e, age: 0, born: tick, g: genome, ...express(genome, P), out: new Float64Array(NOUT), anchored: false, hitTick: -999, hitSp: null, mated: -1, dead: false };
     return c;
   }
 
@@ -379,7 +379,7 @@ export function createTank(seed, overrides = {}) {
         if (got > 0) { c.e += got * (1 - c.diet) * P.grazeEff; species.get(c.sp).stats.grazing++; }
       }
       // attack
-      if (o[3] > 0) {
+      if (o[3] > 0 && tick - c.fedTick >= P.handleTicks) { // handling time: a hunter that just ate is busy digesting
         cost += P.attackCost * (0.5 + c.size);
         const st = species.get(c.sp).stats;
         st.hunting++;
@@ -401,7 +401,7 @@ export function createTank(seed, overrides = {}) {
           const defense = tgt.size * (1 + P.armorDef * tgt.armor) * (1 + P.confusion * Math.min(tgt.kin, 4) / 4);
           if (rLife.chance(sigmoid(P.atkK * (power - defense)))) {
             c.e += Math.max(0, tgt.e) * c.diet * P.huntEff + P.bodyFood * tgt.size * c.diet;
-            kill(tgt, null); tgt.killed = true;
+            kill(tgt, null); tgt.killed = true; c.fedTick = tick;
           }
         }
       }
