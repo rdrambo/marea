@@ -1,0 +1,1062 @@
+{
+ "v": "curator-1",
+ "exhibits": [
+  {
+   "id": "X0",
+   "wing": "natural",
+   "title": "Form A: mid-sized bilateral body, 2 segments, 2 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 93% down the rock. No older form resembles it: it stands alone at the root of a branch.",
+   "finds": [
+    "F28"
+   ],
+   "kind": "Form A"
+  },
+  {
+   "id": "X1",
+   "wing": "natural",
+   "title": "Form B: large bilateral body, 1 segment, 0 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 91% down the rock. Its body is closest to Form A, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F104"
+   ],
+   "kind": "Form B"
+  },
+  {
+   "id": "X2",
+   "wing": "natural",
+   "title": "Form C: mid-sized radial body, 2 segments, 0 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 88% down the rock. Its body is closest to Form A, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F96"
+   ],
+   "kind": "Form C"
+  },
+  {
+   "id": "X3",
+   "wing": "natural",
+   "title": "Form D: large radial body, 1 segment, 3 limbs, grinding teeth",
+   "text": "Known from 1 fossil, the deepest at 86% down the rock. Its body is closest to Form C, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F95"
+   ],
+   "kind": "Form D"
+  },
+  {
+   "id": "X4",
+   "wing": "natural",
+   "title": "Form E: large radial body, 2 segments, 0 limbs, grinding teeth",
+   "text": "Known from 3 fossils, the deepest at 77% down the rock. Its body is closest to Form C, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F52",
+    "F56",
+    "F88"
+   ],
+   "kind": "Form E"
+  },
+  {
+   "id": "X5",
+   "wing": "natural",
+   "title": "Form F: large radial body, 2 segments, 3 limbs, mixed teeth",
+   "text": "Known from 1 fossil, the deepest at 75% down the rock. Its body is closest to Form D, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F15"
+   ],
+   "kind": "Form F"
+  },
+  {
+   "id": "X6",
+   "wing": "natural",
+   "title": "Form G: large bilateral body, 1 segment, 2 limbs, mixed teeth",
+   "text": "Known from 2 fossils, the deepest at 74% down the rock. Its body is closest to Form B, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F117",
+    "F121"
+   ],
+   "kind": "Form G"
+  },
+  {
+   "id": "X7",
+   "wing": "natural",
+   "title": "Form H: large radial body, 2 segments, 3 limbs, mixed teeth",
+   "text": "Known from 3 fossils, the deepest at 72% down the rock. Its body is closest to Form F, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F9",
+    "F55",
+    "F125"
+   ],
+   "kind": "Form H"
+  },
+  {
+   "id": "X8",
+   "wing": "natural",
+   "title": "Form I: large radial body, 5 segments, 8 limbs, grinding teeth",
+   "text": "Known from 2 fossils, the deepest at 67% down the rock. No older form resembles it: it stands alone at the root of a branch.",
+   "finds": [
+    "F35",
+    "F53"
+   ],
+   "kind": "Form I"
+  },
+  {
+   "id": "X9",
+   "wing": "natural",
+   "title": "Form J: large radial body, 2 segments, 7 limbs, grinding teeth",
+   "text": "Known from 2 fossils, the deepest at 66% down the rock. Its body is closest to Form I, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F46",
+    "F126"
+   ],
+   "kind": "Form J"
+  },
+  {
+   "id": "X10",
+   "wing": "natural",
+   "title": "Form K: huge bilateral body, 1 segment, 4 limbs, blade teeth",
+   "text": "Known from 2 fossils, the deepest at 66% down the rock. Its body is closest to Form G, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F94",
+    "F115"
+   ],
+   "kind": "Form K"
+  },
+  {
+   "id": "X11",
+   "wing": "natural",
+   "title": "Form L: huge radial body, 3 segments, 8 limbs, blade teeth",
+   "text": "Known from 1 fossil, the deepest at 57% down the rock. Its body is closest to Form J, found deeper, so we place it as a descendant.",
+   "finds": [
+    "F37"
+   ],
+   "kind": "Form L"
+  },
+  {
+   "id": "X12",
+   "wing": "natural",
+   "title": "The tree of life, as the rock tells it",
+   "text": "29 body forms from 49 fossils. 2 have no likely ancestor in the rock, so the tree has that many roots. Forms that look alike are drawn as one; the true number of species may be higher.",
+   "finds": [
+    "F0",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F22",
+    "F26",
+    "F28",
+    "F29",
+    "F35",
+    "F37",
+    "F40",
+    "F43",
+    "F44",
+    "F46",
+    "F48",
+    "F49",
+    "F51",
+    "F52",
+    "F53",
+    "F55",
+    "F56",
+    "F64",
+    "F86",
+    "F88",
+    "F94",
+    "F95",
+    "F96",
+    "F97",
+    "F104",
+    "F115",
+    "F117",
+    "F121",
+    "F122",
+    "F125",
+    "F126"
+   ],
+   "tree": [
+    {
+     "name": "Form A",
+     "parent": null,
+     "depth": 0.925,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 2,
+      "size": 0.31,
+      "armor": 0.26,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form B",
+     "parent": "Form A",
+     "depth": 0.912,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 0,
+      "size": 0.66,
+      "armor": 0.26,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form C",
+     "parent": "Form A",
+     "depth": 0.881,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 0,
+      "size": 0.34,
+      "armor": 0.03,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form D",
+     "parent": "Form C",
+     "depth": 0.863,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 1,
+      "limbs": 3,
+      "size": 0.65,
+      "armor": 0.24,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form E",
+     "parent": "Form C",
+     "depth": 0.769,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 0,
+      "size": 0.62,
+      "armor": 0.24,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form F",
+     "parent": "Form D",
+     "depth": 0.75,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 3,
+      "size": 0.99,
+      "armor": 0.33,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form G",
+     "parent": "Form B",
+     "depth": 0.744,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 2,
+      "size": 0.84,
+      "armor": 0,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form H",
+     "parent": "Form F",
+     "depth": 0.719,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 3,
+      "size": 0.89,
+      "armor": 0.32,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form I",
+     "parent": null,
+     "depth": 0.669,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 5,
+      "limbs": 8,
+      "size": 0.91,
+      "armor": 0.4,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form J",
+     "parent": "Form I",
+     "depth": 0.656,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 7,
+      "size": 0.94,
+      "armor": 0.3,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form K",
+     "parent": "Form G",
+     "depth": 0.656,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 4,
+      "size": 1,
+      "armor": 0.49,
+      "teeth": "blades"
+     }
+    },
+    {
+     "name": "Form L",
+     "parent": "Form J",
+     "depth": 0.569,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 3,
+      "limbs": 8,
+      "size": 1,
+      "armor": 0.56,
+      "teeth": "blades"
+     }
+    },
+    {
+     "name": "Form M",
+     "parent": "Form J",
+     "depth": 0.512,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 2,
+      "limbs": 8,
+      "size": 0.8,
+      "armor": 0.22,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form N",
+     "parent": "Form K",
+     "depth": 0.463,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.77,
+      "armor": 0.62,
+      "teeth": "blades"
+     }
+    },
+    {
+     "name": "Form O",
+     "parent": "Form J",
+     "depth": 0.463,
+     "bones": {
+      "symmetry": "radial",
+      "segments": 1,
+      "limbs": 7,
+      "size": 1,
+      "armor": 0.44,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form P",
+     "parent": "Form N",
+     "depth": 0.456,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 3,
+      "limbs": 8,
+      "size": 1,
+      "armor": 0.91,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form Q",
+     "parent": "Form N",
+     "depth": 0.419,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.9,
+      "armor": 0.45,
+      "teeth": "mixed"
+     }
+    },
+    {
+     "name": "Form R",
+     "parent": "Form P",
+     "depth": 0.294,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 3,
+      "limbs": 8,
+      "size": 0.99,
+      "armor": 0.76,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form S",
+     "parent": "Form R",
+     "depth": 0.263,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 8,
+      "size": 0.95,
+      "armor": 0.67,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form T",
+     "parent": "Form P",
+     "depth": 0.231,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 5,
+      "limbs": 8,
+      "size": 1,
+      "armor": 0.84,
+      "teeth": "blades"
+     }
+    },
+    {
+     "name": "Form U",
+     "parent": "Form S",
+     "depth": 0.206,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 1,
+      "limbs": 7,
+      "size": 0.72,
+      "armor": 0.76,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form V",
+     "parent": "Form R",
+     "depth": 0.2,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 8,
+      "size": 0.81,
+      "armor": 0.81,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form W",
+     "parent": "Form V",
+     "depth": 0.188,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 7,
+      "size": 0.74,
+      "armor": 0.84,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form X",
+     "parent": "Form W",
+     "depth": 0.175,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 6,
+      "size": 1,
+      "armor": 0.74,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form Y",
+     "parent": "Form X",
+     "depth": 0.163,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 4,
+      "limbs": 6,
+      "size": 0.89,
+      "armor": 0.7,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form Z",
+     "parent": "Form V",
+     "depth": 0.131,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 2,
+      "limbs": 8,
+      "size": 0.63,
+      "armor": 0.63,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form A1",
+     "parent": "Form Y",
+     "depth": 0.069,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 4,
+      "limbs": 5,
+      "size": 0.62,
+      "armor": 0.78,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form B1",
+     "parent": "Form R",
+     "depth": 0.063,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 3,
+      "limbs": 8,
+      "size": 0.77,
+      "armor": 0.66,
+      "teeth": "grinders"
+     }
+    },
+    {
+     "name": "Form C1",
+     "parent": "Form A1",
+     "depth": 0,
+     "bones": {
+      "symmetry": "bilateral",
+      "segments": 4,
+      "limbs": 4,
+      "size": 0.71,
+      "armor": 0.55,
+      "teeth": "grinders"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X13",
+   "wing": "natural",
+   "title": "What still lives here",
+   "text": "The survey counts 17 kinds of animal alive today. One looks like Form U from the rock. One looks like Form U from the rock. One looks like Form W from the rock.",
+   "finds": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16"
+   ]
+  },
+  {
+   "id": "X14",
+   "wing": "anthropology",
+   "title": "Who they were",
+   "text": "Their bones show a mid-sized bilateral body, 1 segment, 5 limbs, grinding teeth. The nearest form in the rock is Form U; we take it as their ancestor.",
+   "finds": [
+    "F57",
+    "F58",
+    "F61",
+    "F22"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X15",
+   "wing": "anthropology",
+   "title": "How the Tablet People said they began",
+   "text": "An origin frieze dated 1150-1490 names 13 ancestors, first Dysa, a mid-sized radial body, 1 segment, 0 limbs, grinding teeth, and last Daidydai, a mid-sized bilateral body, 1 segment, 5 limbs, blade teeth.",
+   "finds": [
+    "F32"
+   ]
+  },
+  {
+   "id": "X16",
+   "wing": "anthropology",
+   "title": "The monster Dychy and the bones behind it",
+   "text": "Dychy comes as a swarm. Carved 3 times, under 2 names (Dychy, Dychydy), from 1300 on. Its body plan matches Form F, a large radial body, 2 segments, 3 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F36",
+    "F39",
+    "F99",
+    "F15"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X17",
+   "wing": "anthropology",
+   "title": "The monster Gydy and the bones behind it",
+   "text": "Gydy devours the living. Carved 2 times, from 550 on. Its body plan matches Form T, a huge bilateral body, 5 segments, 8 limbs, blade teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F2",
+    "F91",
+    "F3"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X18",
+   "wing": "anthropology",
+   "title": "The monster Chygytia and the bones behind it",
+   "text": "Chygytia devours the living. Carved 2 times, under 2 names (Chygytia, Chydy), from 910 on. Its body plan matches Form T, a huge bilateral body, 5 segments, 8 limbs, blade teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F25",
+    "F101",
+    "F3"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X19",
+   "wing": "anthropology",
+   "title": "The monster Gychydy and the bones behind it",
+   "text": "Gychydy devours the living. Carved 2 times, from 1600 on. Its body plan matches Form P, a huge bilateral body, 3 segments, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F42",
+    "F92",
+    "F40",
+    "F97"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X20",
+   "wing": "anthropology",
+   "title": "The monster Dygy and the bones behind it",
+   "text": "Dygy strips the fields bare. Carved 2 times, from 4040 on. Its body plan matches Form M, a large radial body, 2 segments, 8 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F118",
+    "F119",
+    "F19"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X21",
+   "wing": "anthropology",
+   "title": "The monster Chylaigy and the bones behind it",
+   "text": "Chylaigy strips the fields bare. Carved 1 time, from 0 on. Its body plan matches Form G, a large bilateral body, 1 segment, 2 limbs, mixed teeth from the rock. We think they found these bones and told a story about them.",
+   "finds": [
+    "F1",
+    "F117",
+    "F121"
+   ],
+   "cross": true
+  },
+  {
+   "id": "X22",
+   "wing": "history",
+   "title": "The Tablet People",
+   "text": "Their script appears on 147 finds from 0 to 4610. 2 seals and law stones show rulers and laws. 3 burned layers mark hard times.",
+   "finds": [
+    "F1",
+    "F2",
+    "F20",
+    "F21",
+    "F23",
+    "F24",
+    "F173",
+    "F175"
+   ],
+   "people": "Tablet People",
+   "from": 0,
+   "to": 4610
+  },
+  {
+   "id": "X23",
+   "wing": "history",
+   "title": "The Seal People",
+   "text": "Their script appears on 32 finds from 1600 to 4600. 2 seals and law stones show rulers and laws. 1 burned layer mark hard times.",
+   "finds": [
+    "F42",
+    "F50",
+    "F87",
+    "F89",
+    "F98",
+    "F112",
+    "F177"
+   ],
+   "people": "Seal People",
+   "from": 1600,
+   "to": 4600
+  },
+  {
+   "id": "X24",
+   "wing": "history",
+   "title": "The Ledger Keepers",
+   "text": "Their script appears on 20 finds from 1310 to 2990. No seals: no sign of kings or laws. 1 burned layer mark hard times.",
+   "finds": [
+    "F38",
+    "F41",
+    "F45",
+    "F47",
+    "F58",
+    "F59",
+    "F84"
+   ],
+   "people": "Ledger Keepers",
+   "from": 1310,
+   "to": 2990
+  },
+  {
+   "id": "X25",
+   "wing": "history",
+   "title": "The Tablet People of the West",
+   "text": "Their script appears on 6 finds from 4410 to 4610. No seals: no sign of kings or laws.",
+   "finds": [
+    "F139",
+    "F144",
+    "F150",
+    "F154",
+    "F164",
+    "F170"
+   ],
+   "people": "Tablet People of the West",
+   "from": 4410,
+   "to": 4610
+  },
+  {
+   "id": "X26",
+   "wing": "history",
+   "title": "Allies: Ledger Keepers and Tablet People",
+   "text": "12 treaty tablets carry both scripts, 1310-2990.",
+   "finds": [
+    "F38",
+    "F59",
+    "F63",
+    "F66",
+    "F67"
+   ]
+  },
+  {
+   "id": "X27",
+   "wing": "history",
+   "title": "Allies: Tablet People and Tablet People of the West",
+   "text": "6 treaty tablets carry both scripts, 4410-4610.",
+   "finds": [
+    "F139",
+    "F144",
+    "F150",
+    "F154",
+    "F164"
+   ]
+  },
+  {
+   "id": "X28",
+   "wing": "history",
+   "title": "Allies: Seal People and Tablet People",
+   "text": "5 treaty tablets carry both scripts, 2830-4560.",
+   "finds": [
+    "F87",
+    "F138",
+    "F148",
+    "F162",
+    "F168"
+   ]
+  },
+  {
+   "id": "X29",
+   "wing": "history",
+   "title": "Hungry years",
+   "text": "15 grain ledgers record shortfalls; the worst, 3310-3490, is 39% short.",
+   "finds": [
+    "F107",
+    "F128",
+    "F109",
+    "F113",
+    "F47"
+   ]
+  },
+  {
+   "id": "X30",
+   "wing": "history",
+   "title": "The map, 0-1000",
+   "text": "4 finds from these centuries, from the Tablet People.",
+   "finds": [
+    "F1",
+    "F2",
+    "F20",
+    "F23"
+   ],
+   "map": {
+    "from": 0,
+    "to": 1000
+   }
+  },
+  {
+   "id": "X31",
+   "wing": "history",
+   "title": "The map, 1000-2000",
+   "text": "15 finds from these centuries, from the Tablet People, the Seal People, the Ledger Keepers.",
+   "finds": [
+    "F21",
+    "F24",
+    "F25",
+    "F27",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F36",
+    "F38",
+    "F39",
+    "F41",
+    "F42",
+    "F45"
+   ],
+   "map": {
+    "from": 1000,
+    "to": 2000
+   }
+  },
+  {
+   "id": "X32",
+   "wing": "history",
+   "title": "The map, 2000-3000",
+   "text": "34 finds from these centuries, from the Tablet People, the Seal People, the Ledger Keepers.",
+   "finds": [
+    "F47",
+    "F50",
+    "F54",
+    "F57",
+    "F58",
+    "F59",
+    "F60",
+    "F61",
+    "F62",
+    "F63",
+    "F65",
+    "F66",
+    "F67",
+    "F68",
+    "F69",
+    "F70",
+    "F71",
+    "F72",
+    "F73",
+    "F74",
+    "F75",
+    "F76",
+    "F77",
+    "F78",
+    "F79",
+    "F80",
+    "F81",
+    "F82",
+    "F83",
+    "F84",
+    "F85",
+    "F87",
+    "F90",
+    "F93"
+   ],
+   "map": {
+    "from": 2000,
+    "to": 3000
+   }
+  },
+  {
+   "id": "X33",
+   "wing": "history",
+   "title": "The map, 3000-4000",
+   "text": "19 finds from these centuries, from the Tablet People, the Seal People.",
+   "finds": [
+    "F89",
+    "F91",
+    "F92",
+    "F98",
+    "F99",
+    "F100",
+    "F101",
+    "F102",
+    "F103",
+    "F105",
+    "F106",
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114"
+   ],
+   "map": {
+    "from": 3000,
+    "to": 4000
+   }
+  },
+  {
+   "id": "X34",
+   "wing": "history",
+   "title": "The map, 4000-5000",
+   "text": "58 finds from these centuries, from the Tablet People, the Seal People, the Tablet People of the West.",
+   "finds": [
+    "F116",
+    "F118",
+    "F119",
+    "F120",
+    "F123",
+    "F124",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139",
+    "F140",
+    "F141",
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155",
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165",
+    "F166",
+    "F167",
+    "F168",
+    "F169",
+    "F170",
+    "F171",
+    "F172",
+    "F173",
+    "F174",
+    "F175",
+    "F176",
+    "F177",
+    "F178"
+   ],
+   "map": {
+    "from": 4000,
+    "to": 5000
+   }
+  },
+  {
+   "id": "X35",
+   "wing": "mysteries",
+   "title": "What happened to the Tablet People of the West?",
+   "text": "Their script stops around 4610 with no burned layer to say why.",
+   "finds": [
+    "F164",
+    "F170"
+   ]
+  },
+  {
+   "id": "X36",
+   "wing": "mysteries",
+   "title": "The silence of 0-1000",
+   "text": "Almost nothing survives from these centuries. A dark age, or ground we never reached?",
+   "finds": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "id": "X37",
+   "wing": "last",
+   "title": "The end",
+   "text": "The survey finds no one alive. The latest writing dates to 4530-4610. Some of the last finds are mass graves.",
+   "finds": [
+    "F164",
+    "F169",
+    "F176",
+    "F134"
+   ]
+  }
+ ],
+ "peoples": [
+  {
+   "name": "Tablet People",
+   "from": 0,
+   "to": 4610,
+   "finds": 147
+  },
+  {
+   "name": "Seal People",
+   "from": 1600,
+   "to": 4600,
+   "finds": 32
+  },
+  {
+   "name": "Ledger Keepers",
+   "from": 1310,
+   "to": 2990,
+   "finds": 20
+  },
+  {
+   "name": "Tablet People of the West",
+   "from": 4410,
+   "to": 4610,
+   "finds": 6
+  }
+ ]
+}

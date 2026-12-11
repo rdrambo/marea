@@ -1,0 +1,266 @@
+{
+ "v": "prose-1",
+ "curator": "Claude, in the manner of a nineteenth-century keeper of antiquities. Written from finds.json alone; each plaque cites only finds its exhibit already cites.",
+ "foreword": "Visitors are asked to remember that every word upon these walls rests upon an object one may see with one's own eyes. Where the soil is silent, this Museum has ventured a reasonable opinion; it has never ventured an invention. Three districts of this continent remain undug, and the Keeper begs the indulgence of posterity for whatever lies beneath them.",
+ "plaques": {
+  "X0": {
+   "finds": [
+    "F28"
+   ],
+   "text": "The eldest thing in the collection, or near enough: a middling creature of two segments and two limbs, with the flat grinding teeth of a grazer, taken from nearly the very bottom of the rock. It resembles nothing older, and so the Museum has set it at the root of its own branch, alone."
+  },
+  "X4": {
+   "finds": [
+    "F52",
+    "F56",
+    "F88"
+   ],
+   "text": "Three skeletons of one make, large and radial, two-segmented and limbless, a grazer by its teeth. Three is a respectable number for this rock, which is miserly with its dead, and the Keeper concludes that the form was common in its day."
+  },
+  "X8": {
+   "finds": [
+    "F35",
+    "F53"
+   ],
+   "text": "A large radial body of five segments and eight limbs, and yet a grazer. Nothing deeper resembles it in the least. The Keeper confesses that he cannot say whence it came, and has given it a branch of its own rather than invent it a parent."
+  },
+  "X10": {
+   "finds": [
+    "F94",
+    "F115"
+   ],
+   "text": "Here the collection turns grim. A huge bilateral body with four limbs and blade teeth: the first true hunter the rock admits. The Keeper places it among the heirs of Form G, though he suspects its cousins would have preferred not to be related."
+  },
+  "X11": {
+   "finds": [
+    "F37"
+   ],
+   "text": "The largest radial skeleton in the house: three segments, eight limbs, blade teeth. Visitors with nervous dispositions are advised that it is quite dead."
+  },
+  "X12": {
+   "finds": [
+    "F0",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F22",
+    "F26",
+    "F28",
+    "F29",
+    "F35",
+    "F37",
+    "F40",
+    "F43",
+    "F44",
+    "F46",
+    "F48",
+    "F49",
+    "F51",
+    "F52",
+    "F53",
+    "F55",
+    "F56",
+    "F64",
+    "F86",
+    "F88",
+    "F94",
+    "F95",
+    "F96",
+    "F97",
+    "F104",
+    "F115",
+    "F117",
+    "F121",
+    "F122",
+    "F125",
+    "F126"
+   ],
+   "text": "The great tree of living things, as the rock declares it: twenty-nine forms from forty-nine fossils, each joined to the elder form it most resembles, with only two standing at the root. The Keeper concedes that creatures alike in bone may have been strangers in life. He does not think it likely, but he concedes it."
+  },
+  "X13": {
+   "finds": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16"
+   ],
+   "text": "Our surveyors count seventeen kinds of animal alive in the land today, a crowded country by any measure. Three of them are the very image of forms preserved in the rock, which is as near to proof of descent as Providence ordinarily permits."
+  },
+  "X14": {
+   "finds": [
+    "F57",
+    "F58",
+    "F61",
+    "F22"
+   ],
+   "text": "The people themselves. Their bones show a middling bilateral body of one segment and five limbs, with a grazer's teeth. The nearest form in the rock is Form U, and the Keeper has no hesitation in naming it their ancestor."
+  },
+  "X15": {
+   "finds": [
+    "F32"
+   ],
+   "text": "An origin frieze of the twelfth to fifteenth centuries names thirteen ancestors, beginning with Dysa, a limbless radial grazer, and ending with Daidydai, a five-limbed bilateral creature with blade teeth. The Keeper notes with some amusement that the people gave their last ancestor a hunter's teeth, whatever their own bones may say."
+  },
+  "X16": {
+   "finds": [
+    "F36",
+    "F39",
+    "F99",
+    "F15"
+   ],
+   "text": "Dychy comes as a swarm. It was carved three times, under two names, from the fourteenth century on. Its shape is Form F from the rock to the very limb, and the Keeper is persuaded that someone dug up these bones and told a story about them. He has done much the same himself."
+  },
+  "X17": {
+   "finds": [
+    "F2",
+    "F91",
+    "F3"
+   ],
+   "text": "Gydy devours the living. Carved twice from the sixth century. Its body is Form T, a huge bilateral hunter of eight limbs and blade teeth, and if the people met its bones in the earth the Keeper cannot blame them for the story."
+  },
+  "X18": {
+   "finds": [
+    "F25",
+    "F101",
+    "F3"
+   ],
+   "text": "Chygytia, also called Chydy, likewise devours the living, and it too wears the shape of Form T. Two monsters from one skeleton: the Keeper suspects two villages and one hillside."
+  },
+  "X21": {
+   "finds": [
+    "F1",
+    "F117",
+    "F121"
+   ],
+   "text": "Chylaigy strips the fields bare. It is carved once, in the very first years of the record, in the shape of Form G. The oldest monster in the house, and the oldest grievance."
+  },
+  "X22": {
+   "finds": [
+    "F1",
+    "F2",
+    "F20",
+    "F21",
+    "F23",
+    "F24",
+    "F173",
+    "F175"
+   ],
+   "text": "The longest-lived nation the soil has yielded. Their script runs on one hundred and forty-seven finds from the first year of the record to the forty-seventh century. Seals and law stones show they had rulers and laws, and three burned layers record their misfortunes. They were here first and they were here, very nearly, last."
+  },
+  "X23": {
+   "finds": [
+    "F42",
+    "F50",
+    "F87",
+    "F89",
+    "F98",
+    "F112",
+    "F177"
+   ],
+   "text": "Thirty-two finds in their own script, from the sixteenth century to the forty-sixth. They kept seals and laws, suffered one burning, and made treaties with the Tablet People late in their history. A people of order, in the Keeper's estimation."
+  },
+  "X24": {
+   "finds": [
+    "F38",
+    "F41",
+    "F45",
+    "F47",
+    "F58",
+    "F59",
+    "F84"
+   ],
+   "text": "Twenty finds across seventeen centuries and not a single seal among them: no trace of kings or laws. They left treaties instead, a dozen of them with the Tablet People. The Keeper, a man of paperwork himself, regards them warmly."
+  },
+  "X25": {
+   "finds": [
+    "F139",
+    "F144",
+    "F150",
+    "F154",
+    "F164",
+    "F170"
+   ],
+   "text": "Six finds, all from the forty-fifth to the forty-seventh centuries, and nearly every one shares a treaty with the Tablet People. The Keeper takes them for a western branch of that old nation. They appear late and vanish quickly."
+  },
+  "X26": {
+   "finds": [
+    "F38",
+    "F59",
+    "F63",
+    "F66",
+    "F67"
+   ],
+   "text": "Twelve treaty tablets carry both scripts, across nearly seventeen centuries. Whatever else may be said of this continent, here two peoples kept their word for a very long time."
+  },
+  "X28": {
+   "finds": [
+    "F87",
+    "F138",
+    "F148",
+    "F162",
+    "F168"
+   ],
+   "text": "Five treaty tablets join the Seal People and the Tablet People, the earliest from the twenty-ninth century and the latest from the forty-sixth. Old neighbours, it seems, made their peace at last."
+  },
+  "X29": {
+   "finds": [
+    "F107",
+    "F128",
+    "F109",
+    "F113",
+    "F47"
+   ],
+   "text": "Fifteen grain ledgers record shortfalls. The worst fell between the thirty-fourth and thirty-fifth centuries, when the harvest came in more than a third short. The Keeper has never been hungry in his life, and he finds these tablets the hardest in the house to read."
+  },
+  "X35": {
+   "finds": [
+    "F164",
+    "F170"
+   ],
+   "text": "The western branch of the Tablet People stops writing around the forty-seventh century, and no burned layer explains why. The Keeper declines to guess."
+  },
+  "X36": {
+   "finds": [
+    "F1",
+    "F2"
+   ],
+   "text": "Of the first thousand years the soil yields almost nothing. Whether this was an age of few people or merely of undug ground, the Keeper cannot say, and he will not pretend to."
+  },
+  "X37": {
+   "finds": [
+    "F164",
+    "F169",
+    "F176",
+    "F134"
+   ],
+   "text": "No one lives here now. The latest writing dates from the close of the forty-sixth century, and among the last things laid in the earth are mass graves. They had kept treaties with every neighbour the soil records. Whatever ended them, it was not for want of friends. The Keeper closes this Museum with that thought, and with his respects."
+  }
+ }
+}
